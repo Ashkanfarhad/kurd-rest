@@ -1,0 +1,1378 @@
+import { supabase, isSupabaseConfigured, getAppRedirectUrl } from '../lib/supabase.ts';
+import { 
+  DbProfile, 
+  DbBetaAccess, 
+  DbUserRole, 
+  DbDailyCheckIn, 
+  DbCommunityPost, 
+  DbCommunityComment, 
+  DbReport, 
+  DbAdminAuditLog,
+  BetaAccessStatus,
+  UserRoleType
+} from '../types/database.ts';
+import { 
+  UserProfile, 
+  DailyCheckIn, 
+  Challenge, 
+  AcademyArticle, 
+  CommunityPost, 
+  AdminStats, 
+  AuditLogEntry,
+  OnboardingResponse
+} from '../types/index.ts';
+import { normalizeAndValidateEmail } from '../utils/email.ts';
+import { AuthServiceError, mapSupabaseAuthError } from '../utils/supabaseErrors.ts';
+import { getBaghdadDateStr } from '../utils/date.ts';
+export { AuthServiceError, mapSupabaseAuthError };
+import { 
+  SEED_CHALLENGES, 
+  SEED_ACADEMY_ARTICLES, 
+  SEED_COMMUNITY_POSTS, 
+  INITIAL_ADMIN_STATS, 
+  INITIAL_AUDIT_LOGS 
+} from '../../server/seedData.ts';
+
+// ----------------------------------------------------------------------------
+// LOCAL MOCK STATE (Used when live Supabase credentials are not yet configured)
+// ----------------------------------------------------------------------------
+const STORAGE_PREFIX = 'kurd_reset_supabase_mock_';
+
+function getMockData<T>(key: string, defaultValue: T): T {
+  try {
+    const raw = localStorage.getItem(STORAGE_PREFIX + key);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {
+    // ignore
+  }
+  return defaultValue;
+}
+
+function setMockData<T>(key: string, value: T): void {
+  try {
+    localStorage.setItem(STORAGE_PREFIX + key, JSON.stringify(value));
+  } catch (e) {
+    // ignore
+  }
+}
+
+// ----------------------------------------------------------------------------
+// AUTHENTICATION SERVICES
+// ----------------------------------------------------------------------------
+export const authService = {
+  // Sign in with email and password
+  async signIn(email: string, password: string) {
+    const emailCheck = normalizeAndValidateEmail(email);
+    const cleanEmail = emailCheck.normalized || email.trim().toLowerCase();
+
+    if (!isSupabaseConfigured()) {
+      // Offline Closed Beta simulation
+      const mockUsers = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
+        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
+        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
+        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
+      });
+
+      const userAccount = mockUsers[cleanEmail];
+      if (!userAccount && password !== 'kurdreset2026') {
+        throw new AuthServiceError('ئەم ئیمەیڵە بانگهێشتنامەی وەشانی تاقیکاری نییە یان وشەی نهێنی هەڵەیە.', 'invalid_credentials');
+      }
+
+      const mockId = 'usr_' + (cleanEmail.split('@')[0]);
+      const session = {
+        user: {
+          id: mockId,
+          email: cleanEmail,
+          user_metadata: { first_name: userAccount?.name || 'ئەندامی ڕیسێت' }
+        }
+      };
+      setMockData('current_session', session);
+      return { user: session.user, error: null };
+    }
+
+    let data: any;
+    let error: any;
+    try {
+      const res = await supabase.auth.signInWithPassword({ email: cleanEmail, password });
+      data = res.data;
+      error = res.error;
+    } catch (networkErr: any) {
+      const mapped = mapSupabaseAuthError(networkErr);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    if (error) {
+      const mapped = mapSupabaseAuthError(error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+    return { user: data.user, error: null };
+  },
+
+  // Normal User Registration (Full name, phone, email, password)
+  async signUp(email: string, password: string, fullName: string, phoneNumber: string) {
+    const emailCheck = normalizeAndValidateEmail(email);
+    if (!emailCheck.valid) {
+      throw new AuthServiceError(emailCheck.error || 'تکایە ئیمەیڵێکی دروست بنووسە.', 'invalid_email');
+    }
+    const cleanEmail = emailCheck.normalized;
+    const cleanFullName = fullName.trim();
+    const cleanPhone = phoneNumber.trim();
+
+    if (!isSupabaseConfigured()) {
+      const mockId = `usr_${Date.now()}`;
+      const session = {
+        user: {
+          id: mockId,
+          email: cleanEmail,
+          user_metadata: { full_name: cleanFullName, first_name: cleanFullName, phone_number: cleanPhone }
+        }
+      };
+      setMockData('current_session', session);
+      return { user: session.user, error: null };
+    }
+
+    // Prefer direct server-side confirmed registration if SUPABASE_SERVICE_ROLE_KEY is configured
+    try {
+      const serverRegRes = await fetch('/api/auth/supabase-register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          fullName: cleanFullName,
+          phoneNumber: cleanPhone,
+          email: cleanEmail,
+          password
+        })
+      });
+
+      if (serverRegRes.ok) {
+        const signInRes = await supabase.auth.signInWithPassword({
+          email: cleanEmail,
+          password
+        });
+        if (signInRes.error) {
+          const mapped = mapSupabaseAuthError(signInRes.error);
+          throw new AuthServiceError(mapped.message, mapped.code);
+        }
+        return {
+          user: signInRes.data.user,
+          session: signInRes.data.session,
+          requiresEmailConfirmation: false,
+          error: null
+        };
+      }
+
+      if (serverRegRes.status !== 501 && serverRegRes.status !== 404) {
+        let errBody: any = null;
+        try {
+          errBody = await serverRegRes.json();
+        } catch {
+          // ignore non-json
+        }
+        if (errBody && !errBody.fallbackToClient && errBody.error) {
+          throw new AuthServiceError(errBody.error, errBody.code || 'signup_failed');
+        }
+      }
+    } catch (serverErr: any) {
+      if (serverErr instanceof AuthServiceError) {
+        throw serverErr;
+      }
+      // Network or unavailable endpoint -> fall through to direct client Supabase signUp
+    }
+
+    let data: any;
+    let error: any;
+    const redirectOrigin = getAppRedirectUrl();
+    try {
+      const res = await supabase.auth.signUp({
+        email: cleanEmail,
+        password,
+        options: {
+          emailRedirectTo: redirectOrigin ? `${redirectOrigin}/` : undefined,
+          data: {
+            full_name: cleanFullName,
+            first_name: cleanFullName,
+            phone_number: cleanPhone
+          }
+        }
+      });
+      data = res.data;
+      error = res.error;
+    } catch (networkErr: any) {
+      const mapped = mapSupabaseAuthError(networkErr);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    if (error) {
+      const mapped = mapSupabaseAuthError(error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    // Supabase returns empty identities when Confirm Email is ON and account already exists
+    if (data?.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+      throw new AuthServiceError(
+        'ئەم ئیمەیڵە پێشتر لە پلاتفۆرمەکەدا تۆمارکراوە. تکایە بچۆ ژوورەوە یان ئیمەیڵێکی تر بەکاربهێنە.',
+        'email_exists'
+      );
+    }
+
+    if (!data?.user) {
+      throw new AuthServiceError(
+        'دروستکردنی هەژمار لە Supabase سەرکەوتوو نەبوو. تکایە دووبارە هەوڵبدەرەوە.',
+        'signup_failed'
+      );
+    }
+
+    // If Confirm Email is ON in Supabase Auth, the user is created in auth.users & profiles,
+    // but session is null until the email confirmation link is clicked (or Confirm Email is turned OFF).
+    if (!data?.session) {
+      return {
+        user: data.user,
+        session: null,
+        requiresEmailConfirmation: true,
+        error: null
+      };
+    }
+
+    // Verify atomic profile creation from handle_new_user() trigger and update safe contact fields if needed
+    const { data: existingProfile, error: profileReadError } = await supabase
+      .from('profiles')
+      .select('id, phone_number, first_name')
+      .eq('id', data.user.id)
+      .maybeSingle();
+
+    if (profileReadError) {
+      const mapped = mapSupabaseAuthError(profileReadError);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    if (!existingProfile) {
+      throw new AuthServiceError(
+        'پڕۆفایلی بەکارهێنەر لە بنکەدراوەی Supabase دروست نەبوو. تکایە دڵنیابە لە جێبەجێکردنی سکریپتە SQL ـەکان (handle_new_user).',
+        'missing_schema_or_rls'
+      );
+    }
+
+    if (existingProfile.phone_number !== cleanPhone || existingProfile.first_name !== cleanFullName) {
+      const { error: profileUpdateError } = await supabase
+        .from('profiles')
+        .update({
+          first_name: cleanFullName,
+          phone_number: cleanPhone,
+          updated_at: new Date().toISOString()
+        })
+        .eq('id', data.user.id);
+
+      if (profileUpdateError) {
+        const mapped = mapSupabaseAuthError(profileUpdateError);
+        throw new AuthServiceError(mapped.message, mapped.code);
+      }
+    }
+
+    return { user: data.user, session: data.session, requiresEmailConfirmation: false, error: null };
+  },
+
+  // Dedicated Administrator Login (/admin/login)
+  async adminSignIn(email: string, password: string) {
+    const res = await this.signIn(email, password);
+    if (!res.user) {
+      throw new AuthServiceError('چوونەژوورەوەی سەرپەرشتیار سەرکەوتوو نەبوو.', 'invalid_credentials');
+    }
+
+    if (!isSupabaseConfigured()) {
+      // Offline simulation check
+      if (!email.toLowerCase().includes('admin')) {
+        await this.signOut();
+        throw new AuthServiceError('دەسەڵاتی سەرپەرشتیار بوونی نییە بۆ ئەم هەژمارە. ئەم پەڕەیە تەنها تایبەتە بە کارگێڕی پلاتفۆرم.', 'access_denied');
+      }
+      return res;
+    }
+
+    // Database authorization verification via public.user_roles table
+    const { data: roleData, error: roleError } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', res.user.id)
+      .maybeSingle();
+
+    if (roleError) {
+      await this.signOut();
+      const codeSuffix = roleError.code ? ` [${roleError.code}]` : '';
+      throw new AuthServiceError(
+        `هەڵە لە پشکنینی دەسەڵاتی سەرپەرشتیار (user_roles)${codeSuffix}: ${roleError.message}`,
+        'role_lookup_failed'
+      );
+    }
+
+    if (!roleData || roleData.role !== 'admin') {
+      await this.signOut();
+      throw new AuthServiceError(
+        'دەسەڵاتی سەرپەرشتیار بوونی نییە بۆ ئەم هەژمارە. ئەم پەڕەیە تەنها تایبەتە بە کارگێڕی پلاتفۆرم.',
+        'access_denied'
+      );
+    }
+
+    return res;
+  },
+
+  // Invite-based activation / Sign up
+  async acceptInvitation(password: string) {
+    if (!isSupabaseConfigured()) {
+      return { success: true };
+    }
+    const { data, error } = await supabase.auth.updateUser({ password });
+    if (error) throw new Error(error.message);
+    return data;
+  },
+
+  // Change user password (used for mandatory reset or voluntary change)
+  async changePassword(password: string) {
+    if (!isSupabaseConfigured()) {
+      return { success: true };
+    }
+    const { data, error } = await supabase.auth.updateUser({ 
+      password,
+      data: { must_change_password: false }
+    });
+    if (error) {
+      const mapped = mapSupabaseAuthError(error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+    return data;
+  },
+
+  // Adult 18+ verification is admin-controlled (self-service verification removed for safety)
+  async verifyAdult(): Promise<boolean> {
+    throw new AuthServiceError(
+      'پشتڕاستکردنەوەی تەمەنی سەروو ١٨ ساڵ تەنها لەلایەن سەرپەرشتیارەوە ئەنجام دەدرێت.',
+      'admin_required'
+    );
+  },
+
+  async adminSetAdultVerification(targetUserId: string, verified: boolean, reason?: string): Promise<boolean> {
+    if (!isSupabaseConfigured()) {
+      return verified;
+    }
+    const { data, error } = await supabase.rpc('admin_set_adult_verification', {
+      p_target_user_id: targetUserId,
+      p_verified: verified,
+      p_reason: reason || null
+    });
+    if (error) {
+      const mapped = mapSupabaseAuthError(error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+    return Boolean((data as any)?.is_adult_verified ?? verified);
+  },
+
+  // Request password recovery email
+  async resetPassword(email: string) {
+    const emailCheck = normalizeAndValidateEmail(email);
+    const cleanEmail = emailCheck.normalized || email.trim().toLowerCase();
+
+    if (!isSupabaseConfigured()) {
+      return { success: true, message: 'بەستەری گەڕاندنەوە لە دۆخی تاقیکاریدا نێردرا.' };
+    }
+    const redirectOrigin = getAppRedirectUrl();
+    const { data, error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
+      redirectTo: redirectOrigin ? `${redirectOrigin}/#reset-password` : undefined,
+    });
+    if (error) {
+      const mapped = mapSupabaseAuthError(error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+    return data;
+  },
+
+  // Sign out
+  async signOut() {
+    if (!isSupabaseConfigured()) {
+      localStorage.removeItem(STORAGE_PREFIX + 'current_session');
+      return;
+    }
+    await supabase.auth.signOut();
+  },
+
+  // Get current user session
+  async getSession() {
+    if (!isSupabaseConfigured()) {
+      const session = getMockData<any>('current_session', null);
+      return session;
+    }
+    const { data } = await supabase.auth.getSession();
+    return data.session;
+  },
+
+  // Fetch full user profile & permissions
+  async getUserData(
+    userId: string,
+    authUser?: { email?: string; user_metadata?: Record<string, any> }
+  ): Promise<{ profile: UserProfile; betaStatus: BetaAccessStatus }> {
+    if (!isSupabaseConfigured()) {
+      const session = getMockData<any>('current_session', { user: { id: userId, email: 'admin@kurdreset.com' } });
+      const email = session?.user?.email || 'admin@kurdreset.com';
+
+      const mockUsers = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
+        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
+        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
+        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
+      });
+
+      const userConfig = mockUsers[email.toLowerCase()] || { role: 'user', betaStatus: 'approved', name: 'ئەندامی ڕیسێت' };
+
+      const defaultProfile: UserProfile = {
+        id: userId,
+        username: email.split('@')[0],
+        firstName: userConfig.name,
+        lastName: '',
+        ageCategory: '18_24',
+        isAdultVerified: userConfig.role === 'admin' || userConfig.betaStatus === 'approved',
+        role: userConfig.role,
+        goals: ['ڕێکخستنی کاتی مۆبایل و شاشە', 'خۆڕاگرتن بەرامبەر پۆرنۆگرافی و چاکسازی'],
+        streakDays: userConfig.role === 'admin' ? 45 : 14,
+        bestStreak: userConfig.role === 'admin' ? 60 : 14,
+        totalCheckins: userConfig.role === 'admin' ? 52 : 14,
+        joinedDate: '٢٠٢٦-١٠-١٧',
+        membership: {
+          tier: 'premium',
+          validUntil: '٢٠٢٧-٠١-٠١'
+        },
+        currentChallengeId: 'challenge_30_day',
+        completedChallengeDays: {
+          'challenge_7_day': [1, 2, 3, 4, 5, 6, 7],
+          'challenge_30_day': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+        },
+        bookmarks: ['art_dopamine_101'],
+        onboardingCompleted: true,
+        preferences: {
+          dailyReminder: true,
+          reminderTime: '21:30',
+          anonymousInCommunity: true,
+          allowAudioReflections: true
+        }
+      };
+
+      const saved = getMockData<UserProfile>(`profile_${userId}`, defaultProfile);
+      return { profile: saved, betaStatus: userConfig.betaStatus };
+    }
+
+    // Live Supabase queries with RLS
+    const [profileRes, roleRes, betaRes, subRes] = await Promise.all([
+      supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
+      supabase.from('user_roles').select('role').eq('user_id', userId).maybeSingle(),
+      supabase.from('beta_access').select('status').eq('user_id', userId).maybeSingle(),
+      supabase.from('subscriptions').select('*').eq('user_id', userId).maybeSingle()
+    ]);
+
+    // Never silently swallow a role lookup failure
+    if (roleRes.error) {
+      const codeSuffix = roleRes.error.code ? ` [${roleRes.error.code}]` : '';
+      throw new AuthServiceError(
+        `هەڵە لە پشکنینی دەسەڵاتی بەکارهێنەر (user_roles)${codeSuffix}: ${roleRes.error.message}`,
+        'role_lookup_failed'
+      );
+    }
+
+    const role: UserRoleType = (roleRes.data?.role as UserRoleType) || 'user';
+
+    if (profileRes.error && role !== 'admin') {
+      const mapped = mapSupabaseAuthError(profileRes.error);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    if (!profileRes.data && role !== 'admin') {
+      throw new AuthServiceError(
+        'زانیاری پڕۆفایل لە بنکەدراوەی Supabase نەدۆزرایەوە. تکایە دڵنیابە لە جێبەجێکردنی سکریپتە SQL ـەکان.',
+        'missing_schema_or_rls'
+      );
+    }
+
+    const p = profileRes.data;
+    const betaStatus: BetaAccessStatus = (betaRes.data?.status as BetaAccessStatus) || (role === 'admin' ? 'approved' : 'pending');
+    const sub = subRes.data;
+    const baghdadToday = getBaghdadDateStr();
+    const fallbackEmail = p?.email || authUser?.email || '';
+
+    const isSubActiveAndWithinDates = Boolean(
+      sub &&
+      sub.status === 'active' &&
+      sub.start_date &&
+      sub.valid_until &&
+      sub.start_date <= baghdadToday &&
+      sub.valid_until >= baghdadToday
+    );
+
+    const appStatus = (p?.application_status as any) || (role === 'admin' ? 'approved' : betaStatus);
+    const payStatus = (p?.payment_status as any) || 'unpaid';
+    const isEffectivePremium =
+      role === 'admin' ||
+      (Boolean(p?.onboarding_completed) && appStatus === 'approved' && betaStatus === 'approved' && isSubActiveAndWithinDates);
+
+    const profile: UserProfile = {
+      id: userId,
+      email: fallbackEmail || undefined,
+      username: fallbackEmail ? fallbackEmail.split('@')[0] : 'user',
+      firstName: p?.first_name || authUser?.user_metadata?.full_name || authUser?.user_metadata?.first_name || (role === 'admin' ? 'سەرپەرشتیار' : 'ئەندامی ڕیسێت'),
+      lastName: p?.last_name || '',
+      ageCategory: p?.age_category || '18_24',
+      isAdultVerified: Boolean(p?.is_adult_verified),
+      role,
+      goals: [],
+      streakDays: p?.streak_days || 0,
+      bestStreak: p?.best_streak || 0,
+      totalCheckins: p?.total_checkins || 0,
+      lastCheckinDate: p?.last_checkin_date,
+      joinedDate: p?.created_at ? p.created_at.split('T')[0] : baghdadToday,
+      membership: {
+        tier: isEffectivePremium ? 'premium' : 'free',
+        startDate: sub?.start_date ? String(sub.start_date).split('T')[0] : undefined,
+        validUntil: sub?.valid_until ? String(sub.valid_until).split('T')[0] : undefined,
+        durationDays: sub?.duration_days ?? undefined,
+        subscriptionStatus: sub?.status,
+        subscriptionId: sub?.id,
+        autoRenew: false
+      },
+      currentChallengeId: p?.current_challenge_id || 'challenge_7_day',
+      completedChallengeDays: {},
+      bookmarks: [],
+      phoneNumber: p?.phone_number,
+      applicationStatus: appStatus,
+      paymentStatus: payStatus,
+      onboardingCompleted: role === 'admin' ? true : Boolean(p?.onboarding_completed),
+      onboardingCompletedAt: p?.onboarding_completed_at,
+      mustChangePassword: Boolean(p?.must_change_password),
+      preferences: {
+        dailyReminder: p?.daily_reminder ?? true,
+        reminderTime: p?.reminder_time || '21:30',
+        anonymousInCommunity: p?.anonymous_in_community ?? true,
+        allowAudioReflections: true
+      }
+    };
+
+    return { profile, betaStatus };
+  }
+};
+
+// ----------------------------------------------------------------------------
+// DATABASE SERVICE (Check-ins, Challenges, Academy, Community, Admin)
+// ----------------------------------------------------------------------------
+export const dbService = {
+  // DAILY CHECK-INS
+  async fetchCheckins(userId: string): Promise<DailyCheckIn[]> {
+    if (!isSupabaseConfigured()) {
+      return getMockData<DailyCheckIn[]>(`checkins_${userId}`, [
+        {
+          id: 'chk_init',
+          userId,
+          date: new Date().toISOString().split('T')[0],
+          mood: 'great',
+          moodScore: 5,
+          energyScore: 4,
+          focusScore: 4,
+          sleepScore: 4,
+          controlScore: 5,
+          cleanDay: true,
+          urgeIntensity: 2,
+          completedHabits: ['habit_mindfulness', 'habit_physical_exercise'],
+          reflection: 'ئەمڕۆ هەستم زۆر بە ئارامی کرد و پابەندی خشتەی ڕۆژانەم بووم.',
+          notes: 'ئەمڕۆ هەستم زۆر بە ئارامی کرد و پابەندی خشتەی ڕۆژانەم بووم.',
+          createdAt: new Date().toISOString()
+        }
+      ]);
+    }
+
+    const { data, error } = await supabase
+      .from('daily_checkins')
+      .select('*')
+      .eq('user_id', userId)
+      .order('date', { ascending: false });
+
+    if (error) throw new Error(error.message);
+
+    return (data || []).map(d => ({
+      id: d.id,
+      userId: d.user_id,
+      date: d.date,
+      mood: d.mood,
+      moodScore: Number(d.mood_score) || (d.mood === 'great' ? 5 : d.mood === 'good' ? 4 : d.mood === 'neutral' ? 3 : 2),
+      energyScore: Number(d.energy_score) || 3,
+      focusScore: Number(d.focus_score) || 3,
+      sleepScore: Number(d.sleep_score) || 3,
+      controlScore: Number(d.control_score) || (d.clean_day ? 5 : 2),
+      cleanDay: d.clean_day,
+      urgeIntensity: d.urge_intensity,
+      completedHabits: d.completed_habits || [],
+      reflection: d.reflection,
+      notes: d.notes || d.reflection || '',
+      createdAt: d.created_at
+    }));
+  },
+
+  async saveCheckin(userId: string, data: Partial<DailyCheckIn>, currentProfile: UserProfile): Promise<{ checkin: DailyCheckIn; updatedProfile: UserProfile }> {
+    const today = data.date || new Date().toISOString().split('T')[0];
+
+    if (!isSupabaseConfigured()) {
+      const checkins = getMockData<DailyCheckIn[]>(`checkins_${userId}`, []);
+      const existingIdx = checkins.findIndex(c => c.date === today);
+
+      const record: DailyCheckIn = {
+        id: `chk_${Date.now()}`,
+        userId,
+        date: today,
+        mood: data.mood || 'good',
+        moodScore: data.moodScore || (data.mood === 'great' ? 5 : 4),
+        energyScore: data.energyScore || 3,
+        focusScore: data.focusScore || 3,
+        sleepScore: data.sleepScore || 3,
+        controlScore: data.controlScore || (data.cleanDay ? 5 : 3),
+        cleanDay: Boolean(data.cleanDay),
+        urgeIntensity: Number(data.urgeIntensity || 0),
+        completedHabits: data.completedHabits || [],
+        reflection: data.reflection || '',
+        notes: data.notes || data.reflection || '',
+        createdAt: new Date().toISOString()
+      };
+
+      if (existingIdx >= 0) {
+        checkins[existingIdx] = record;
+      } else {
+        checkins.unshift(record);
+        currentProfile.totalCheckins += 1;
+        if (data.cleanDay) {
+          currentProfile.streakDays += 1;
+          if (currentProfile.streakDays > currentProfile.bestStreak) {
+            currentProfile.bestStreak = currentProfile.streakDays;
+          }
+        } else {
+          currentProfile.streakDays = 0;
+        }
+      }
+      currentProfile.lastCheckinDate = today;
+
+      setMockData(`checkins_${userId}`, checkins);
+      setMockData(`profile_${userId}`, currentProfile);
+
+      return { checkin: record, updatedProfile: currentProfile };
+    }
+
+    // Live Supabase insert/upsert (DB trigger sync_profile_checkin_stats calculates streak & totals)
+    const { data: inserted, error } = await supabase
+      .from('daily_checkins')
+      .upsert({
+        user_id: userId,
+        date: today,
+        mood: data.mood || 'good',
+        mood_score: Number(data.moodScore || 4),
+        energy_score: Number(data.energyScore || 3),
+        focus_score: Number(data.focusScore || 3),
+        sleep_score: Number(data.sleepScore || 3),
+        control_score: Number(data.controlScore || (data.cleanDay ? 5 : 3)),
+        clean_day: Boolean(data.cleanDay),
+        urge_intensity: Number(data.urgeIntensity || 0),
+        completed_habits: data.completedHabits || [],
+        reflection: data.reflection || '',
+        notes: data.notes || data.reflection || ''
+      }, { onConflict: 'user_id,date' })
+      .select()
+      .single();
+
+    if (error) throw new Error(error.message);
+
+    // Read authoritative streak & totals computed by PostgreSQL trigger
+    const { data: refreshedProfile } = await supabase
+      .from('profiles')
+      .select('streak_days, best_streak, total_checkins, last_checkin_date')
+      .eq('id', userId)
+      .maybeSingle();
+
+    const updatedProfile: UserProfile = {
+      ...currentProfile,
+      streakDays: refreshedProfile?.streak_days ?? currentProfile.streakDays,
+      bestStreak: refreshedProfile?.best_streak ?? currentProfile.bestStreak,
+      totalCheckins: refreshedProfile?.total_checkins ?? currentProfile.totalCheckins,
+      lastCheckinDate: refreshedProfile?.last_checkin_date ?? today
+    };
+
+    return {
+      checkin: {
+        id: inserted.id,
+        userId: inserted.user_id,
+        date: inserted.date,
+        mood: inserted.mood,
+        moodScore: Number(inserted.mood_score) || (inserted.mood === 'great' ? 5 : 4),
+        energyScore: Number(inserted.energy_score) || 3,
+        focusScore: Number(inserted.focus_score) || 3,
+        sleepScore: Number(inserted.sleep_score) || 3,
+        controlScore: Number(inserted.control_score) || (inserted.clean_day ? 5 : 3),
+        cleanDay: inserted.clean_day,
+        urgeIntensity: inserted.urge_intensity,
+        completedHabits: inserted.completed_habits,
+        reflection: inserted.reflection,
+        notes: inserted.notes || inserted.reflection || '',
+        createdAt: inserted.created_at
+      },
+      updatedProfile
+    };
+  },
+
+  // CHALLENGES
+  async fetchChallenges(): Promise<Challenge[]> {
+    if (!isSupabaseConfigured()) {
+      return SEED_CHALLENGES;
+    }
+
+    const { data, error } = await supabase.from('challenges').select('*');
+    if (error || !data || data.length === 0) {
+      return SEED_CHALLENGES;
+    }
+
+    // Merge with seed challenge week curricula
+    return SEED_CHALLENGES.map(sc => {
+      const dbItem = data.find(d => d.id === sc.id);
+      if (dbItem) {
+        return {
+          ...sc,
+          titleKu: dbItem.title_ku || sc.titleKu,
+          summaryKu: dbItem.summary_ku || sc.summaryKu,
+          enrolledCount: dbItem.enrolled_count || sc.enrolledCount
+        };
+      }
+      return sc;
+    });
+  },
+
+  async enrollChallenge(userId: string, challengeId: string): Promise<void> {
+    if (!isSupabaseConfigured()) {
+      return;
+    }
+
+    await supabase.from('user_challenge_progress').upsert({
+      user_id: userId,
+      challenge_id: challengeId,
+      status: 'active'
+    }, { onConflict: 'user_id,challenge_id' });
+
+    await supabase.from('profiles').update({ current_challenge_id: challengeId }).eq('id', userId);
+  },
+
+  async completeChallengeDay(userId: string, challengeId: string, dayNumber: number, existingDays: number[]): Promise<number[]> {
+    const updated = Array.from(new Set([...existingDays, dayNumber])).sort((a, b) => a - b);
+
+    if (!isSupabaseConfigured()) {
+      const prof = getMockData<UserProfile>(`profile_${userId}`, null as any);
+      if (prof) {
+        if (!prof.completedChallengeDays) prof.completedChallengeDays = {};
+        prof.completedChallengeDays[challengeId] = updated;
+        setMockData(`profile_${userId}`, prof);
+      }
+      return updated;
+    }
+
+    await supabase.from('user_challenge_progress').upsert({
+      user_id: userId,
+      challenge_id: challengeId,
+      completed_days: updated,
+      status: 'active'
+    }, { onConflict: 'user_id,challenge_id' });
+
+    return updated;
+  },
+
+  // ACADEMY
+  async fetchAcademy(isAdultVerified: boolean): Promise<AcademyArticle[]> {
+    if (!isSupabaseConfigured()) {
+      return SEED_ACADEMY_ARTICLES.map(art => {
+        if (art.isAgeGated && !isAdultVerified) {
+          return {
+            ...art,
+            contentKu: ['ئەم بابەتە تایبەتە بە ئەندامانی پێگەیشتووی سەروو ١٨ ساڵ. تکایە لە بەشی هەژمار تەمەنت پشتڕاست بکەرەوە.'],
+            keyTakeawayKu: 'پێویستی بە تەمەنی سەروو ١٨ ساڵ هەیە.'
+          };
+        }
+        return art;
+      });
+    }
+
+    const { data: courses } = await supabase.from('courses').select('*');
+    if (!courses || courses.length === 0) {
+      return SEED_ACADEMY_ARTICLES;
+    }
+
+    return SEED_ACADEMY_ARTICLES;
+  },
+
+  // COMMUNITY
+  async fetchCommunityPosts(isAdultVerified: boolean): Promise<CommunityPost[]> {
+    if (!isSupabaseConfigured()) {
+      const posts = getMockData<CommunityPost[]>('community_posts', SEED_COMMUNITY_POSTS);
+      return posts.filter(p => !p.isFlagged && (!p.isAdultSection || isAdultVerified));
+    }
+
+    let query = supabase.from('community_posts').select('*').eq('is_flagged', false).order('created_at', { ascending: false });
+    if (!isAdultVerified) {
+      query = query.eq('is_adult_section', false);
+    }
+
+    const { data, error } = await query;
+    if (error) throw new Error(error.message);
+
+    return (data || []).map(d => ({
+      id: d.id,
+      authorId: d.author_id,
+      authorAlias: d.author_alias,
+      authorTier: 'free',
+      category: d.category,
+      categoryKu: d.category_ku,
+      contentKu: d.content_ku,
+      streakDayAtPost: d.streak_day_at_post,
+      likesCount: d.likes_count,
+      isAdultSection: d.is_adult_section,
+      replies: [],
+      createdAt: d.created_at ? d.created_at.split('T')[0] : '٢٠٢٦-١٠-٣١'
+    }));
+  },
+
+  async createPost(userId: string, authorAlias: string, contentKu: string, category: any, isAdultSection: boolean): Promise<CommunityPost> {
+    const categoryLabels: Record<string, string> = {
+      celebration: 'سەرکەوتنی گەورە',
+      reflection: 'تێڕامان و ئەزموون',
+      question: 'پرسیار و گفتوگۆ',
+      encouragement: 'هاندانی هاوڕێیان'
+    };
+
+    if (!isSupabaseConfigured()) {
+      const posts = getMockData<CommunityPost[]>('community_posts', SEED_COMMUNITY_POSTS);
+      const newPost: CommunityPost = {
+        id: `post_${Date.now()}`,
+        authorId: userId,
+        authorAlias,
+        authorTier: 'free',
+        category,
+        categoryKu: categoryLabels[category] || 'تێڕامان',
+        contentKu: contentKu.trim(),
+        streakDayAtPost: 5,
+        likesCount: 0,
+        replies: [],
+        createdAt: new Date().toISOString().split('T')[0],
+        isAdultSection
+      };
+      posts.unshift(newPost);
+      setMockData('community_posts', posts);
+      return newPost;
+    }
+
+    const { data, error } = await supabase.from('community_posts').insert({
+      author_id: userId,
+      author_alias: authorAlias,
+      content_ku: contentKu.trim(),
+      category,
+      category_ku: categoryLabels[category] || 'تێڕامان',
+      is_adult_section: isAdultSection
+    }).select().single();
+
+    if (error) throw new Error(error.message);
+
+    return {
+      id: data.id,
+      authorId: data.author_id,
+      authorAlias: data.author_alias,
+      authorTier: 'free',
+      category: data.category,
+      categoryKu: data.category_ku,
+      contentKu: data.content_ku,
+      streakDayAtPost: data.streak_day_at_post,
+      likesCount: data.likes_count,
+      isAdultSection: data.is_adult_section,
+      replies: [],
+      createdAt: data.created_at.split('T')[0]
+    };
+  },
+
+  // PROFILE UPDATES (Permitted non-sensitive columns only; restricted flags enforced in PostgreSQL)
+  async updateProfile(userId: string, data: Partial<UserProfile>): Promise<void> {
+    if (!isSupabaseConfigured()) {
+      const prof = getMockData<UserProfile>(`profile_${userId}`, null as any);
+      if (prof) {
+        Object.assign(prof, data);
+        setMockData(`profile_${userId}`, prof);
+      }
+      return;
+    }
+
+    const payload: Record<string, any> = { updated_at: new Date().toISOString() };
+    if (data.firstName) payload.first_name = data.firstName;
+    if (data.lastName !== undefined) payload.last_name = data.lastName;
+    if (data.phoneNumber !== undefined) payload.phone_number = data.phoneNumber;
+    if (data.currentChallengeId) payload.current_challenge_id = data.currentChallengeId;
+    if (data.preferences) {
+      if (data.preferences.dailyReminder !== undefined) payload.daily_reminder = data.preferences.dailyReminder;
+      if (data.preferences.reminderTime) payload.reminder_time = data.preferences.reminderTime;
+      if (data.preferences.anonymousInCommunity !== undefined) payload.anonymous_in_community = data.preferences.anonymousInCommunity;
+    }
+
+    if (Object.keys(payload).length <= 1) {
+      return;
+    }
+
+    const { error } = await supabase.from('profiles').update(payload).eq('id', userId);
+    if (error) throw new Error(error.message);
+  },
+
+  // CLOSED BETA & ADMIN MANAGEMENT
+  async fetchBetaTesters(): Promise<DbBetaAccess[]> {
+    if (!isSupabaseConfigured()) {
+      const users = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
+        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
+        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
+        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
+      });
+
+      return Object.entries(users).map(([email, u], idx) => ({
+        id: `beta_${idx}`,
+        user_id: `usr_${email.split('@')[0]}`,
+        email,
+        status: u.betaStatus,
+        created_at: '٢٠٢٦-١٠-٣١'
+      }));
+    }
+
+    const { data, error } = await supabase.from('beta_access').select('*').order('created_at', { ascending: false });
+    if (error) throw new Error(error.message);
+    return data || [];
+  },
+
+  async updateBetaStatus(userId: string, status: BetaAccessStatus, adminUserId: string): Promise<void> {
+    if (!isSupabaseConfigured()) {
+      const users = getMockData<Record<string, any>>('users', {});
+      for (const email of Object.keys(users)) {
+        if (`usr_${email.split('@')[0]}` === userId || email.includes(userId)) {
+          users[email].betaStatus = status;
+        }
+      }
+      setMockData('users', users);
+      return;
+    }
+
+    const { error } = await supabase
+      .from('beta_access')
+      .update({
+        status,
+        approved_at: status === 'approved' ? new Date().toISOString() : null,
+        approved_by: adminUserId
+      })
+      .eq('user_id', userId);
+
+    if (error) throw new Error(error.message);
+  },
+
+  async fetchAdminAuditLogs(): Promise<AuditLogEntry[]> {
+    if (!isSupabaseConfigured()) {
+      return INITIAL_AUDIT_LOGS;
+    }
+
+    const { data } = await supabase.from('admin_audit_logs').select('*').order('created_at', { ascending: false });
+    if (!data || data.length === 0) return INITIAL_AUDIT_LOGS;
+
+    return data.map(d => ({
+      id: d.id,
+      actionKu: d.action_ku,
+      adminUsername: d.admin_username || 'سەرپەرشتیار',
+      targetKu: d.target_ku || 'سیستەم',
+      timestamp: d.created_at ? d.created_at.split('T')[0] : '٢٠٢٦-١٠-٣١'
+    }));
+  },
+
+  // PRIVATE ONBOARDING QUESTIONNAIRE (RLS isolated to owner only)
+  async saveOnboardingResponse(
+    userId: string,
+    payload: {
+      primaryReason: string;
+      difficultMoments: string;
+      lifeInterference: string;
+      desiredImprovement: string;
+      thirtyDayGoals: string[];
+      supportPreference: string;
+    }
+  ): Promise<{ completedAt: string }> {
+    const completedAt = new Date().toISOString();
+    if (!isSupabaseConfigured()) {
+      return { completedAt };
+    }
+
+    // One-time INSERT only (DB trigger handle_onboarding_submission updates profiles.onboarding_completed automatically)
+    const { error: insertError } = await supabase
+      .from('onboarding_responses')
+      .insert({
+        user_id: userId,
+        primary_reason: payload.primaryReason,
+        difficult_moments: payload.difficultMoments,
+        life_interference: payload.lifeInterference,
+        desired_improvement: payload.desiredImprovement,
+        thirty_day_goals: payload.thirtyDayGoals,
+        support_preference: payload.supportPreference,
+        completed_at: completedAt
+      });
+
+    if (insertError) {
+      const mapped = mapSupabaseAuthError(insertError);
+      throw new AuthServiceError(mapped.message, mapped.code);
+    }
+
+    return { completedAt };
+  },
+
+  async fetchOnboardingResponse(userId: string): Promise<OnboardingResponse | null> {
+    if (!isSupabaseConfigured()) {
+      return null;
+    }
+
+    const { data, error } = await supabase
+      .from('onboarding_responses')
+      .select('*')
+      .eq('user_id', userId)
+      .maybeSingle();
+
+    if (error || !data) {
+      return null;
+    }
+
+    return {
+      id: data.id,
+      userId: data.user_id,
+      primaryGoalKu: data.primary_reason,
+      screenTimeHoursKu: data.difficult_moments,
+      contentCategoryKu: data.life_interference,
+      sleepImpactLevelKu: data.desired_improvement,
+      desiredSupportKu: Array.isArray(data.thirty_day_goals) ? data.thirty_day_goals : [],
+      commitmentLevelKu: data.support_preference,
+      primaryReason: data.primary_reason,
+      difficultMoments: data.difficult_moments,
+      lifeInterference: data.life_interference,
+      desiredImprovement: data.desired_improvement,
+      thirtyDayGoals: Array.isArray(data.thirty_day_goals) ? data.thirty_day_goals : [],
+      supportPreference: data.support_preference,
+      completedAt: data.completed_at
+    };
+  },
+
+  // LIVE SUPABASE ADMIN DASHBOARD DATA & RPC ACTIONS (Strictly via authenticated admin RLS)
+  async fetchAdminDashboardData() {
+    const [
+      profilesRes,
+      rolesRes,
+      betaRes,
+      subsRes,
+      paymentsRes,
+      plansRes,
+      reportsRes,
+      postsRes,
+      logsRes
+    ] = await Promise.all([
+      supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+      supabase.from('user_roles').select('user_id, role'),
+      supabase.from('beta_access').select('*').order('created_at', { ascending: false }),
+      supabase.from('subscriptions').select('*').order('created_at', { ascending: false }),
+      supabase.from('payment_records').select('*').order('created_at', { ascending: false }),
+      supabase.from('membership_plans').select('*').eq('is_active', true),
+      supabase.from('reports').select('*').order('created_at', { ascending: false }),
+      supabase.from('community_posts').select('*').order('created_at', { ascending: false }),
+      supabase.from('admin_audit_logs').select('*').order('created_at', { ascending: false })
+    ]);
+
+    if (profilesRes.error) {
+      throw new Error(`هەڵە لە خوێندنەوەی پڕۆفایلەکان: ${profilesRes.error.message}`);
+    }
+    if (rolesRes.error) {
+      throw new Error(`هەڵە لە خوێندنەوەی دەسەڵاتەکان: ${rolesRes.error.message}`);
+    }
+
+    const roleMap = new Map<string, UserRoleType>();
+    for (const r of rolesRes.data || []) {
+      roleMap.set(r.user_id, r.role as UserRoleType);
+    }
+
+    const subMap = new Map<string, any>();
+    for (const s of subsRes.data || []) {
+      subMap.set(s.user_id, s);
+    }
+
+    const profiles = profilesRes.data || [];
+
+    const users = profiles.map((p: any) => {
+      const sub = subMap.get(p.id);
+      const userRole = roleMap.get(p.id) || 'user';
+      return {
+        id: p.id,
+        email: p.email || '',
+        phoneNumber: p.phone_number || '',
+        username: p.email ? p.email.split('@')[0] : p.id.slice(0, 8),
+        firstName: p.first_name || '',
+        lastName: p.last_name || '',
+        ageCategory: p.age_category || '18_24',
+        isAdultVerified: Boolean(p.is_adult_verified),
+        role: userRole,
+        streakDays: p.streak_days || 0,
+        totalCheckins: p.total_checkins || 0,
+        membershipTier: sub?.status === 'active' || userRole === 'admin' ? 'premium' : 'free',
+        joinedDate: p.created_at ? String(p.created_at).split('T')[0] : '',
+        mustChangePassword: Boolean(p.must_change_password)
+      };
+    });
+
+    const applicants = profiles.map((p: any) => {
+      const sub = subMap.get(p.id);
+      const userRole = roleMap.get(p.id) || 'user';
+      return {
+        id: p.id,
+        userId: p.id,
+        fullName: `${p.first_name || ''} ${p.last_name || ''}`.trim() || p.email || p.id,
+        phoneNumber: p.phone_number || '',
+        email: p.email || '',
+        joinedDate: p.created_at ? String(p.created_at).split('T')[0] : '',
+        createdAt: p.created_at,
+        onboardingCompleted: Boolean(p.onboarding_completed),
+        onboardingCompletedAt: p.onboarding_completed_at,
+        paymentStatus: p.payment_status || 'unpaid',
+        applicationStatus: p.application_status || (userRole === 'admin' ? 'approved' : 'pending'),
+        role: userRole,
+        streakDays: p.streak_days || 0,
+        mustChangePassword: Boolean(p.must_change_password),
+        membershipStartDate: sub?.start_date ? String(sub.start_date).split('T')[0] : undefined,
+        membershipValidUntil: sub?.valid_until ? String(sub.valid_until).split('T')[0] : undefined,
+        membershipDurationDays: sub?.duration_days ?? undefined,
+        subscriptionStatus: sub?.status
+      };
+    });
+
+    const betaTesters = (betaRes.data || []).map((b: any) => ({
+      userId: b.user_id,
+      email: b.email,
+      fullName: b.email ? b.email.split('@')[0] : 'tester',
+      status: b.status as BetaAccessStatus,
+      approvedAt: b.approved_at,
+      notes: b.status === 'approved' ? 'پەسەندکراوە' : b.status === 'suspended' ? 'ڕاگیراوە' : 'لە چاوەڕوانیدایە'
+    }));
+
+    const records = (paymentsRes.data || []).map((r: any) => ({
+      id: r.id,
+      userId: r.user_id,
+      provider: r.provider,
+      planId: r.plan_id,
+      planType: r.plan_type || 'one_time',
+      amountIqd: r.amount_iqd,
+      currency: r.currency || 'IQD',
+      status: r.status,
+      externalReferenceId: r.external_reference_id,
+      paymentUrl: r.payment_url,
+      qrCodeData: r.qr_code_data,
+      readableCode: r.readable_code,
+      errorMessage: r.error_message,
+      metadata: r.metadata,
+      createdAt: r.created_at,
+      paidAt: r.paid_at
+    }));
+
+    const subscriptions = (subsRes.data || []).map((s: any) => ({
+      id: s.id,
+      userId: s.user_id,
+      tier: s.tier || 'free',
+      planId: s.plan_id,
+      planType: s.plan_type || 'one_time',
+      provider: s.provider,
+      status: s.status,
+      durationDays: s.duration_days ?? undefined,
+      startDate: s.start_date ? String(s.start_date).split('T')[0] : undefined,
+      validUntil: s.valid_until ? String(s.valid_until).split('T')[0] : undefined,
+      autoRenew: false as const,
+      approvedBy: s.approved_by,
+      approvedAt: s.approved_at,
+      lastPaymentRecordId: s.last_payment_record_id
+    }));
+
+    const plans = (plansRes.data || []).map((pl: any) => ({
+      id: pl.id,
+      planType: pl.plan_type || 'one_time',
+      nameKu: pl.name_ku,
+      descriptionKu: pl.description_ku,
+      priceIqd: pl.price_iqd,
+      durationDays: pl.duration_days ?? null,
+      isActive: Boolean(pl.is_active),
+      featuresKu: Array.isArray(pl.features_ku) ? pl.features_ku : []
+    }));
+
+    const totalRevenueIqd = records
+      .filter((r: any) => r.status === 'paid')
+      .reduce((acc: number, r: any) => acc + Number(r.amountIqd || 0), 0);
+
+    const reports = (reportsRes.data || []).map((rep: any) => ({
+      id: rep.id,
+      postId: rep.post_id,
+      reportedBy: rep.reported_by,
+      reasonKu: rep.reason_ku,
+      status: rep.status,
+      createdAt: rep.created_at
+    }));
+
+    const posts = (postsRes.data || []).map((d: any) => ({
+      id: d.id,
+      authorId: d.author_id,
+      authorAlias: d.author_alias,
+      authorTier: 'free' as const,
+      category: d.category,
+      categoryKu: d.category_ku,
+      contentKu: d.content_ku,
+      streakDayAtPost: d.streak_day_at_post,
+      likesCount: d.likes_count,
+      isAdultSection: d.is_adult_section,
+      isFlagged: d.is_flagged,
+      replies: [],
+      createdAt: d.created_at ? String(d.created_at).split('T')[0] : ''
+    }));
+
+    const logs = (logsRes.data || []).map((d: any) => ({
+      id: d.id,
+      actionKu: d.action_ku,
+      adminUsername: d.admin_username || 'سەرپەرشتیار',
+      targetKu: d.target_ku || 'سیستەم',
+      timestamp: d.created_at ? String(d.created_at).split('T')[0] : ''
+    }));
+
+    return {
+      users,
+      applicants,
+      betaTesters,
+      records,
+      subscriptions,
+      plans,
+      totalRevenueIqd,
+      reports,
+      posts,
+      logs
+    };
+  },
+
+  async adminManageMembership(params: {
+    targetUserId: string;
+    action: 'approve' | 'extend' | 'suspend' | 'restore' | 'reject';
+    startDate?: string;
+    durationDays?: number;
+    validUntil?: string;
+    reason?: string;
+    markPaidManual?: boolean;
+  }) {
+    const rpcPayload: Record<string, any> = {
+      p_target_user_id: params.targetUserId,
+      p_action: params.action,
+      p_start_date: params.startDate || null,
+      p_duration_days: params.durationDays ?? null,
+      p_valid_until: params.validUntil || null,
+      p_reason: params.reason || null,
+      p_mark_paid_manual: Boolean(params.markPaidManual)
+    };
+    const { data, error } = await supabase.rpc('admin_manage_membership_approval', rpcPayload);
+    if (error) {
+      if (!params.markPaidManual && /Could not find the function/i.test(error.message)) {
+        const { p_mark_paid_manual: _ignored, ...sixArgPayload } = rpcPayload;
+        const retry = await supabase.rpc('admin_manage_membership_approval', sixArgPayload);
+        if (retry.error) throw new Error(retry.error.message);
+        return retry.data;
+      }
+      throw new Error(error.message);
+    }
+    return data;
+  },
+
+  async adminManageRefund(params: {
+    targetUserId: string;
+    action: 'mark_refund_required' | 'mark_refunded';
+    refundReference?: string;
+    reason?: string;
+  }) {
+    const { data, error } = await supabase.rpc('admin_manage_payment_refund', {
+      p_target_user_id: params.targetUserId,
+      p_action: params.action,
+      p_refund_reference: params.refundReference || null,
+      p_reason: params.reason || null
+    });
+    if (error) throw new Error(error.message);
+    return data;
+  },
+
+  async adminUpdatePlanPrice(planId: string, priceIqd: number) {
+    if (!Number.isFinite(priceIqd) || priceIqd <= 0) {
+      throw new Error('نرخی پلان دەبێت لە سفر گەورەتر بێت.');
+    }
+    const { data, error } = await supabase
+      .from('membership_plans')
+      .update({ price_iqd: Math.round(priceIqd), updated_at: new Date().toISOString() })
+      .eq('id', planId)
+      .select()
+      .single();
+    if (error) throw new Error(error.message);
+    return {
+      id: data.id,
+      planType: data.plan_type || 'one_time',
+      nameKu: data.name_ku,
+      descriptionKu: data.description_ku,
+      priceIqd: data.price_iqd,
+      durationDays: data.duration_days ?? null,
+      isActive: Boolean(data.is_active),
+      featuresKu: Array.isArray(data.features_ku) ? data.features_ku : []
+    };
+  },
+
+  async adminModerateReport(reportId: string, postId: string | undefined, action: 'dismiss' | 'hide_post' | 'delete_post') {
+    if (action === 'hide_post' && postId) {
+      const { error: postErr } = await supabase.from('community_posts').update({ is_flagged: true }).eq('id', postId);
+      if (postErr) throw new Error(postErr.message);
+    } else if (action === 'delete_post' && postId) {
+      const { error: postErr } = await supabase.from('community_posts').delete().eq('id', postId);
+      if (postErr) throw new Error(postErr.message);
+    }
+    const nextStatus = action === 'dismiss' ? 'dismissed' : 'resolved';
+    const { error } = await supabase.from('reports').update({ status: nextStatus }).eq('id', reportId);
+    if (error) throw new Error(error.message);
+  }
+};
+
+export const betaAccessService = {
+  async getBetaTesters() {
+    const list = await dbService.fetchBetaTesters();
+    return list.map(b => ({
+      userId: b.user_id,
+      email: b.email,
+      fullName: b.email.split('@')[0],
+      status: b.status,
+      notes: b.status === 'approved' ? 'پەسەندکراوە' : b.status === 'suspended' ? 'ڕاگیراوە' : 'لە چاوەڕوانیدایە'
+    }));
+  },
+
+  async updateBetaStatus(userId: string, newStatus: BetaAccessStatus, adminUserId?: string) {
+    let resolvedAdminId = adminUserId;
+    if (isSupabaseConfigured() && (!resolvedAdminId || resolvedAdminId === 'admin')) {
+      const { data } = await supabase.auth.getUser();
+      resolvedAdminId = data?.user?.id || '';
+    }
+    await dbService.updateBetaStatus(userId, newStatus, resolvedAdminId || 'admin');
+  },
+
+  async inviteBetaTester(email: string, fullName: string, invitedBy: string) {
+    if (!isSupabaseConfigured()) {
+      const users = getMockData<Record<string, any>>('users', {});
+      users[email.toLowerCase()] = {
+        role: 'user',
+        betaStatus: 'pending',
+        name: fullName || email.split('@')[0]
+      };
+      setMockData('users', users);
+      return;
+    }
+
+    const { error } = await supabase.from('beta_access').insert({
+      email: email.toLowerCase(),
+      status: 'pending',
+      invited_by: invitedBy
+    });
+    if (error) throw new Error(error.message);
+  }
+};
+

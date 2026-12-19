@@ -1,0 +1,3793 @@
+{
+  "users": {
+    "user_admin_demo": {
+      "id": "user_admin_demo",
+      "telegramId": 123456789,
+      "username": "kurdreset_admin",
+      "firstName": "سەرپەرشتیاری سەرەکی",
+      "lastName": "کورد ڕیسێت",
+      "ageCategory": "25_35",
+      "isAdultVerified": true,
+      "role": "admin",
+      "goals": [
+        "خۆڕاگرتن بەرامبەر پۆرنۆگرافی",
+        "ڕێکخستنی کات و مۆبایل",
+        "وەرزش و خەوی تەندروست"
+      ],
+      "streakDays": 45,
+      "bestStreak": 60,
+      "totalCheckins": 52,
+      "lastCheckinDate": "2026-11-02",
+      "joinedDate": "٢٠٢٦-٠١-١٠",
+      "membership": {
+        "tier": "premium",
+        "validUntil": "٢٠٢٧-٠١-١٠",
+        "totalPaidIqd": 120000,
+        "subscriptionId": "sub_admin_demo"
+      },
+      "currentChallengeId": "challenge_30_day",
+      "completedChallengeDays": {
+        "challenge_7_day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "challenge_30_day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ]
+      },
+      "bookmarks": [
+        "art_dopamine_101",
+        "art_porn_effects"
+      ],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:30",
+        "anonymousInCommunity": false,
+        "allowAudioReflections": true
+      }
+    },
+    "user_standard_demo": {
+      "id": "user_standard_demo",
+      "telegramId": 88992211,
+      "username": "rawan_kurd",
+      "firstName": "ڕەوان",
+      "lastName": "محەممەد",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "goals": [
+        "ڕزگاربوون لە شاشە",
+        "گەڕاندنەوەی فۆکەس",
+        "پابەندبوون بە وەرزش"
+      ],
+      "streakDays": 14,
+      "bestStreak": 14,
+      "totalCheckins": 14,
+      "lastCheckinDate": "2026-11-02",
+      "joinedDate": "٢٠٢٦-١٠-١٧",
+      "membership": {
+        "tier": "premium",
+        "validUntil": "٢٠٢٦-١١-١٧",
+        "starsPaidTotal": 250
+      },
+      "currentChallengeId": "challenge_30_day",
+      "completedChallengeDays": {
+        "challenge_7_day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "challenge_30_day": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ]
+      },
+      "bookmarks": [
+        "art_dopamine_101"
+      ],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "22:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "user_new_demo": {
+      "id": "user_new_demo",
+      "telegramId": 55443322,
+      "username": "delan_k",
+      "firstName": "دیلان",
+      "lastName": "ئەحمەد",
+      "ageCategory": "18_24",
+      "isAdultVerified": false,
+      "role": "user",
+      "goals": [],
+      "streakDays": 0,
+      "bestStreak": 0,
+      "totalCheckins": 0,
+      "joinedDate": "2026-11-02",
+      "membership": {
+        "tier": "free"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": false,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794609634609": {
+      "id": "test_dur_usr_1794609634609",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refund_required",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-01",
+        "validUntil": "2020-01-01",
+        "durationDays": 26723,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794609634609"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794610839830": {
+      "id": "test_dur_usr_1794610839830",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794610839830"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794616557604": {
+      "id": "test_dur_usr_1794616557604",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794616557604"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794616573378": {
+      "id": "test_dur_usr_1794616573378",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794616573378"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794664480508": {
+      "id": "test_dur_usr_1794664480508",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794664480508"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794665197931": {
+      "id": "test_dur_usr_1794665197931",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794665197931"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794665669658": {
+      "id": "test_dur_usr_1794665669658",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794665669658"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794666204069": {
+      "id": "test_dur_usr_1794666204069",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794666204069"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794669144502": {
+      "id": "test_dur_usr_1794669144502",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794669144502"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794669156539": {
+      "id": "test_dur_usr_1794669156539",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794669156539"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794670710899": {
+      "id": "test_dur_usr_1794670710899",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-14",
+        "validUntil": "2026-12-13",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794670710899"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    },
+    "test_dur_usr_1794691666655": {
+      "id": "test_dur_usr_1794691666655",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-11-15",
+        "validUntil": "2026-12-14",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1794691666655"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
+    }
+  },
+  "checkins": [
+    {
+      "id": "chk_demo_1",
+      "userId": "user_standard_demo",
+      "date": "2026-10-20",
+      "mood": "good",
+      "moodScore": 3,
+      "energyScore": 2,
+      "focusScore": 2,
+      "sleepScore": 3,
+      "controlScore": 3,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-20T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_2",
+      "userId": "user_standard_demo",
+      "date": "2026-10-21",
+      "mood": "good",
+      "moodScore": 3,
+      "energyScore": 3,
+      "focusScore": 3,
+      "sleepScore": 2,
+      "controlScore": 3,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-21T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_3",
+      "userId": "user_standard_demo",
+      "date": "2026-10-22",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 3,
+      "focusScore": 3,
+      "sleepScore": 3,
+      "controlScore": 4,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-22T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_4",
+      "userId": "user_standard_demo",
+      "date": "2026-10-23",
+      "mood": "good",
+      "moodScore": 3,
+      "energyScore": 3,
+      "focusScore": 4,
+      "sleepScore": 4,
+      "controlScore": 4,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-23T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_5",
+      "userId": "user_standard_demo",
+      "date": "2026-10-24",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 4,
+      "focusScore": 3,
+      "sleepScore": 3,
+      "controlScore": 4,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-24T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_6",
+      "userId": "user_standard_demo",
+      "date": "2026-10-25",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 3,
+      "focusScore": 4,
+      "sleepScore": 4,
+      "controlScore": 3,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-25T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_7",
+      "userId": "user_standard_demo",
+      "date": "2026-10-26",
+      "mood": "good",
+      "moodScore": 3,
+      "energyScore": 4,
+      "focusScore": 4,
+      "sleepScore": 4,
+      "controlScore": 4,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-26T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_8",
+      "userId": "user_standard_demo",
+      "date": "2026-10-27",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 4,
+      "focusScore": 4,
+      "sleepScore": 3,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-27T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_9",
+      "userId": "user_standard_demo",
+      "date": "2026-10-28",
+      "mood": "good",
+      "moodScore": 5,
+      "energyScore": 4,
+      "focusScore": 5,
+      "sleepScore": 4,
+      "controlScore": 4,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-28T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_10",
+      "userId": "user_standard_demo",
+      "date": "2026-10-29",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 3,
+      "focusScore": 4,
+      "sleepScore": 4,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-29T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_11",
+      "userId": "user_standard_demo",
+      "date": "2026-10-30",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 4,
+      "focusScore": 5,
+      "sleepScore": 5,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-30T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_12",
+      "userId": "user_standard_demo",
+      "date": "2026-10-31",
+      "mood": "good",
+      "moodScore": 5,
+      "energyScore": 4,
+      "focusScore": 4,
+      "sleepScore": 4,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-10-31T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_13",
+      "userId": "user_standard_demo",
+      "date": "2026-11-01",
+      "mood": "good",
+      "moodScore": 4,
+      "energyScore": 5,
+      "focusScore": 5,
+      "sleepScore": 4,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 2,
+      "completedHabits": [
+        "habit_mindfulness",
+        "habit_physical_exercise"
+      ],
+      "reflection": "",
+      "notes": "",
+      "createdAt": "2026-11-01T12:55:08.785Z"
+    },
+    {
+      "id": "chk_demo_14",
+      "userId": "user_standard_demo",
+      "date": "2026-11-02",
+      "mood": "good",
+      "moodScore": 5,
+      "energyScore": 4,
+      "focusScore": 5,
+      "sleepScore": 4,
+      "controlScore": 5,
+      "cleanDay": true,
+      "urgeIntensity": 0,
+      "completedHabits": [],
+      "reflection": "",
+      "notes": "تۆماری تاقیکاری سەرکەوتوو",
+      "createdAt": "2026-11-02T12:55:08.785Z"
+    }
+  ],
+  "challenges": [
+    {
+      "id": "challenge_7_day",
+      "slug": "starter-7-day",
+      "titleKu": "بەرنامەی دەستپێکی ٧ ڕۆژە: فۆکەس و ژینگەی پاک",
+      "badgeKu": "دەستپێک",
+      "summaryKu": "هەنگاوی یەکەم بۆ هەر کەسێک کە دەیەوێت بە کۆنترۆڵکردنی تەلەفۆن و پاراستنی فۆکەس دەستپێبکات.",
+      "durationDays": 7,
+      "stageCount": 1,
+      "isPremium": false,
+      "isAgeGated": false,
+      "enrolledCount": 3840,
+      "weeks": [
+        {
+          "weekNumber": 1,
+          "titleKu": "هەفتەی یەکەم: خاوێنکردنەوەی هۆشیاری",
+          "descriptionKu": "دەستنیشانکردنی کاتە پڕمەترسییەکان و ڕێکخستنی شاشەی مۆبایل.",
+          "days": [
+            {
+              "dayNumber": 1,
+              "titleKu": "ڕۆژی ١: بەخێربێیت بۆ گەشتەکە و ناسینی خاڵی دەستپێک",
+              "conceptKu": "بۆچی دەمانەوێت گۆڕانکاری بکەین؟ هۆشیاربوون لە زیانەکانی کات بەفیڕۆدان و خووپێوەگرتن.",
+              "actionKu": "هۆکاری سەرەکی خۆت بنووسە: بۆچی دەتەوێت خۆت لەم خووە ڕزگار بکەیت؟",
+              "reflectionQuestionKu": "ژیانت چۆن دەبێت دوای یەک مانگ لە کۆنترۆڵکردنی تەواوی کات و وزەت؟",
+              "estimatedMinutes": 5
+            },
+            {
+              "dayNumber": 2,
+              "titleKu": "ڕۆژی ٢: پاککردنەوەی ژینگەی دیجیتاڵی",
+              "conceptKu": "ئەو شتانەی دەیبینیت، بیرکردنەوەت دیاری دەکەن. ئەگەر ژینگەکەت پڕ بێت لە وروژێنەر، ئیرادەت بەرگە ناگرێت.",
+              "actionKu": "سڕینەوەی ٣ ئەپی بێسوود و ئەنفۆڵۆکردنی ئەو ئەکاونتانەی هەستی خراپت پێدەبەخشن.",
+              "reflectionQuestionKu": "کام ئەپ زۆرترین کات و هێمنی لە تۆ دەدزێت لە ڕۆژدا؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 3,
+              "titleKu": "ڕۆژی ٣: دەستنیشانکردنی کاتە هەستیارەکان (HALT)",
+              "conceptKu": "زۆربەی کاتەکان ئارەزووی کتوپڕ کاتێک سەرهەڵدەدات کە مرۆڤ: برسییە (Hungry)، تووڕەیە (Angry)، تەنهایە (Lonely)، یان ماندووە (Tired).",
+              "actionKu": "کاتێک هەست بە بێزاری دەکەیت، لەبری شاشە، پەرداخێک ئاو بخۆرەوە و پشوو بدە.",
+              "reflectionQuestionKu": "لە کام کاتی ڕۆژدا هەست بە بێهێزی دەکەیت بەرامبەر شاشە؟ بەیانی زوو؟ درەنگانی شەو؟",
+              "estimatedMinutes": 6
+            },
+            {
+              "dayNumber": 4,
+              "titleKu": "ڕۆژی ٤: ڕێسای ٢٠ چرکەیی بۆ ئاستەنگ دروستکردن",
+              "conceptKu": "ئەگەر دەستگەیشتن بە خووی خراپ سەخت بکەیت (تەنانەت بە ٢٠ چرکەش)، مێشکت فریا دەکەوێت بیر بکاتەوە.",
+              "actionKu": "مۆبایلەکەت لە شوێنێکی دوور لە دەستت دابنێ لە کاتی کارکردن یان خوێندن.",
+              "reflectionQuestionKu": "ئەمڕۆ چۆن هەستت بە بێدەنگی ژوورەکەت کرد بەبێ تەلەفۆن؟",
+              "estimatedMinutes": 7
+            },
+            {
+              "dayNumber": 5,
+              "titleKu": "ڕۆژی ٥: بەستنی پەیوەندی کۆمەڵایەتی ڕاستەقینە",
+              "conceptKu": "دژبەری ئاڵوودەبوون خۆبەستنەوە نییە، بەڵکو پەیوەندی مرۆیی ڕاستەقینەیە.",
+              "actionKu": "تەلەفۆنێک بۆ هاوڕێیەکی دڵسۆزت بکە یان لەگەڵ ئەندامێکی خێزانەکەت گفتوگۆیەک بکە.",
+              "reflectionQuestionKu": "کەی دواین جار بوو بە دڵ و بە ئامادەیی تەواو گوێت لە ئازیزێکت گرت؟",
+              "estimatedMinutes": 10
+            },
+            {
+              "dayNumber": 6,
+              "titleKu": "ڕۆژی ٦: ڕاهێنانی بەردەوامی سەرنج و وەرزش",
+              "conceptKu": "مێشکی مرۆڤ پێویستی بە دۆپامینی سروشتییە کە لە وەرزش و فێربوونەوە بەدەست دێت نەک لە کورتە ڤیدیۆ و شاشە.",
+              "actionKu": "٢٠ خولەک وەرزش یان ڕێکردن بەبێ گوێگرتن لە هیچ شتێک بکە.",
+              "reflectionQuestionKu": "ئایا هەستت بە گەڕانەوەی ئارامی کرد لە دوای جوڵەی جەستەیی؟",
+              "estimatedMinutes": 12
+            },
+            {
+              "dayNumber": 7,
+              "titleKu": "ڕۆژی ٧: ئاهەنگگێڕان بە هەفتەی یەکەم و پلانی داهاتوو",
+              "conceptKu": "تۆ سەلماندت کە کۆنترۆڵی ژیانت بە دەستی خۆتە! ئێستا بنەمات داناوە بۆ گەشتە گەورەکە.",
+              "actionKu": "بڕوانامەی دەستپێک وەربگرە و ئامادەکاری بکە بۆ بەشداریکردن لە بەرنامەی ٣٠ ڕۆژەی سەرەکی.",
+              "reflectionQuestionKu": "چی فێربوویت لەم ٧ ڕۆژەدا دەربارەی ئیرادەی خۆت؟",
+              "estimatedMinutes": 10
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenge_30_day",
+      "slug": "reset-30-day",
+      "titleKu": "بەرنامەی سەرەکی ٣٠ ڕۆژەی ڕیسێت (RESET 30)",
+      "badgeKu": "پێشنیارکراو",
+      "summaryKu": "بەرنامەی نێودەوڵەتی چاکسازیی ٤ قۆناغی: خۆناسین، ژینگە، بەڕێوەبردنی ئارەزوو، و خووپێوەگرتنی هەمیشەیی.",
+      "durationDays": 30,
+      "stageCount": 4,
+      "isPremium": false,
+      "isAgeGated": true,
+      "enrolledCount": 8920,
+      "weeks": [
+        {
+          "weekNumber": 1,
+          "titleKu": "هەفتەی ١: خۆناسین و تێگەیشتن لە میکانیزمی خووەکان",
+          "descriptionKu": "دۆزینەوەی هۆکارە شاراوەکانی پەنابردن بۆ ڕەفتارە زیانبەخشەکان و شیکردنەوەی دۆپامین.",
+          "days": [
+            {
+              "dayNumber": 1,
+              "titleKu": "ڕۆژی ١: نەخشەی مێشک و سیستەمی پاداشت",
+              "conceptKu": "چۆن دۆپامین کار دەکات؟ بۆچی ناوەڕۆکی خێرا و وروژێنەر مێشک خاو دەکەنەوە؟",
+              "actionKu": "خشتەی کاتەکانی ڕۆژ بنووسە و دەستنیشانی بکە کەی وزەت دادەبەزێت.",
+              "reflectionQuestionKu": "چی هۆکار بووە تا ئەمڕۆ لە هەوڵەکانتدا بەردەوام نەبیت؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 2,
+              "titleKu": "ڕۆژی ٢: خولگەی خوو: هاندان، ڕەفتار، پاداشت",
+              "conceptKu": "هیچ ڕەفتارێک بە هەڕەمەکی ڕوونادات. گۆڕینی پاداشت پێویستی بە تێگەیشتن لە هاندەرەکانە.",
+              "actionKu": "هاندەری سەرەکی خۆت بنووسە (بێزاری، تەنیایی، فشار یان ماندووبوون؟)",
+              "reflectionQuestionKu": "ئەگەر هاندەرەکە بێزارییە، چ جێگرەوەیەکی بەسوود دەتوانیت بکەیت؟",
+              "estimatedMinutes": 10
+            },
+            {
+              "dayNumber": 3,
+              "titleKu": "ڕۆژی ٣: جیاکردنەوەی کەسایەتیت لە هەڵەکانت",
+              "conceptKu": "هەڵەکردن مانای ئەوە نییە کە تۆ مرۆڤێکی خراپیت. شەرمەزاری و تاوانباری تەنها پاڵت پێوەدەنەوە بۆ دووبارەکردنەوە.",
+              "actionKu": "پەیامێکی لێبوردەیی و بەهێز بۆ خۆت بنووسە.",
+              "reflectionQuestionKu": "ئایا دەتوانیت بە چاوێکی میهرەبانانە سەیری ئەو ڕابردووە بکەیت کە فێری کردیت؟",
+              "estimatedMinutes": 7
+            },
+            {
+              "dayNumber": 4,
+              "titleKu": "ڕۆژی ٤: بەڵێنی بەردەوامی و تۆمارکردنی ڕۆژانە",
+              "conceptKu": "هەر ڕۆژێک کە خۆت بە پاکی دەهێڵیتەوە، هەنگاوێک لە ئازادی نزیک دەبیتەوە.",
+              "actionKu": "تۆماری پشکنینی ئەمڕۆ تەواو بکە لە بەشی ڕۆژژمێر.",
+              "reflectionQuestionKu": "چ هەستێکت هەیە کاتێک دەبینیت ڕۆژەکانت ڕووناک دەبنەوە؟",
+              "estimatedMinutes": 6
+            },
+            {
+              "dayNumber": 5,
+              "titleKu": "ڕۆژی ٥: هەستیاری بە هاندەرە بچووکەکان",
+              "conceptKu": "تەماشایەکی کورت دەتوانێت شەپۆلێکی گەورە لە ئارەزوو دروست بکات. بەربەست دانان لە سەرەتاوە زۆر ئاسانترە.",
+              "actionKu": "چاوت لەو شتانە بپارێزە کە دەزانیت سەرەتای بەربوونەوەن.",
+              "reflectionQuestionKu": "کام شت وێنەی یەکەمی خلیسکان بووە لە پێشوودا؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 6,
+              "titleKu": "ڕۆژی ٦: بەهێزکردنی ئیرادە وەک ماسوولکە",
+              "conceptKu": "ئیرادە بە تێپەڕبوونی کات و ڕاهێنان بەهێز دەبێت، بەڵام لە شەودا کەم دەبێتەوە بۆیە خەو پێویستییەکی گرنگە.",
+              "actionKu": "ئەمشەو پێش کاتژمێر ١١ بخەوە.",
+              "reflectionQuestionKu": "ئایا درەنگ خەوتن کاریگەری لەسەر بڕیارەکانت هەیە لە بەیانیدا؟",
+              "estimatedMinutes": 6
+            },
+            {
+              "dayNumber": 7,
+              "titleKu": "ڕۆژی ٧: کۆتایی قۆناغی یەکەم و بەدەستهێنانی خەڵاتی هۆشیاری",
+              "conceptKu": "تۆ هەفتەی یەکەمت بڕی بە سەرکەوتوویی! ئێستا چاوت کراوەیە لەسەر میکانیزمی ناوەوەت.",
+              "actionKu": "خەڵاتی بەستەری هۆشیاری لە پرۆفایلەکەت چالاک بکە.",
+              "reflectionQuestionKu": "ئێستا چۆن بە جیاوازی سەیری ئارەزووە سەرکێشەکان دەکەیت؟",
+              "estimatedMinutes": 9
+            }
+          ]
+        },
+        {
+          "weekNumber": 2,
+          "titleKu": "هەفتەی ٢: چاککردنی ژینگە و ڕۆتینەکان",
+          "descriptionKu": "دروستکردنی ژینگەیەک کە هەڵەکردن تێیدا سەخت بێت و باشبوون تێیدا ئاسان بێت.",
+          "days": [
+            {
+              "dayNumber": 8,
+              "titleKu": "ڕۆژی ٨: ئەندازیاریی ژووری خەو",
+              "conceptKu": "ژووری خەو تەنها بۆ پشوو و خەوە. مۆبایل لەسەر سەرین هۆکاری سەرەکی زیاتر لە ٧٠٪ی کێشەکانە.",
+              "actionKu": "بارگاویکەرەوەی تەلەفۆنەکەت ببە بۆ دەرەوەی ژووری خەو یان لە گۆشەیەکی دوور دایبنێ.",
+              "reflectionQuestionKu": "کاتێک بەیانی بێ مۆبایل لە تەنیشتت لە خەو هەڵدەستیت، چ هەستێک دەکەیت؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 9,
+              "titleKu": "ڕۆژی ٩: فلتەر و پاسوۆرد و سنووردارکردن",
+              "conceptKu": "دانانی بەربەستی تەکنیکی نیشانەی لاوازی نییە، بەڵکو دانایی و خۆپاراستنە.",
+              "actionKu": "فلتەری ناوەڕۆکی نەشیاو لە ڕێکخستنەکانی مۆبایلەکەت و گەڕانەکانت چالاک بکە.",
+              "reflectionQuestionKu": "بۆچی دەبێت بەر لەوەی بڕیاری سۆزداری بدەین، ئاستەنگی پێشوەختە دابنێین؟",
+              "estimatedMinutes": 10
+            },
+            {
+              "dayNumber": 10,
+              "titleKu": "ڕۆژی ١٠: دروستکردنی ڕۆتینی بەیانیان",
+              "conceptKu": "سەرەتای ڕۆژەکەت بە ئارامی و بەرهەمداری دەستپێبکە. یەکەم کاتژمێری ڕۆژ ئاراستەی تەواوی ڕۆژەکە دیاری دەکات.",
+              "actionKu": "یەکەم ٤٥ خولەکی بەیانی بێ دەستلێدانی سۆشیال میدیا بەڕێ بکە.",
+              "reflectionQuestionKu": "چۆن دەتوانیت بەیانیان چالاکییەک بکەیت کە وزەت پێبدات؟",
+              "estimatedMinutes": 9
+            },
+            {
+              "dayNumber": 11,
+              "titleKu": "ڕۆژی ١١: هاوڕێیەتی و کاریگەری دەوروبەر",
+              "conceptKu": "ئەو کەسانەی زۆربەی کاتت لەگەڵیان بەسەر دەبەیت، ڕەفتار و دیدگات دیاری دەکەن.",
+              "actionKu": "کاتت لەگەڵ ئەو کەسانە بەسەر بەرە کە هەوڵی باشتربوون دەدەن.",
+              "reflectionQuestionKu": "ئایا دەوروبەرەکەت یارمەتیدەرن لە سەرکەوتنتدا یان ڕاتدەکێشن بەرەو دواوە؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 12,
+              "titleKu": "ڕۆژی ١٢: کۆنترۆڵکردنی بێزاری",
+              "conceptKu": "بێزاری کاتێکی بەتاڵ نییە، بەڵکو دەرفەتێکە بۆ داهێنان یان پشوودانی مێشک لە دوای ماندووبوون.",
+              "actionKu": "کتێبێک یان بابەتێکی ئەکادیمیای کورد ڕیسێت بخوێنەوە کاتێک بێزار بوویت.",
+              "reflectionQuestionKu": "بۆچی دەترسین لەوەی تەنها بۆ ١٠ خولەک بە بێدەنگی دانیشین؟",
+              "estimatedMinutes": 9
+            },
+            {
+              "dayNumber": 13,
+              "titleKu": "ڕۆژی ١٣: پاککردنەوەی ژینگەی مێشک و چاو",
+              "conceptKu": "ئەو وێنانەی دەچنە ناو یادگەتەوە، دەمێننەوە. چاو بەڕێوەبەری دڵ و بیرکردنەوەیە.",
+              "actionKu": "هەوڵبدە لە شەقام و لە تۆڕەکاندا چاوت بپارێزیت لە سەیرکردنی نەشیاو.",
+              "reflectionQuestionKu": "ئایا هەست بە پاکیی مێشکت دەکەیت کاتێک تێڕوانینت کۆنترۆڵ دەکەیت؟",
+              "estimatedMinutes": 7
+            },
+            {
+              "dayNumber": 14,
+              "titleKu": "ڕۆژی ١٤: تەواوکردنی دوو هەفتە (نیشانەی ١٤ ڕۆژ)",
+              "conceptKu": "مێشکت دەستی کردووە بە دروستکردنی ڕێڕەوی دەماریی نوێ (Neuroplasticity). خاوێنبوونەوە دەستی پێکردووە.",
+              "actionKu": "خەڵاتی ١٤ ڕۆژ لە پرۆفایلت بەدەستبهێنە و سەرکەوتنەکەت لە بەشی کۆمەڵگا بنووسە.",
+              "reflectionQuestionKu": "چ گۆڕانکارییەک لە سەرنج و وزەی جەستەتدا بەدی دەکەیت؟",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "weekNumber": 3,
+          "titleKu": "هەفتەی ٣: بەڕێوەبردنی ئارەزووە سەرکێشەکان و سۆز",
+          "descriptionKu": "تەکنیکە زانستییەکانی مێشک بۆ تێپەڕاندنی قەیرانەکان و وەستاندنی هەڵچوون.",
+          "days": [
+            {
+              "dayNumber": 15,
+              "titleKu": "ڕۆژی ١٥: تەکنیکی ئارامگرتنی ١٥ خولەکی",
+              "conceptKu": "کاتێک ئارەزوویەک هات، مێشک وا بیردەکاتەوە کە دەبێت دەستبەجێ ئەنجامی بدات. بەڵام تەنها دواخستنی بۆ ١٥ خولەک بێدەنگی دەکات.",
+              "actionKu": "ئەگەر ئارەزوو هات، کاتژمێری ١٥ خولەک دابنێ و بڕۆ شوێنێکی تر.",
+              "reflectionQuestionKu": "چۆن هەستت کرد دوای ئەوەی شەپۆلەکە بەبێ هەڵەکردن کشایەوە؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 16,
+              "titleKu": "ڕۆژی ١٦: دۆزینەوەی ئازارە سۆزدارییەکان",
+              "conceptKu": "زۆرجار ئاڵوودەبوون داپۆشەری هەستەکانی دڵتەنگی، نائومێدی یان کەمیی متمانەیە بەخۆت.",
+              "actionKu": "لە دەفتەرەکەتدا بنووسە: لە چی هەڵدێیت کاتێک پەنا بۆ ئەم خووە دەبەیت؟",
+              "reflectionQuestionKu": "دەتوانیت ڕاستگۆ بیت لەگەڵ خۆت لە دەستنیشانکردنی ئازارەکانت؟",
+              "estimatedMinutes": 11
+            },
+            {
+              "dayNumber": 17,
+              "titleKu": "ڕۆژی ١٧: وەرزش وەک چارەسەری کیمیایی سروشتی",
+              "conceptKu": "وەرزش هۆرمۆنی ئیندۆرفین و دۆپامینی بەردەوام دەڕێژێت، مێشک لە ماندوێتی دەروونی ڕزگار دەکات.",
+              "actionKu": "ڕاهێنانێکی چڕی وەرزشی یان مەلەوانی یان ڕاکردن بکە.",
+              "reflectionQuestionKu": "جیاوازی نێوان وزەی وەرزش و خاوبوونەوەی شاشە چییە؟",
+              "estimatedMinutes": 12
+            },
+            {
+              "dayNumber": 18,
+              "titleKu": "ڕۆژی ١٨: بەرگری بەرامبەر پاشەکشەی مێشک (Flatline)",
+              "conceptKu": "لەوانەیە لەم ڕۆژانەدا هەست بە بێزاری یان بێمەیلی بکەیت. ئەمە نیشانەی چاکبوونەوەی وەرگرەکانی دۆپامینە.",
+              "actionKu": "مەترسە لەم هەستە سڕبوونە؛ تەنها پشوو بدە و بزانە کە مێشکت خەریکی چاککردنەوەی خۆیەتی.",
+              "reflectionQuestionKu": "ئایا تێدەگەیت کە ئەم قۆناغە کاتییە و تێدەپەڕێت؟",
+              "estimatedMinutes": 9
+            },
+            {
+              "dayNumber": 19,
+              "titleKu": "ڕۆژی ١٩: وتنی (نەخێر) بە متمانەوە",
+              "conceptKu": "هەر جارێک کە بە ئارەزوویەکی خراپ دەڵێیت نەخێر، تۆ دەڵێیت بەڵێ بۆ ئاییندە و ئامانجە مەزنەکانت.",
+              "actionKu": "لە کاتی هەڵچووندا بە دەنگی بەرز بڵێ: من لەمە بەهێزترم و کۆنتڕۆڵ لای منە.",
+              "reflectionQuestionKu": "ئەو هەستە بەهێزە چۆن دەردەکەوێت لە چاوەکانتدا؟",
+              "estimatedMinutes": 7
+            },
+            {
+              "dayNumber": 20,
+              "titleKu": "ڕۆژی ٢٠: فریاگوزاری تەنگژەی SOS",
+              "conceptKu": "کاتێک بیرکردنەوە بەرتەسک دەبێتەوە، بەکارهێنانی دوگمەی SOS و هەناسەدانی بە ئەنقەست مێشک لە مەترسی ڕزگار دەکات.",
+              "actionKu": "بەشی فریاگوزاری خێرا لە ئەپەکە تاقی بکەرەوە و هەنگاوەکانی هەناسە پەیڕەو بکە.",
+              "reflectionQuestionKu": "ئایا دەزانیت لە کاتی تەنگژەدا یەکسەر ڕوو لە کوێ بکەیت؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 21,
+              "titleKu": "ڕۆژی ٢١: گەیشتن بە ٣ هەفتە و دروستبوونی خووی پتەو",
+              "conceptKu": "٢١ ڕۆژ کاتێکی زێڕینە لە سایکۆلۆجیادا؛ ئێستا تۆ لە نیوە زیاتری ڕێگاکەت بە سەرکەوتوویی بڕیوە.",
+              "actionKu": "تۆماری هەفتانەت بنووسە و لە کۆمەڵگا پەیامێکی هاندان بۆ نوێیەکان دابنێ.",
+              "reflectionQuestionKu": "چ هەستێکت هەیە کە توانیت بگەی بەم ئاستە بەرزە؟",
+              "estimatedMinutes": 10
+            }
+          ]
+        },
+        {
+          "weekNumber": 4,
+          "titleKu": "هەفتەی ٤: بونیادنانی شێوازی ژیانی نوێ و بەردەوامی",
+          "descriptionKu": "گۆڕینی ڕیسێت بۆ شێوازێکی هەمیشەیی ژیان، گەشەپێدانی کار و خوێندن و پەیوەندییەکان.",
+          "days": [
+            {
+              "dayNumber": 22,
+              "titleKu": "ڕۆژی ٢٢: دۆزینەوەی ئامانجی ژیان (Ikigai)",
+              "conceptKu": "مرۆڤ کاتێک خاوەنی ئامانجێکی گەورە بێت، خۆی بە شتە بچووک و سووکەکانەوە سەرقاڵ ناکات.",
+              "actionKu": "ئامانجی گەورەی ساڵی داهاتووت دەستنیشان بکە لە خوێندن یان کارکردندا.",
+              "reflectionQuestionKu": "چی هەیە لە ژیانتدا شایەنی ئەوە بێت تەواوی سەرنجت بۆی بێت؟",
+              "estimatedMinutes": 10
+            },
+            {
+              "dayNumber": 23,
+              "titleKu": "ڕۆژی ٢٣: دەستپێکردنی کارامەییەکی نوێ",
+              "conceptKu": "ئەو کاتە زۆرەی لە بەربوونەوە و بیرکردنەوەی نێگەتیڤ ڕزگارت کردووە، پێویستە لە فێربوونی شتێکی بەنرخ سەرفی بکەیت.",
+              "actionKu": "فێربوونی زمانێکی نوێ، بەرنامەسازی، دیزاین، یان کتێبێکی قوڵ دەستپێبکە.",
+              "reflectionQuestionKu": "چ کارامەییەک هەمیشە ئارەزووت بووە فێری ببیت؟",
+              "estimatedMinutes": 9
+            },
+            {
+              "dayNumber": 24,
+              "titleKu": "ڕۆژی ٢٤: ڕێکخستنی کات و بەرهەمهێنان (Time Blocking)",
+              "conceptKu": "ڕۆژەکەت بە بێ پلان بەجێمەهێڵە. ئەو کاتەی پلانی بۆ نەدانرابێت، بۆ شتی بێهوودە دەڕوات.",
+              "actionKu": "خشتەی سبەینێت بە کاتژمێر بنووسە و پێوەی پابەند بە.",
+              "reflectionQuestionKu": "چۆن بەرنامەڕێژی ئاستی ماندووبوونی ڕۆژانەت کەم دەکاتەوە؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 25,
+              "titleKu": "ڕۆژی ٢٥: میهرەبانی لەگەڵ ئەوانی تر و خێرخوازی",
+              "conceptKu": "پێدانی وزەی ئەرێنی بە خەڵک و یارمەتیدانی ئەوانی تر هەستێکی بەهێز لە پاکی دەروون دروست دەکات.",
+              "actionKu": "کارێکی چاکە بە نهێنی بۆ کەسێک بکە بەبێ چاوەڕوانی پاداشت.",
+              "reflectionQuestionKu": "ئەم کارە چۆن دیدت بۆ ژیان و کەسایەتیت دەگۆڕێت؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 26,
+              "titleKu": "ڕۆژی ٢٦: مێشکی بەهێز لە ڕۆژە سەختەکاندا",
+              "conceptKu": "ڕۆژانێک دەبن پڕ لە بێزاری و ماندووبوون. لەو ڕۆژانەدا پاراستنی پاکی گەورەترین سەرکەوتنە.",
+              "actionKu": "پەیڕەوکردنی یاسای تەنها ئەمڕۆ پاک بمێنەوە و بیر لە سبەی مەکەرەوە.",
+              "reflectionQuestionKu": "ئەگەر لە ڕۆژە ناخۆشەکانیشدا کۆنترۆڵت هەبێت، چ شتێک دەتوانێت بتوەستێنێت؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 27,
+              "titleKu": "ڕۆژی ٢٧: ڕزگاربوون لە پەیوەندییە ژەهراوییەکان",
+              "conceptKu": "هەندێک پەیوەندی یان گفتوگۆ هەمیشە هانت دەدەن بۆ بێبڕوایی و سڕبوونی ڕەوشت و ئارەزوو.",
+              "actionKu": "سنوور دابنێ بۆ ئەو گفتوگۆ و کەسانەی هەست بە شەرمەزاری و لاوازی دەکەن تێیدا.",
+              "reflectionQuestionKu": "کێ لە ژیانتدا پێویستە سنووری بۆ دابنرێت؟",
+              "estimatedMinutes": 9
+            },
+            {
+              "dayNumber": 28,
+              "titleKu": "ڕۆژی ٢٨: خوانی تەندروست و ئاوخواردنەوە",
+              "conceptKu": "خواردنی شەکری زۆر و فاست فود مێشک شەکەت دەکات و بەرگری دادەبەزێنێت. تەندروستی جەستە پایەی ئیرادەیە.",
+              "actionKu": "خواردنی میوە، سەوزە، و ئاوی زۆر لەبری شلەمەنی شیرین و وزەبەخشەکان.",
+              "reflectionQuestionKu": "چۆن جەستەیەکی سووک و تەندروست مێشک ڕووناک دەکاتەوە؟",
+              "estimatedMinutes": 8
+            },
+            {
+              "dayNumber": 29,
+              "titleKu": "ڕۆژی ٢٩: هەڵسەنگاندنی تەواوی گۆڕانکارییەکان",
+              "conceptKu": "تەنها یەک ڕۆژ ماوە بۆ تەواوکردنی مانگێکی مێژوویی! تەماشای ڕۆژی یەکەمت بکە و بزانە ئێستا کێیت.",
+              "actionKu": "کۆکراوەی ئەزموون و یاداشتەکانی ئەم مانگەت بخوێنەرەوە.",
+              "reflectionQuestionKu": "گەورەترین وانە کە لەم ٣٠ ڕۆژەدا فێری بوویت چی بوو؟",
+              "estimatedMinutes": 12
+            },
+            {
+              "dayNumber": 30,
+              "titleKu": "ڕۆژی ٣٠: پیرۆزە! بڕوانامەی زێڕینی ڕیسێت و دەستپێکی نوێ",
+              "conceptKu": "تۆ ٣٠ ڕۆژ بە پاکی و کۆنتڕۆڵی تەواوەوە مایەوە! ئەمە کۆتایی گەشتەکە نییە، بەڵکو لەدایکبوونەوەی مرۆڤێکی نوێیە.",
+              "actionKu": "داگرتنی بڕوانامەی فەرمی بە ناوی خۆت و بەشداریکردن لە بەرنامەی ٩٠ ڕۆژە.",
+              "reflectionQuestionKu": "ئەو پەیامە چییە کە دەتەوێت بۆ هاوڕێیەکی کورد بینێریت کە ئێستا لە تەنگژەدایە؟",
+              "estimatedMinutes": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "challenge_90_day",
+      "slug": "advanced-90-day",
+      "titleKu": "بەرنامەی پێشکەوتووی ٩٠ ڕۆژە: پەرەپێدانی باڵا",
+      "badgeKu": "پێشکەوتوو",
+      "summaryKu": "چاکسازیی دەماریی تەواو (Rebooting)، ئازادبوونی یەکجاری و دروستکردنی شێوازێکی ژیانی ئاستبەرز.",
+      "durationDays": 90,
+      "stageCount": 6,
+      "isPremium": true,
+      "isAgeGated": true,
+      "enrolledCount": 1650,
+      "weeks": []
+    }
+  ],
+  "academy": [
+    {
+      "id": "art_dopamine_101",
+      "slug": "dopamine-reset-science",
+      "titleKu": "زانستی دۆپامین و ڕیسێتی مێشک: بۆچی شاشەکان دەمانکەنە ئاڵوودە؟",
+      "summaryKu": "تێگەیشتن لە چۆنیەتی کارکردنی وەرگرەکانی دۆپامین لە مێشکدا و چۆن ناوەڕۆکی خێرا سیستەمی پاداشت دەسوتێنن.",
+      "category": "dopamine",
+      "categoryKu": "زانستی مێشک و دۆپامین",
+      "readTimeMinutes": 5,
+      "isPremium": false,
+      "isAgeGated": false,
+      "keyTakeawayKu": "دۆپامین هۆرمۆنی چێژ نییە، بەڵکو هۆرمۆنی چاوەڕوانی و بەدواداچوونە. بە سنووردارکردنی هاندەرە دەستکردەکان، مێشک چێژ لە خوێندن و شتە سادەکان وەردەگرێتەوە.",
+      "suggestedActionKu": "ئەمڕۆ بۆ ماوەی ٢ کاتژمێر پێش خەوتن تەواوی تەلەفۆن و شاشەکان لە ژوورەکەت دەربکە.",
+      "audioDurationMinutes": 6,
+      "contentKu": [
+        "دۆپامین یەکێکە لە گرنگترین ماددە کیمیاییەکانی مێشک کە هانی مرۆڤ دەدات بۆ ئەنجامدانی کارەکان و گەیشتن بە ئامانج. کاتێک لە دارستاندا خواردنێکمان دەدۆزیەوە یان سەرکەوتنێکمان بەدەست دەهێنا، دۆپامین بەرز دەبۆوە تا لە بیرمان نەچێت و دووبارەی بکەینەوە.",
+        "بەڵام لە جیهانی ئەمڕۆدا، تۆڕە کۆمەڵایەتییەکان، کورتە ڤیدیۆکان (Reels, TikTok) و ناوەڕۆکە پڕ وروژێنەرەکان، بە چەند چرکەیەک ئاستی دۆپامین دەگەیەننە ئاستێکی سەروو-سروشتی. ئەمەش وادەکات وەرگرەکانی دۆپامین (D2 Receptors) بۆ پاراستنی مێشک ژمارەیان کەم ببێتەوە.",
+        "ئەنجامەکەی چی دەبێت؟ مرۆڤ لە کارە ئاساییەکانی وەک خوێندنەوەی کتێب، وەرزش، دانیشتن لەگەڵ خێزان، یان ئیشکردن هیچ چێژێک وەرناگرێت و هەست بە بێزاری و پووچی دەکات.",
+        "هەواڵە خۆشەکە ئەوەیە کە مێشکی مرۆڤ خاوەنی تایبەتمەندی ناسینی دەمارییە (Neuroplasticity). بە دوورکەوتنەوە بۆ ماوەی ٢١ تا ٣٠ ڕۆژ لە هاندەرە بەهێزەکان، وەرگرەکان دووبارە گەشە دەکەنەوە و هێمنی و ئارامی ڕاستەقینە دەگەڕێتەوە."
+      ]
+    },
+    {
+      "id": "art_porn_effects",
+      "slug": "adult-content-impact-recovery",
+      "titleKu": "کاریگەری دەروونی و جەستەیی سەیرکردنی پۆرنۆگرافی و ڕێگاکانی چاکبوونەوە",
+      "summaryKu": "تێڕوانینێکی زانستی بێشەرمەزاری لەسەر کاریگەری لەسەر خەو، پەیوەندییە هاوسەرگیرییەکان، متمانە بەخۆبوون و ڕێگای گەڕانەوە.",
+      "category": "psychology",
+      "categoryKu": "تەندروستی دەروونی و پاکبوونەوە",
+      "readTimeMinutes": 7,
+      "isPremium": false,
+      "isAgeGated": true,
+      "keyTakeawayKu": "ڕزگاربوون لەم خووە پێویستی بە شەرمەزاری و خۆسووککردن نییە؛ پێویستی بە زانست، دانانی بەربەست لە ژینگەدا و ڕاستگۆییە لەگەڵ خود.",
+      "suggestedActionKu": "لە کاتی هەستپێکردنی تەنگژەدا یەکسەر دوگمەی فریاگوزاری لێبدە و ژوورەکەت بەجێبهێڵە.",
+      "audioDurationMinutes": 8,
+      "contentKu": [
+        "سەیرکردنی پۆرنۆگرافی لە ڕێگەی ئینتەرنێتەوە بەهێزترین وروژێنەری دەستکردی دۆپامینە کە مێشکی مرۆڤ لە مێژوودا ڕووبەڕووی بووبێتەوە. لە تەنها چەند خولەکێکدا، مرۆڤ ڕووبەڕووی دەیان هەزار وێنەی نوێ دەبێتەوە کە ئەوە لە جیهانی ڕاستەقینەدا مەحاڵە.",
+        "ئەم دۆخە لە زانستی پزیشکیدا پێی دەوترێت کاریگەری کولیدج (Coolidge Effect). کاتێک مێشک فێر دەبێت تەنها لەگەڵ شاشە و گۆڕینی بەردەوامی وێنەدا چێژ وەربگرێت، لە ژیانی ڕاستەقینە و هاوسەرگیریدا تووشی ساردی سۆزداری و گرفتی جەستەیی دەبێت.",
+        "گرنگترین هەنگاوی چاکبوونەوە بریتییە لە: یەکەم، بڕینی فیدباکی شەرمەزاری. دووەم، لابردنی ئامرازەکانی دەستگەیشتن (فلتەر و دوورخستنەوەی مۆبایل). سێیەم، دۆزینەوەی ئامانج و وەرزشی قورس بۆ بەتاڵکردنەوەی وزە."
+      ]
+    },
+    {
+      "id": "art_sleep_circadian",
+      "slug": "sleep-optimization-mental-clarity",
+      "titleKu": "خەوی تەندروست: کلیلی سەرەکی کۆنترۆڵی ئیرادە و هێمنی دەمارەکان",
+      "summaryKu": "چۆن ڕووناکی شینی شاشەکان بەرهەمهێنانی میلاتۆنین دەوەستێنن و بۆچی کەمخەوی ڕێژەی شکست ٤ هێندە زیاد دەکات.",
+      "category": "digital_wellness",
+      "categoryKu": "تەندروستی دیجیتاڵی",
+      "readTimeMinutes": 4,
+      "isPremium": false,
+      "isAgeGated": false,
+      "keyTakeawayKu": "کەمخەوی بەشی پێشەوەی مێشک (Prefrontal Cortex) بێهێز دەکات، کە بەرپرسە لە بڕیاردان و وتنی نەخێر.",
+      "suggestedActionKu": "کاتژمێری ئاگادارکردنەوەی کاتی خەو لە ئەپەکەدا دابنێ بۆ پێش ١١ی شەو.",
+      "contentKu": [
+        "ڕووناکی شین کە لە شاشەی مۆبایل و تابلێتەکان دەردەچێت، فێڵ لە مێشک دەکات کە وا بزانێت هێشتا ڕۆژە و نیوەڕۆیە. بەم شێوەیە ڕژێنی پینیاڵ دەوەستێت لە دەردانی هۆرمۆنی خەو (Melatonin).",
+        "کاتێک بە خەوێکی پچڕپچڕ و تەنها ٥ بۆ ٦ کاتژمێر لە خەو هەڵدەستیت، بەشی پێشەوەی مێشکت کەمترین وزەی هەیە. ئەمەش وات لێدەکات بە بچووکترین وروژێنەر بەرگریت لەدەست بدەیت.",
+        "یاسای زێڕینی ڕیسێت: لە دوای کاتژمێر ١٠ی شەو، هیچ شاشەیەک لە ژووری خەودا نابێت. بە کتێبێکی کاغەزی یان گوێگرتن لە دەنگێکی هێمن پشوو بدە."
+      ]
+    },
+    {
+      "id": "art_habit_loops",
+      "slug": "atomic-habits-kurdish",
+      "titleKu": "یاسای گۆڕینی خووەکان: چۆن خووی باش ئاسان بکەین و خراپەکان سەخت؟",
+      "summaryKu": "پوختەی زانستی خووەکان: ئاماژە، ئارەزوو، وەڵامدانەوە، و پاداشت. چۆن بە هەنگاوی بچووک ژیانت بگۆڕیت.",
+      "category": "habits",
+      "categoryKu": "بونیادنانی خووی تەندروست",
+      "readTimeMinutes": 6,
+      "isPremium": true,
+      "isAgeGated": false,
+      "keyTakeawayKu": "تۆ ناگەیتە ئاستی ئامانجەکانت؛ بەڵکو دادەبەزیت بۆ ئاستی ئەو سیستەم و خووانەی کە ڕۆژانە پەیڕەویان دەکەیت.",
+      "suggestedActionKu": "خوویەکی بچووکی ٢ خولەکی وەک ڕێکردن پەیوەست بکە بە ڕۆتینێکی هەبووی وەک چای بەیانیان.",
+      "contentKu": [
+        "گۆڕانکاری گەورە لە ئەنجامی بڕیاری کتوپڕ دروست نابێت، بەڵکو بە یەک لە سەدی باشتربوون لە هەموو ڕۆژێکدا دروست دەبێت.",
+        "هەر خوویەک لە چوار قۆناغ پێکدێت: ١. ئاماژە (بینینی تەلەفۆن). ٢. ئارەزوو (ویستنی دۆپامین و ڕاکردن لە بێزاری). ٣. وەڵامدانەوە (کردنەوەی ئەپەکان). ٤. پاداشت (هەستکردنی کاتی بە چێژ).",
+        "بۆ لەناوبردنی خووی خراپ، دەبێت: ئاماژەکە نادیار بکەیت، ئارەزووەکە ناشرین بکەیت، وەڵامدانەوەکە سەخت بکەیت، و پاداشتەکەی نەهێڵیت."
+      ]
+    }
+  ],
+  "community": [
+    {
+      "id": "post_comm_1",
+      "authorId": "user_hemn",
+      "authorAlias": "هێمن - هەولێر",
+      "authorTier": "premium",
+      "category": "celebration",
+      "categoryKu": "سەرکەوتنی گەورە",
+      "contentKu": "ئەمڕۆ گەیشتمە ڕۆژی ٣٠ لە بەرنامەی ڕیسێت! باوەڕم نەدەکرد دوای ٤ ساڵ لە گیرخواردن لەم بازنە داخراوەدا، بتوانم خەو و سەرنجم وا چاک بکەم. سوپاس بۆ ئەم پلاتفۆرمە و هەموو برایان کە هاندەرم بوون.",
+      "streakDayAtPost": 30,
+      "likesCount": 42,
+      "hasLiked": false,
+      "replies": [
+        {
+          "id": "rep_1",
+          "authorAlias": "ئاکام",
+          "contentKu": "دەستت خۆش بێت برای ئازیز، بوویتە هاندەری منیش بۆ ئەوەی کۆڵ نەدەم.",
+          "createdAt": "٢٠٢٦-١٠-٣٠"
+        },
+        {
+          "id": "rep_2",
+          "authorAlias": "ڕێنماییکاری کورد ڕیسێت",
+          "contentKu": "پیرۆزبایی گەورەت لێدەکەین هێمن گیان! نیشانەی ٣٠ ڕۆژ لە پرۆفایلت درەوشایەوە.",
+          "createdAt": "٢٠٢٦-١٠-٣٠",
+          "isStaff": true
+        }
+      ],
+      "createdAt": "٢٠٢٦-١٠-٣٠"
+    },
+    {
+      "id": "post_comm_2",
+      "authorId": "user_dana",
+      "authorAlias": "ڕێبوار - سلێمانی",
+      "authorTier": "free",
+      "category": "reflection",
+      "categoryKu": "تێڕامان و ئەزموون",
+      "contentKu": "وانەی ئەمڕۆی دەربارەی پەیوەندی نێوان کەمخەوی و خلیسکان زۆر بەسوود بوو. هەموو جارێک کە بە کاتی خەو تا درەنگ لەسەر شاشە دەمێنمەوە لە ڕۆژی دواتردا زۆر بێهێزم. لە ئەمڕۆوە بڕیارمدا تەلەفۆن نەبەمە ژووری خەو.",
+      "streakDayAtPost": 8,
+      "likesCount": 19,
+      "hasLiked": true,
+      "replies": [],
+      "createdAt": "٢٠٢٦-١٠-٢٩"
+    },
+    {
+      "id": "post_comm_3",
+      "authorId": "user_soma",
+      "authorAlias": "سەردار - دهۆک",
+      "authorTier": "premium",
+      "category": "encouragement",
+      "categoryKu": "هاندانی هاوڕێیان",
+      "contentKu": "هاوڕێیان ئەگەر ئەمڕۆ یان دوێنێ تووشی خلیسکان بوویت، لەبیرت بێت کە سەرلەنوێ هەستانەوە نیشانەی ئیرادەی ڕاستەقینەیە نەک کەوتن. شەرمەزاری هەڵمەگرە، تەنها شوێنی هەڵەکەت دەستنیشان بکە و سەرلەنوێ بەردەوام بە.",
+      "streakDayAtPost": 16,
+      "likesCount": 35,
+      "hasLiked": false,
+      "replies": [
+        {
+          "id": "rep_3",
+          "authorAlias": "کاروان",
+          "contentKu": "پەیامەکەت لە کاتێکی زۆر پێویستدا گەیشت پێم، زۆر سوپاس.",
+          "createdAt": "٢٠٢٦-١٠-٢٩"
+        }
+      ],
+      "createdAt": "٢٠٢٦-١٠-٢٨"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep_sample_1",
+      "postId": "post_comm_3",
+      "reportedBy": "user_sample",
+      "reasonKu": "پێداچوونەوە بە وشەکان",
+      "createdAt": "٢٠٢٦-١٠-٣٠",
+      "status": "pending"
+    }
+  ],
+  "stats": {
+    "totalMembers": 14250,
+    "activeMembers": 6840,
+    "premiumMembers": 2,
+    "totalRevenueIqd": 28390000,
+    "checkinsThisWeek": 28401,
+    "openReportsCount": 2,
+    "completedChallengesCount": 3120
+  },
+  "auditLogs": [
+    {
+      "id": "log_ref_1794691666667",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_app_1794691666664",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794691666663",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-15 تا 2026-12-14 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_app_1794691666660",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794691666657",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-15 تا 2026-12-29 → نوێ: 2026-11-15 تا 2027-01-08 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794691666655",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-15 تا 2026-12-29 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794691666655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794691666653",
+      "actionKu": "پەسەندکردنی ئەندامێتی (بە شێوازێکی تر پارەی دا • 2026-11-15 تا 2026-12-14 • 30 ڕۆژ) [ZainCash 10,000 IQD]",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_manual_paid_1794691666653)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794691666651",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-15 تا 2026-12-14 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794691666650)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_1794691666641",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_1794691666631",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٩:٢٧:٤٦ د.ن"
+    },
+    {
+      "id": "log_ref_1794670710908",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_app_1794670710907",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794670710905",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_app_1794670710904",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794670710901",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794670710899",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794670710899)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794670710897",
+      "actionKu": "پەسەندکردنی ئەندامێتی (بە شێوازێکی تر پارەی دا • 2026-11-14 تا 2026-12-13 • 30 ڕۆژ) [ZainCash 10,000 IQD]",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_manual_paid_1794670710897)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794670710895",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794670710894)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_1794670710887",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_1794670710880",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:٣٨:٣٠ د.ن"
+    },
+    {
+      "id": "log_ref_1794669156549",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_app_1794669156547",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794669156546",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_app_1794669156544",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794669156541",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794669156539",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669156539)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794669156537",
+      "actionKu": "پەسەندکردنی ئەندامێتی (بە شێوازێکی تر پارەی دا • 2026-11-14 تا 2026-12-13 • 30 ڕۆژ) [ZainCash 10,000 IQD]",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_manual_paid_1794669156537)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_dur_1794669156535",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794669156534)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794669156526",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794669156519",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٣٦ د.ن"
+    },
+    {
+      "id": "log_ref_1794669144512",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_app_1794669144510",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794669144509",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_app_1794669144508",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794669144504",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794669144503",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794669144502)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794669144499",
+      "actionKu": "پەسەندکردنی ئەندامێتی (بە شێوازێکی تر پارەی دا • 2026-11-14 تا 2026-12-13 • 30 ڕۆژ) [ZainCash 10,000 IQD]",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_manual_paid_1794669144498)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794669144494",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794669144492)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_1794669144483",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_1794669144475",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٣:١٢:٢٤ د.ن"
+    },
+    {
+      "id": "log_ref_1794666204088",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_app_1794666204086",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794666204084",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_app_1794666204082",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794666204074",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794666204069",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794666204069)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794666204066",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794666204065)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_1794666204055",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_1794666204048",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٢٣:٢٤ د.ن"
+    },
+    {
+      "id": "log_ref_1794665669666",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_app_1794665669664",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794665669663",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_app_1794665669662",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794665669659",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794665669658",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665669658)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794665669656",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794665669655)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_1794665669649",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_1794665669642",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:١٤:٢٩ د.ن"
+    },
+    {
+      "id": "log_ref_1794665197940",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_app_1794665197938",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_dur_1794665197937",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_app_1794665197935",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_dur_1794665197933",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_dur_1794665197931",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794665197931)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_dur_1794665197929",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1794665197928)",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_1794665197920",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_1794665197914",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ٢:٠٦:٣٧ د.ن"
+    },
+    {
+      "id": "log_ref_1794664480521",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_app_1794664480517",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794664480516",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_app_1794664480514",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794664480512",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_dur_1794664480510",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794664480508)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794664480500",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794664480490",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١:٥٤:٤٠ د.ن"
+    },
+    {
+      "id": "log_ref_1794616573388",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_app_1794616573386",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616573385",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_app_1794616573384",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616573381",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616573380",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616573378)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_1794616573371",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_1794616573364",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٦:١٣ ب.ن"
+    },
+    {
+      "id": "log_ref_1794616557615",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_app_1794616557614",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616557613",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_app_1794616557612",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616557609",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_dur_1794616557607",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794616557604)",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_1794616557596",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_1794616557590",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٤/١١/٢٠٢٦ ١٢:٣٥:٥٧ ب.ن"
+    },
+    {
+      "id": "log_ref_1794610839839",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_app_1794610839838",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794610839836",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-11-14 تا 2026-12-13 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_app_1794610839835",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794610839833",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-11-14 تا 2026-12-28 → نوێ: 2026-11-14 تا 2027-01-07 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_dur_1794610839831",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-11-14 تا 2026-12-28 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794610839830)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_1794610839823",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_1794610839816",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٣/١١/٢٠٢٦ ١١:٠٠:٣٩ د.ن"
+    },
+    {
+      "id": "log_app_1794609634615",
+      "actionKu": "ڕەتکردنەوەی داواکاری",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794609634609)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_app_1794609634614",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794609634609)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794609634612",
+      "actionKu": "درێژکردنەوە/گۆڕینی ماوەی ئەندامێتی (26723 ڕۆژ: 2026-11-01 تا 2099-12-31)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794609634609)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_dur_1794609634610",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (45 ڕۆژ: 2026-11-14 تا 2026-12-29)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1794609634609)",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_1794609634603",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_1794609634597",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٤٠:٣٤ د.ن"
+    },
+    {
+      "id": "log_1794607807083",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:١٠:٠٧ د.ن"
+    },
+    {
+      "id": "log_1794607807083",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:١٠:٠٧ د.ن"
+    },
+    {
+      "id": "log_1794607807078",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:١٠:٠٧ د.ن"
+    },
+    {
+      "id": "log_1794607807070",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:١٠:٠٧ د.ن"
+    },
+    {
+      "id": "log_1794607780640",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٠٩:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794607780640",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٠٩:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794607780636",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٠٩:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794607780627",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "١٣/١١/٢٠٢٦ ١٠:٠٩:٤٠ د.ن"
+    },
+    {
+      "id": "log_1794159748996",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٢:٢٨ د.ن"
+    },
+    {
+      "id": "log_1794159748995",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٢:٢٨ د.ن"
+    },
+    {
+      "id": "log_1794159748992",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٢:٢٨ د.ن"
+    },
+    {
+      "id": "log_1794159748986",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٢:٢٨ د.ن"
+    },
+    {
+      "id": "log_1794159636733",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794159636732",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794159636728",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794159636722",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1794159618374",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:١٨ د.ن"
+    },
+    {
+      "id": "log_1794159618373",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:١٨ د.ن"
+    },
+    {
+      "id": "log_1794159618369",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:١٨ د.ن"
+    },
+    {
+      "id": "log_1794159618362",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 10,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:١٨ د.ن"
+    },
+    {
+      "id": "log_1794159604857",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159604856",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159604852",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159604845",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٤٠:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159544828",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٣٩:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159544827",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٣٩:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159544822",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٣٩:٠٤ د.ن"
+    },
+    {
+      "id": "log_1794159544811",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٨/١١/٢٠٢٦ ٥:٣٩:٠٤ د.ن"
+    },
+    {
+      "id": "log_1793979378475",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٦/١١/٢٠٢٦ ٣:٣٦:١٨ د.ن"
+    },
+    {
+      "id": "log_1793979378475",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٦/١١/٢٠٢٦ ٣:٣٦:١٨ د.ن"
+    },
+    {
+      "id": "log_1793979378472",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٦/١١/٢٠٢٦ ٣:٣٦:١٨ د.ن"
+    },
+    {
+      "id": "log_1793979378466",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٦/١١/٢٠٢٦ ٣:٣٦:١٨ د.ن"
+    },
+    {
+      "id": "log_1793974236924",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٦/١١/٢٠٢٦ ٢:١٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1793974236923",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٦/١١/٢٠٢٦ ٢:١٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1793974236920",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٦/١١/٢٠٢٦ ٢:١٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1793974236910",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٦/١١/٢٠٢٦ ٢:١٠:٣٦ د.ن"
+    },
+    {
+      "id": "log_1793711509966",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١١:٤٩ د.ن"
+    },
+    {
+      "id": "log_1793711509966",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١١:٤٩ د.ن"
+    },
+    {
+      "id": "log_1793711509963",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١١:٤٩ د.ن"
+    },
+    {
+      "id": "log_1793711509957",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١١:٤٩ د.ن"
+    },
+    {
+      "id": "log_1793711454273",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: active",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١٠:٥٤ د.ن"
+    },
+    {
+      "id": "log_1793711454272",
+      "actionKu": "گۆڕینی دۆخی بەشداریکردن بۆ: suspended",
+      "adminUsername": "admin_tester",
+      "targetKu": "user_admin_demo",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١٠:٥٤ د.ن"
+    },
+    {
+      "id": "log_1793711454269",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 16,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١٠:٥٤ د.ن"
+    },
+    {
+      "id": "log_1793711454260",
+      "actionKu": "گۆڕینی نرخی پلانی ئەندامێتی مانگانە لە 15,000 IQD بۆ 16,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_monthly",
+      "timestamp": "٣/١١/٢٠٢٦ ١:١٠:٥٤ د.ن"
+    },
+    {
+      "id": "log_1",
+      "actionKu": "پەسەندکردنی پشکنینی تەمەنی پێگەیشتوو بۆ بەکارهێنەر",
+      "adminUsername": "admin_kurdreset",
+      "targetKu": "کاربەر #88921",
+      "timestamp": "٢٠٢٦-١٠-٣٠ ١٨:٤٥"
+    },
+    {
+      "id": "log_2",
+      "actionKu": "زیادکردنی وانەی نوێ لە ئەکادیمیا: کاریگەری کولیدج",
+      "adminUsername": "admin_kurdreset",
+      "targetKu": "ئەکادیمیای ڕیسێت",
+      "timestamp": "٢٠٢٦-١٠-٢٩ ١٤:٢٠"
+    },
+    {
+      "id": "log_3",
+      "actionKu": "لابردنی پەیامێکی نەشیاو بەپێی ڕێساکانی کۆمەڵگا",
+      "adminUsername": "mod_soran",
+      "targetKu": "پۆستی #4412",
+      "timestamp": "٢٠٢٦-١٠-٢٨ ١١:٠٥"
+    }
+  ],
+  "bodyAssessments": [
+    {
+      "id": "body_1",
+      "userId": "user_standard_demo",
+      "date": "2026-10-27",
+      "sleepQuality": 3,
+      "dailyEnergy": 3,
+      "physicalActivity": 2,
+      "generalWellbeing": 3,
+      "routineQuality": 3,
+      "notes": "دەستپێکی چاودێریکردنی کاتی خەوتن",
+      "createdAt": "2026-10-27T12:39:24.367Z"
+    },
+    {
+      "id": "body_2",
+      "userId": "user_standard_demo",
+      "date": "2026-10-30",
+      "sleepQuality": 4,
+      "dailyEnergy": 4,
+      "physicalActivity": 3,
+      "generalWellbeing": 4,
+      "routineQuality": 4,
+      "notes": "باشتربوونی ڕێکخستنی کاتی خەو بە دوورکەوتنەوە لە مۆبایل",
+      "createdAt": "2026-10-30T12:39:24.367Z"
+    },
+    {
+      "id": "body_3",
+      "userId": "user_standard_demo",
+      "date": "2026-11-02",
+      "sleepQuality": 4,
+      "dailyEnergy": 4,
+      "physicalActivity": 4,
+      "generalWellbeing": 4,
+      "routineQuality": 4,
+      "notes": "پابەندبوون بە وەرزشی بەیانیان",
+      "createdAt": "2026-11-02T12:39:24.367Z"
+    }
+  ],
+  "mindAssessments": [
+    {
+      "id": "mind_1",
+      "userId": "user_standard_demo",
+      "date": "2026-10-28",
+      "focusScore": 3,
+      "moodScore": 3,
+      "stressLevel": 3,
+      "emotionalBalance": 3,
+      "urgeManagement": 3,
+      "selfControl": 3,
+      "productivity": 3,
+      "notes": "هەست بە کەمێک دڵەڕاوکێی کاردەکەم، بەڵام خۆڕاگرم",
+      "createdAt": "2026-10-28T12:39:24.367Z"
+    },
+    {
+      "id": "mind_2",
+      "userId": "user_standard_demo",
+      "date": "2026-11-02",
+      "focusScore": 4,
+      "moodScore": 4,
+      "stressLevel": 2,
+      "emotionalBalance": 4,
+      "urgeManagement": 4,
+      "selfControl": 4,
+      "productivity": 4,
+      "notes": "ئارامی زیاتر و تەرکیزی بەرز لە کاتی کارکردندا",
+      "createdAt": "2026-11-02T12:39:24.367Z"
+    }
+  ],
+  "membershipPlans": [
+    {
+      "id": "plan_onboarding_access",
+      "planType": "one_time",
+      "nameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+      "descriptionKu": "پارەدانی یەکجارەی ١٠،٠٠٠ دیناری عێراقی؛ ماوەی ئەندامێتی لەلایەن سەرپەرشتیارەوە دیاری دەکرێت و نوێبوونەوەی خۆکار نییە.",
+      "priceIqd": 10000,
+      "durationDays": null,
+      "isActive": true,
+      "featuresKu": [
+        "پارەدانی یەکجارە (١٠،٠٠٠ IQD) بەبێ نوێبوونەوەی خۆکار",
+        "پێداچوونەوە و دیاریکردنی ماوەی دەستگەیشتن لەلایەن سەرپەرشتیارەوە",
+        "دەستگەیشتن بە تەواوی بەشەکان لە دوای پشتڕاستکردنەوەی پارەدان و پەسەندکردنی سەرپەرشتیار",
+        "پشتیوانی فەرمی لە ڕێگەی دەروازەکانی FIB و FastPay"
+      ]
+    }
+  ],
+  "paymentRecords": [
+    {
+      "id": "pay_test_1794691666655",
+      "userId": "test_dur_usr_1794691666655",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T21:27:46.667Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794691666645_186",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794691666645_186",
+      "createdAt": "2026-11-14T21:27:46.645Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794691666643_95",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794691666643_95",
+      "createdAt": "2026-11-14T21:27:46.643Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794670710899",
+      "userId": "test_dur_usr_1794670710899",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T15:38:30.908Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794670710890_357",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794670710890_357",
+      "createdAt": "2026-11-14T15:38:30.890Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794670710889_203",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794670710889_203",
+      "createdAt": "2026-11-14T15:38:30.889Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794669156539",
+      "userId": "test_dur_usr_1794669156539",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T15:12:36.549Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794669156529_205",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794669156529_205",
+      "createdAt": "2026-11-14T15:12:36.530Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794669156528_479",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794669156528_479",
+      "createdAt": "2026-11-14T15:12:36.528Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794669144502",
+      "userId": "test_dur_usr_1794669144502",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T15:12:24.512Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794669144487_966",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794669144487_966",
+      "createdAt": "2026-11-14T15:12:24.487Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794669144485_810",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794669144485_810",
+      "createdAt": "2026-11-14T15:12:24.485Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794666204069",
+      "userId": "test_dur_usr_1794666204069",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T14:23:24.088Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794666204059_358",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794666204059_358",
+      "createdAt": "2026-11-14T14:23:24.059Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794666204057_510",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794666204057_510",
+      "createdAt": "2026-11-14T14:23:24.058Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794665669658",
+      "userId": "test_dur_usr_1794665669658",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T14:14:29.666Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794665669651_49",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794665669651_49",
+      "createdAt": "2026-11-14T14:14:29.651Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794665669650_974",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794665669650_974",
+      "createdAt": "2026-11-14T14:14:29.650Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794665197931",
+      "userId": "test_dur_usr_1794665197931",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T14:06:37.940Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794665197924_268",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794665197924_268",
+      "createdAt": "2026-11-14T14:06:37.924Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794665197922_716",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794665197922_716",
+      "createdAt": "2026-11-14T14:06:37.923Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794664480509",
+      "userId": "test_dur_usr_1794664480508",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T13:54:40.520Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794664480504_31",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794664480504_31",
+      "createdAt": "2026-11-14T13:54:40.504Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794664480502_299",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794664480502_299",
+      "createdAt": "2026-11-14T13:54:40.503Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794616573379",
+      "userId": "test_dur_usr_1794616573378",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T00:36:13.388Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794616573374_12",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794616573374_12",
+      "createdAt": "2026-11-14T00:36:13.374Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794616573373_357",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794616573373_357",
+      "createdAt": "2026-11-14T00:36:13.373Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794616557604",
+      "userId": "test_dur_usr_1794616557604",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-14T00:35:57.615Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794616557599_815",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794616557599_815",
+      "createdAt": "2026-11-14T00:35:57.599Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794616557598_660",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794616557598_660",
+      "createdAt": "2026-11-14T00:35:57.598Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_test_1794610839831",
+      "userId": "test_dur_usr_1794610839830",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-11-13T23:00:39.839Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1794610839825_506",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794610839825_506",
+      "createdAt": "2026-11-13T23:00:39.826Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794610839824_80",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794610839824_80",
+      "createdAt": "2026-11-13T23:00:39.824Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794609634606_299",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794609634606_299",
+      "createdAt": "2026-11-13T22:40:34.606Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794609634604_671",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794609634604_671",
+      "createdAt": "2026-11-13T22:40:34.605Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794607807080_633",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794607807080_633",
+      "createdAt": "2026-11-13T22:10:07.080Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794607807079_17",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794607807079_17",
+      "createdAt": "2026-11-13T22:10:07.079Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794607780638_647",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794607780638_647",
+      "createdAt": "2026-11-13T22:09:40.638Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794607780637_223",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794607780637_223",
+      "createdAt": "2026-11-13T22:09:40.637Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794159748994_584",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794159748994_584",
+      "createdAt": "2026-11-08T17:42:28.994Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794159748993_323",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794159748993_323",
+      "createdAt": "2026-11-08T17:42:28.993Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794159636731_335",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794159636731_335",
+      "createdAt": "2026-11-08T17:40:36.731Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794159636730_148",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794159636730_148",
+      "createdAt": "2026-11-08T17:40:36.730Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794159618371_395",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794159618371_395",
+      "createdAt": "2026-11-08T17:40:18.372Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794159618370_857",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794159618370_857",
+      "createdAt": "2026-11-08T17:40:18.370Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794159604855_824",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794159604855_824",
+      "createdAt": "2026-11-08T17:40:04.855Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794159604853_103",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794159604853_103",
+      "createdAt": "2026-11-08T17:40:04.854Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1794159544825_729",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1794159544825_729",
+      "createdAt": "2026-11-08T17:39:04.826Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1794159544824_849",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1794159544824_849",
+      "createdAt": "2026-11-08T17:39:04.824Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1793979378474_975",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1793979378474_975",
+      "createdAt": "2026-11-06T15:36:18.474Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1793979378473_593",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1793979378473_593",
+      "createdAt": "2026-11-06T15:36:18.473Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1793974236922_871",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1793974236922_871",
+      "createdAt": "2026-11-06T14:10:36.922Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1793974236921_562",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1793974236921_562",
+      "createdAt": "2026-11-06T14:10:36.921Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1793711509964_166",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1793711509964_166",
+      "createdAt": "2026-11-03T13:11:49.965Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1793711509964_317",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1793711509964_317",
+      "createdAt": "2026-11-03T13:11:49.964Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fastpay_1793711454271_563",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1793711454271_563",
+      "createdAt": "2026-11-03T13:10:54.271Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1793711454270_725",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_monthly",
+      "planType": "monthly",
+      "amountIqd": 15000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1793711454270_725",
+      "createdAt": "2026-11-03T13:10:54.270Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ئەندامێتی مانگانە",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "pay_init_demo_1",
+      "userId": "user_admin_demo",
+      "provider": "fib",
+      "planId": "plan_annual",
+      "planType": "annual",
+      "amountIqd": 120000,
+      "currency": "IQD",
+      "status": "paid",
+      "externalReferenceId": "fib_init_rec_123",
+      "createdAt": "2026-01-10T10:00:00Z",
+      "paidAt": "2026-01-10T10:02:15Z",
+      "readableCode": "FIB-88219-KR"
+    }
+  ],
+  "subscriptions": [
+    {
+      "id": "sub_admin_demo",
+      "userId": "user_admin_demo",
+      "planId": "plan_annual",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "active",
+      "startDate": "2026-01-10",
+      "validUntil": "2027-01-10",
+      "lastPaymentRecordId": "pay_init_demo_1",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794609634609",
+      "userId": "test_dur_usr_1794609634609",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 26723,
+      "startDate": "2026-11-01",
+      "validUntil": "2099-12-31",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-13T22:40:34.612Z",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794610839830",
+      "userId": "test_dur_usr_1794610839830",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-13T23:00:39.836Z",
+      "lastPaymentRecordId": "pay_test_1794610839831",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794616557604",
+      "userId": "test_dur_usr_1794616557604",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T00:35:57.613Z",
+      "lastPaymentRecordId": "pay_test_1794616557604",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794616573378",
+      "userId": "test_dur_usr_1794616573378",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T00:36:13.385Z",
+      "lastPaymentRecordId": "pay_test_1794616573379",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794664480508",
+      "userId": "test_dur_usr_1794664480508",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T13:54:40.516Z",
+      "lastPaymentRecordId": "pay_test_1794664480509",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794665197931",
+      "userId": "test_dur_usr_1794665197931",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T14:06:37.937Z",
+      "lastPaymentRecordId": "pay_test_1794665197931",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794665669658",
+      "userId": "test_dur_usr_1794665669658",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T14:14:29.663Z",
+      "lastPaymentRecordId": "pay_test_1794665669658",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794666204069",
+      "userId": "test_dur_usr_1794666204069",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T14:23:24.084Z",
+      "lastPaymentRecordId": "pay_test_1794666204069",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794669144502",
+      "userId": "test_dur_usr_1794669144502",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T15:12:24.509Z",
+      "lastPaymentRecordId": "pay_test_1794669144502",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794669156539",
+      "userId": "test_dur_usr_1794669156539",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T15:12:36.546Z",
+      "lastPaymentRecordId": "pay_test_1794669156539",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794670710899",
+      "userId": "test_dur_usr_1794670710899",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-14",
+      "validUntil": "2026-12-13",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T15:38:30.905Z",
+      "lastPaymentRecordId": "pay_test_1794670710899",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1794691666655",
+      "userId": "test_dur_usr_1794691666655",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-11-15",
+      "validUntil": "2026-12-14",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-11-14T21:27:46.663Z",
+      "lastPaymentRecordId": "pay_test_1794691666655",
+      "autoRenew": false
+    }
+  ],
+  "onboardingResponses": []
+}

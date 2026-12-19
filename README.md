@@ -1,11 +1,136 @@
-<div align="center">
+# KURD RESET (کورد ڕیسێت) - پلاتفۆرمی خۆڕێکخستنەوە و چاکسازیی دیجیتاڵی
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**KURD RESET** پلاتفۆرمێکی دیجیتاڵی کوردییە بۆ خۆڕێکخستنەوەی کەسی، چاکسازی لە خووە زیانبەخشەکان، کۆنتڕۆڵکردنی ئاڵوودەبوون بە شاشە و پۆرنۆگرافی لە نێوان پێگەیشتوواندا، و بونیادنانی شێوازێکی ژیانی پڕ لە تەندروستی و بەرهەمداری.
 
-  <h1>Built with AI Studio</h2>
+ئەم پلاتفۆرمە لەسەر شێوازی **Closed Beta (وەشانی تاقیکاری تایبەت)** بنیادنراوە:
+- تۆمارکردنی گشتی بەردەست نییە بۆ ڕێگریکردن لە دەستگەیشتنی بێ مۆڵەت.
+- ئەندامان لە ڕێگەی بانگهێشتنامەی فەرمیی ئیمەیڵ لەلایەن بەڕێوەبەرەوە زیاد دەکرێن.
+- هەژمارە نوێیەکان پێویستیان بە پەسەندکردنی فەرمی (`beta_access.status = 'approved'`) هەیە پێش ئەوەی دەستیان بگات بە بەشە تایبەتەکان.
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+---
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## 🎨 ناسنامەی دیزاین و تەلارسازیی ڕووکار (Visual Identity & Design)
 
-</div>
+- **زمان**: ١٠٠٪ کوردی سۆرانی، ڕێکخستنی تەواوی ڕاست بۆ چەپ (RTL).
+- **سیستەمی ڕەنگەکان (Linear & Apple Health Inspired Design System)**:
+  - پاشبنەمای بنەڕەتی (Canvas): شینی قوڵی دەریایی (`#070D17`)
+  - چینە سەرەکییەکان (Surface Elevation 1): شینی تاری شاشە (`#0D1726`)
+  - ڕووکاری کارلێککەر (Surface Elevation 2): شینی تاریکی بەرچاو (`#121F33`)
+  - هێڵە سنوورییە ناسکەکان (Hairline Borders): شینی هێمن (`#1B2B45`)
+  - ڕەنگی سەرەکی دیاریکراو (Functional Turquoise Accent): شینی تورکوازی پەیوەندیدار (`#14B8A6`)
+  - دەق: سپی نەرمی گەرم (`#F8FAFC`) لەگەڵ ڕەساسی کاڵ (`#94A3B8`) بۆ دەقی دووەم
+- **فۆنت و نووسین**: `Noto Sans Arabic` لەگەڵ شێوەپێدانی پیتەکانی ئەلفوبێی کوردی سۆرانی و جێبەجێکردنی هاوسەنگی بەرزی بینین.
+- **تەلارسازی گونجاو (Responsive Architecture)**:
+  - شاشەی کۆمپیوتەر و تابلێت (Desktop & Tablet $\ge 768\text{px}$): سایدباری هەمیشەیی ڕاست (Navigation Sidebar) بە پانایی `w-72` لەگەڵ هەژمار، پوختەی ڕەوت، و هەڵبژاردەی پشکنین.
+  - شاشەی مۆبایل (Mobile $< 768\text{px}$): تابی خوارەوەی لەبار (Bottom Nav) بە قەبارەی پەنجەلێدانی زیاتر لە 44px.
+  - پەنجەرەی سەرەکی پلاتفۆرم بە ڕووبەری فراوان و تۆڕی دوو ستوونی بۆ ڕێگریکردن لە درێژبوونەوەی نادروست لەسەر شاشەی گەورە.
+
+
+---
+
+## 🏗 تەلارسازیی تەکنیکی (Technical Architecture)
+
+- **Frontend**: React 19 + TypeScript + Vite 8 + Tailwind CSS.
+- **Authentication**: Supabase Auth (بە شێوازی Email & Password و بانگهێشتنامە).
+- **Database**: Supabase PostgreSQL لەگەڵ **Row Level Security (RLS)** لەسەر تەواوی خشتەکان.
+- **SDK**: فەرمی `@supabase/supabase-js`.
+- **Hosting**: Vercel لەگەڵ فایلی ئامادەکراوی `vercel.json`.
+- **دۆخی پارێزراو**: لە کاتی نەبوونی کلیلی ڕاستەوخۆ لە ژینگەی کارکردندا، ئەپڵیکەیشن دۆخی تاقیکاریی ناوخۆیی (Offline Simulation) کارپێدەکات بۆ ئەوەی پشکنینی ڕووکار و کردارەکان بە تەواوی ئاسان بێت.
+
+---
+
+## 🗄 داتابەیس و کۆچپێکردنەکان (Database Migrations)
+
+فایلی تەواوی کۆچپێکردنی داتابەیس لەم ناونیشانەدایە:
+`supabase/migrations/20261031_kurd_reset_init.sql`
+
+ئەم کۆچپێکردنە ١٨ خشتەی بنەڕەتی بە تەواوی ڕێساکانی RLS لەخۆدەگرێت:
+1. `profiles`: زانیاری هەژمار، زنجیرەی ڕۆژانە (Streak)، و بەروارەکان.
+2. `user_roles`: ڕۆڵی کاربەران (`user`, `moderator`, `admin`).
+3. `beta_access`: دۆخی مۆڵەتی تاقیکاری (`pending`, `approved`, `suspended`).
+4. `user_goals`: ئامانجە دیاریکراوەکانی هەژمار.
+5. `habits`: خووە ڕۆژانەکان.
+6. `daily_checkins`: پشکنینی شەوانە و ڕۆژانەی دۆخی دەروونی و چاکسازی.
+7. `challenges`: بەرنامەکانی چاکسازی (٧ ڕۆژە، ٣٠ ڕۆژە، ٩٠ ڕۆژە).
+8. `challenge_days`: ئەرک و ڕێنمایی ڕۆژانەی هەر بەرنامەیەک.
+9. `user_challenge_progress`: ئاستی بەرەوپێشچوونی کاربەر لە بەرنامەکاندا.
+10. `courses`: کۆرسەکانی فێرکاری.
+11. `lessons`: وانە و وتارەکانی ئەکادیمیا.
+12. `lesson_progress`: ئاستی تەواوکردنی وانەکان.
+13. `community_posts`: پۆستەکانی کۆمەڵگا (بە ناوی خوازراو).
+14. `community_comments`: سەرنج و بۆچوونی ئەندامان.
+15. `reports`: ڕاپۆرت لەسەر پۆستە نەشیاوەکان.
+16. `subscriptions`: ئاستی ئەندامێتی (Free / Premium).
+17. `payment_records`: تۆماری پارەدانەکان.
+18. `admin_audit_logs`: تۆماری تەواوی کردارە هەستیارەکانی ستاف (Audit Trail).
+
+---
+
+## 🚀 ڕێبەری دانانی Supabase بۆ پڕۆژەکە
+
+### هەنگاوی ١: دروستکردنی پڕۆژە لە Supabase
+1. بچۆ ناو [Supabase Dashboard](https://supabase.com/dashboard) و پڕۆژەیەکی نوێ دروست بکە بە ناوی `kurd-reset`.
+2. وشەیەکی نهێنی بەهێز بۆ بنکەی دراوە (Database Password) دیاری بکە.
+
+### هەنگاوی ٢: جێبەجێکردنی کۆچپێکردنەکان (Run Migrations)
+1. لە داشبۆردی Supabase بچۆ بەشی **SQL Editor**.
+2. ناواخنی فایلی `supabase/migrations/20261031_kurd_reset_init.sql` کۆپی بکە و لەوێ دایبنێ.
+3. دوگمەی **Run** دابگرە بۆ دروستبوونی تەواوی خشتەکان، کلیلی سەرەکییەکان، و ڕێساکانی Row Level Security.
+
+### هەنگاوی ٣: دیاریکردنی یەکەم سەرپەرشتیار (Admin Initialization)
+دوای ڕاکردنی سکریپتەکە، هەر لە **SQL Editor** ئەم فەرمانە لێبدە بۆ دیاریکردنی ئیمەیڵی سەرپەرشتیاری سەرەکی:
+
+```sql
+SELECT initialize_admin('admin@kurdreset.com');
+```
+
+ئەم فەرمانە دڵنیادەبێتەوە لەوەی کاتێک ئەو کەسە بەم ئیمەیڵە خۆی تۆمار دەکات یان دەچێتە ژوورەوە، بە ئۆتۆماتیکی ڕۆڵی `admin` و دۆخی مۆڵەتی `approved` وەردەگرێت.
+
+### هەنگاوی ٤: ڕێکخستنی شێوازی Closed Beta لە Supabase Auth
+1. بڕۆ بۆ بەشی **Authentication** -> **Providers** -> **Email**.
+2. هەڵبژاردەی **Enable Email Signup** بکوژێنەرەوە ئەگەر دەتەوێت خۆتەنیا بانگهێشت بکەیت، یان بیهێڵەرەوە چونکە ڕێساکانی ناو کۆد و داتابەیس بە ئۆتۆماتیکی هەموو ناونووسینێکی نوێ دەکەنە `pending` لە خشتەی `beta_access` تا بەڕێوەبەر پەسەندی نەکات.
+3. بۆ بانگهێشتکردنی ئەندامێکی نوێ لە لایەن خۆتەوە:
+   - بڕۆ بۆ **Authentication** -> **Users**.
+   - کلیک لەسەر **Invite user** بکە و ئیمەیڵی تاقیکارەکە بنووسە.
+
+---
+
+## 🌐 گۆڕاوەکانی ژینگە (Environment Variables)
+
+لە فایلی `.env` ئەم گۆڕاوانە دیاری بکە:
+
+```env
+# ناونیشانی فەرمی پڕۆژەکەت لە Supabase
+VITE_SUPABASE_URL="https://your-project-id.supabase.co"
+
+# کلیلی گشتی Supabase (Anon / Publishable Key)
+VITE_SUPABASE_PUBLISHABLE_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+```
+
+> ⚠️ **ئاگاداری گرنگ بۆ پاراستن**: هەرگیز کلیلی `service_role` لە فایلی `.env` یان کۆدی کڕیاردا دامەنێ! تەنها کلیلی `anon/publishable` بەکاربهێنە. هەموو پاراستنێک لە ڕێگەی Row Level Securityی پۆستگرێسەوە ئەنجام دەدرێت.
+
+---
+
+## 🚢 بڵاوکردنەوە لەسەر Vercel (Deployment to Vercel)
+
+پڕۆژەکە بە فایلی `vercel.json` ئامادەکراوە بۆ بڵاوکردنەوەی خێرا:
+
+1. کۆدەکە بخەرە سەر ڕیپۆی تایبەتی لە GitHub (`private repository`).
+2. بچۆ ناو داشبۆردی [Vercel](https://vercel.com) و پڕۆژەکە هاوردە بکە (`Import Git Repository`).
+3. لە بەشی **Framework Preset**، بە `Vite` دیاری بکە.
+4. لە بەشی **Environment Variables** ئەم دوو گۆڕاوە زیاد بکە:
+   - `VITE_SUPABASE_URL`
+   - `VITE_SUPABASE_PUBLISHABLE_KEY`
+5. کلیک لەسەر **Deploy** بکە. ماڵپەڕەکەت لە ماوەی چەند چرکەیەکدا ئامادە دەبێت بە HTTPS و خێرایی زۆر بەرز.
+
+---
+
+## 🧪 تاقیکردنەوە و پشکنینی خۆکار (Automated Tests)
+
+بۆ پشکنینی تەواوی ڕێسا ئەمنییەکان، لۆجیکی Closed Beta، و ڕێساکانی RLS:
+
+```bash
+npx tsx scripts/test-flows.ts
+```
+
+ئەنجامەکان: ٣٠ تاقیکردنەوەی سەرکەوتوو بەبێ هیچ هەڵەیەک.

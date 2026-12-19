@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Vazirmatn', 'Readex Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: 'Readex Pro', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --font-kurdish: 'Vazirmatn', 'Readex Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-numeral: 'Readex Pro', 'Vazirmatn', -apple-system, BlinkMacSystemFont, sans-serif;
+    --bg-backdrop: #080A0D;
+    --bg-canvas: #0E1115;
+    --bg-surface-1: #151921;
+    --bg-surface-2: #1C212C;
+    --border-subtle: rgba(255, 255, 255, 0.07);
+    --accent-jade: #25B889;
+  }
+
+  html {
+    font-family: var(--font-kurdish);
+    color-scheme: dark;
+    -webkit-tap-highlight-color: transparent;
+    background-color: var(--bg-canvas);
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: #F2F4F7;
+    font-family: var(--font-kurdish);
+    font-feature-settings: "kern" 1;
+  }
+}
+
+/* Sculpted geometric numerals with strict tabular alignment */
+.font-num {
+  font-family: var(--font-numeral);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #0A0C10;
+}
+::-webkit-scrollbar-thumb {
+  background: #232936;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #25B889;
+}
+
+/* Telegram and Mobile bottom bar padding support */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 16px);
+}
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 16px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

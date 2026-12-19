@@ -1,0 +1,6 @@
+{
+  "name": "KURD RESET - کورد ڕیسێت",
+  "description": "پلاتفۆرمی کوردی بۆ خۆڕێکخستنەوە و گەشەپێدانی کەسی و بەڕێوەبردنی خوو و ڕەفتارەکان لەسەر تێلێگرام",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
