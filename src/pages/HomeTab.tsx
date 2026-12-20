@@ -26,7 +26,7 @@ interface HomeTabProps {
 export const HomeTab: React.FC<HomeTabProps> = ({
   onNavigateTab
 }) => {
-  const { user, updateUser } = useAuth();
+  const { user, patchUserLocal } = useAuth();
   const [checkins, setCheckins] = useState<DailyCheckIn[]>([]);
   const [todayCheckin, setTodayCheckin] = useState<DailyCheckIn | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -77,7 +77,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           list = fillRes.updatedCheckins;
           if (fillRes.createdCount > 0) {
             setAutoFilledNotice(fillRes.createdCount);
-            updateUser(fillRes.updatedProfile);
+            patchUserLocal({
+              streakDays: fillRes.updatedProfile.streakDays,
+              bestStreak: fillRes.updatedProfile.bestStreak,
+              totalCheckins: fillRes.updatedProfile.totalCheckins,
+              lastCheckinDate: fillRes.updatedProfile.lastCheckinDate
+            });
           }
         }
 
@@ -206,11 +211,21 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       if (user) {
         const sbRes = await dbService.saveCheckin(user.id, payload, user);
         savedCheckin = sbRes.checkin;
-        updateUser(sbRes.updatedProfile);
+        patchUserLocal({
+          streakDays: sbRes.updatedProfile.streakDays,
+          bestStreak: sbRes.updatedProfile.bestStreak,
+          totalCheckins: sbRes.updatedProfile.totalCheckins,
+          lastCheckinDate: sbRes.updatedProfile.lastCheckinDate
+        });
       } else {
         const res = await api.submitCheckin(payload);
         if (res.user) {
-          updateUser(res.user);
+          patchUserLocal({
+            streakDays: res.user.streakDays,
+            bestStreak: res.user.bestStreak,
+            totalCheckins: res.user.totalCheckins,
+            lastCheckinDate: res.user.lastCheckinDate
+          });
         }
         savedCheckin = res.checkin;
       }

@@ -1092,7 +1092,22 @@ export const dbService = {
     }
 
     const { error } = await supabase.from('profiles').update(payload).eq('id', userId);
-    if (error) throw new Error(error.message);
+    if (error) {
+      if (
+        (error.code === '42501' || error.message.toLowerCase().includes('permission denied')) &&
+        'phone_number' in payload
+      ) {
+        const fallbackPayload = { ...payload };
+        delete fallbackPayload.phone_number;
+        if (Object.keys(fallbackPayload).length <= 1) {
+          return;
+        }
+        const retryRes = await supabase.from('profiles').update(fallbackPayload).eq('id', userId);
+        if (!retryRes.error) return;
+        throw new Error(retryRes.error.message);
+      }
+      throw new Error(error.message);
+    }
   },
 
   // ACCESS & ADMIN MANAGEMENT

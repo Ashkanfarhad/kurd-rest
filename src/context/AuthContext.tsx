@@ -29,6 +29,7 @@ interface AuthContextType {
   acceptInvitation: (password: string) => Promise<void>;
   changeMandatoryPassword: (newPassword: string) => Promise<void>;
   updateUser: (profile: Partial<UserProfile>) => Promise<void>;
+  patchUserLocal: (profile: Partial<UserProfile>) => void;
   verifyAdultStatus: () => Promise<boolean>;
   refreshUser: () => Promise<void>;
   error: string | null;
@@ -288,6 +289,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   };
 
+  const patchUserLocal = (profileData: Partial<UserProfile>) => {
+    setUser(prev => prev ? { ...prev, ...profileData } : null);
+  };
+
   const updateUser = async (profileData: Partial<UserProfile>) => {
     if (!user) return;
     try {
@@ -391,6 +396,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         acceptInvitation,
         changeMandatoryPassword,
         updateUser,
+        patchUserLocal,
         verifyAdultStatus,
         refreshUser,
         clearError

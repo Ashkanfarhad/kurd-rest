@@ -47,3 +47,17 @@ CREATE POLICY "Users can manage their own daily checkins"
   ON public.daily_checkins FOR ALL
   USING (auth.uid() = user_id)
   WITH CHECK (auth.uid() = user_id);
+
+-- Ensure safe column-level UPDATE grants on public.profiles for authenticated users
+GRANT SELECT ON public.profiles TO authenticated;
+GRANT UPDATE (
+  first_name,
+  last_name,
+  phone_number,
+  avatar_url,
+  current_challenge_id,
+  daily_reminder,
+  reminder_time,
+  anonymous_in_community,
+  updated_at
+) ON public.profiles TO authenticated;

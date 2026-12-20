@@ -14,7 +14,7 @@ interface CheckInModalProps {
 }
 
 export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onSuccess }) => {
-  const { user, updateUser } = useAuth();
+  const { user, patchUserLocal } = useAuth();
   const [moodScore, setMoodScore] = useState(3);
   const [energyScore, setEnergyScore] = useState(3);
   const [focusScore, setFocusScore] = useState(3);
@@ -64,7 +64,12 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
       if (user) {
         const sbRes = await dbService.saveCheckin(user.id, payload, user);
         savedCheckin = sbRes.checkin;
-        updateUser(sbRes.updatedProfile);
+        patchUserLocal({
+          streakDays: sbRes.updatedProfile.streakDays,
+          bestStreak: sbRes.updatedProfile.bestStreak,
+          totalCheckins: sbRes.updatedProfile.totalCheckins,
+          lastCheckinDate: sbRes.updatedProfile.lastCheckinDate
+        });
       } else {
         const res = await api.submitCheckin(payload);
         savedCheckin = res.checkin;
