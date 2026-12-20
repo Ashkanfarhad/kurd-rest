@@ -402,7 +402,7 @@ export const authService = {
     const [profileRes, roleRes, betaRes, subRes] = await Promise.all([
       supabase.from('profiles').select('*').eq('id', userId).maybeSingle(),
       supabase.from('user_roles').select('role').eq('user_id', userId).maybeSingle(),
-      supabase.from('beta_access').select('status').eq('user_id', userId).maybeSingle(),
+      supabase.from('beta_access').select('status, approved_at').eq('user_id', userId).maybeSingle(),
       supabase.from('subscriptions').select('*').eq('user_id', userId).maybeSingle()
     ]);
 
@@ -482,6 +482,7 @@ export const authService = {
       paymentStatus: payStatus,
       onboardingCompleted: role === 'admin' ? true : Boolean(p?.onboarding_completed),
       onboardingCompletedAt: p?.onboarding_completed_at,
+      timerStartedAt: (betaRes.data as any)?.approved_at || sub?.approved_at || p?.onboarding_completed_at || p?.created_at || undefined,
       mustChangePassword: Boolean(p?.must_change_password),
       preferences: {
         dailyReminder: p?.daily_reminder ?? true,

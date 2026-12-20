@@ -1,9 +1,11 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 
 interface StreakProgressProps {
   currentStreak: number;
   bestStreak?: number;
   goalDays?: number;
+  startedAt?: string;
+  userId?: string;
 }
 
 export function computeStreakProgress(streak: number, goalDays: number = 30) {
@@ -16,6 +18,55 @@ export function computeStreakProgress(streak: number, goalDays: number = 30) {
     targetGoal,
     progressPercent
   };
+}
+
+export function computeElapsedTimer(startMs: number, nowMs: number = Date.now()) {
+  const totalSeconds = Math.max(0, Math.floor((nowMs - startMs) / 1000));
+  const days = Math.floor(totalSeconds / 86400);
+  const totalHours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  return {
+    totalSeconds,
+    days,
+    totalHours,
+    minutes,
+    seconds,
+    clockText: `${pad(totalHours)}:${pad(minutes)}:${pad(seconds)}`
+  };
+}
+
+function resolveStartTimestampMs(userId?: string, serverIso?: string): number {
+  const storageKey = userId ? `kurd_reset_timer_start_${userId}` : 'kurd_reset_timer_start_default';
+
+  if (serverIso) {
+    const parsed = Date.parse(serverIso);
+    if (Number.isFinite(parsed) && parsed > 0) {
+      try {
+        localStorage.setItem(storageKey, String(parsed));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return parsed;
+    }
+  }
+
+  try {
+    const saved = localStorage.getItem(storageKey);
+    if (saved) {
+      const parsedSaved = Number(saved);
+      if (Number.isFinite(parsedSaved) && parsedSaved > 0) {
+        return parsedSaved;
+      }
+    }
+    const now = Date.now();
+    localStorage.setItem(storageKey, String(now));
+    return now;
+  } catch {
+    return Date.now();
+  }
 }
 
 // Retained for backwards compatibility with tests
@@ -70,11 +121,36 @@ export function computeStreakMilestones(streak: number) {
 
 export const StreakProgress: React.FC<StreakProgressProps> = ({
   currentStreak,
-  goalDays = 30
+  goalDays = 30,
+  startedAt,
+  userId
 }) => {
+  const startMs = useMemo(
+    () => resolveStartTimestampMs(userId, startedAt),
+    [userId, startedAt]
+  );
+
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setNowMs(Date.now());
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, []);
+
+  const elapsed = useMemo(
+    () => computeElapsedTimer(startMs, nowMs),
+    [startMs, nowMs]
+  );
+
+  const displayedDays = Math.max(currentStreak, elapsed.days);
+
+  // Smooth continuous ring progress including partial day fraction
+  const continuousDays = Math.max(currentStreak, elapsed.totalSeconds / 86400);
   const { progressPercent } = useMemo(
-    () => computeStreakProgress(currentStreak, goalDays),
-    [currentStreak, goalDays]
+    () => computeStreakProgress(continuousDays, goalDays),
+    [continuousDays, goalDays]
   );
 
   const radius = 84;
@@ -83,7 +159,7 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
 
   return (
     <div className="w-full flex flex-col items-center justify-center py-4 select-none text-center">
-      <div className="relative w-[196px] h-[196px] flex items-center justify-center">
+      <div className="relative w-[216px] h-[216px] flex items-center justify-center">
         <svg
           className="w-full h-full transform -rotate-90 overflow-visible"
           viewBox="0 0 188 188"
@@ -93,7 +169,7 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
             cy="94"
             r={radius}
             stroke="rgba(255, 255, 255, 0.06)"
-            strokeWidth="8"
+            strokeWidth="7.5"
             fill="none"
           />
 
@@ -102,7 +178,7 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
             cy="94"
             r={radius}
             stroke="#25B889"
-            strokeWidth="8"
+            strokeWidth="7.5"
             strokeLinecap="round"
             fill="none"
             strokeDasharray={circumference}
@@ -111,12 +187,18 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
           />
         </svg>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none px-4">
           <span className="font-num text-[58px] font-bold text-[#F2F4F7] tracking-tight leading-none">
-            {currentStreak}
+            {displayedDays}
           </span>
           <span className="text-[13px] font-medium text-[#8B93A1] mt-2">
             ڕۆژی بەردەوامی
+          </span>
+          <span
+            dir="ltr"
+            className="font-num text-[14px] font-semibold text-[#25B889] tracking-wider mt-1.5"
+          >
+            {elapsed.clockText}
           </span>
         </div>
       </div>

@@ -59,6 +59,7 @@ export interface UserProfile {
   bookmarks: string[]; // article IDs
   onboardingCompleted: boolean;
   onboardingCompletedAt?: string;
+  timerStartedAt?: string;
   mustChangePassword?: boolean;
   preferences: {
     dailyReminder: boolean;

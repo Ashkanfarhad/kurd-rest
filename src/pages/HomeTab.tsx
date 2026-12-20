@@ -202,6 +202,8 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <StreakProgress
         currentStreak={currentStreak}
         bestStreak={user?.bestStreak ?? currentStreak}
+        startedAt={user?.timerStartedAt}
+        userId={user?.id}
       />
 
       {/* Daily Check-in */}
