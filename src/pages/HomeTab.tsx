@@ -14,6 +14,7 @@ import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { triggerHaptic } from '../utils/telegram.ts';
 import { TabType } from '../components/BottomNav.tsx';
 import { getBaghdadDateStr, calculateConsecutiveStreak } from '../utils/date.ts';
+import { getNextCheckinCountdown, isCheckinUnlocked } from '../utils/checkinCycle.ts';
 import { StreakProgress } from '../components/StreakProgress.tsx';
 
 interface HomeTabProps {
@@ -32,14 +33,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   const [isSaving, setIsSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
 
-  const [moodScore, setMoodScore] = useState<number>(4);
-  const [energyScore, setEnergyScore] = useState<number>(4);
-  const [focusScore, setFocusScore] = useState<number>(4);
-  const [sleepScore, setSleepScore] = useState<number>(4);
-  const [controlScore, setControlScore] = useState<number>(4);
+  const [moodScore, setMoodScore] = useState<number>(3);
+  const [energyScore, setEnergyScore] = useState<number>(3);
+  const [focusScore, setFocusScore] = useState<number>(3);
+  const [sleepScore, setSleepScore] = useState<number>(3);
+  const [controlScore, setControlScore] = useState<number>(3);
   const [note, setNote] = useState<string>('');
+  const [autoFilledNotice, setAutoFilledNotice] = useState<number>(0);
 
-  const todayStr = getBaghdadDateStr();
+  const [todayStr, setTodayStr] = useState<string>(() => getBaghdadDateStr());
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const telegramChannelUrl = import.meta.env.VITE_TELEGRAM_CHANNEL_URL || 'https://t.me/kurdreset';
 
   useEffect(() => {
@@ -51,29 +54,52 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         let list: DailyCheckIn[] = [];
         if (isSupabaseConfigured() && user?.id) {
           list = await dbService.fetchCheckins(user.id);
-        } else {
+        } else if (user?.id) {
           try {
             const res = await api.getCheckins();
             list = res.checkins || [];
           } catch {
-            list = [];
+            list = await dbService.fetchCheckins(user.id);
           }
         }
 
         if (!isMounted) return;
 
+        // Automatically fill any missed past 24h day with moderate (3/5) and save it
+        if (user?.id) {
+          const fillRes = await dbService.autoFillMissedCheckins(
+            user.id,
+            list,
+            user,
+            user.timerStartedAt || user.joinedDate
+          );
+          if (!isMounted) return;
+          list = fillRes.updatedCheckins;
+          if (fillRes.createdCount > 0) {
+            setAutoFilledNotice(fillRes.createdCount);
+            updateUser(fillRes.updatedProfile);
+          }
+        }
+
         setCheckins(list);
+        const currentNow = Date.now();
         const found = list.find(c => c.date === todayStr);
-        if (found) {
+        if (found && !isCheckinUnlocked(found, currentNow, todayStr)) {
           setTodayCheckin(found);
-          setMoodScore(found.moodScore || 4);
-          setEnergyScore(found.energyScore || 4);
-          setFocusScore(found.focusScore || 4);
-          setSleepScore(found.sleepScore || 4);
-          setControlScore(found.controlScore || 4);
+          setMoodScore(found.moodScore || 3);
+          setEnergyScore(found.energyScore || 3);
+          setFocusScore(found.focusScore || 3);
+          setSleepScore(found.sleepScore || 3);
+          setControlScore(found.controlScore || 3);
           setNote(found.notes || found.reflection || '');
         } else {
           setTodayCheckin(null);
+          setMoodScore(3);
+          setEnergyScore(3);
+          setFocusScore(3);
+          setSleepScore(3);
+          setControlScore(3);
+          setNote('');
         }
       } catch (err) {
         console.warn('Could not load checkins:', err);
@@ -88,6 +114,44 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       isMounted = false;
     };
   }, [user?.id, todayStr]);
+
+  // Live 1s check for day rollover / 24h cycle unlock + quiet countdown
+  useEffect(() => {
+    const tick = () => {
+      const nextNow = Date.now();
+      setNowMs(nextNow);
+      const nextToday = getBaghdadDateStr(new Date(nextNow));
+      if (nextToday !== todayStr) {
+        setTodayStr(nextToday);
+        return;
+      }
+      if (todayCheckin && isCheckinUnlocked(todayCheckin, nextNow, nextToday)) {
+        setTodayCheckin(null);
+        setMoodScore(3);
+        setEnergyScore(3);
+        setFocusScore(3);
+        setSleepScore(3);
+        setControlScore(3);
+        setNote('');
+      }
+    };
+
+    const interval = window.setInterval(tick, 1000);
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') tick();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+
+    return () => {
+      window.clearInterval(interval);
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [todayStr, todayCheckin]);
+
+  const nextCheckinCountdown = useMemo(
+    () => getNextCheckinCountdown(todayCheckin, nowMs),
+    [todayCheckin, nowMs]
+  );
 
   const currentStreak = useMemo(() => {
     if (checkins.length > 0) {
@@ -139,7 +203,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       };
 
       let savedCheckin: DailyCheckIn;
-      if (isSupabaseConfigured() && user) {
+      if (user) {
         const sbRes = await dbService.saveCheckin(user.id, payload, user);
         savedCheckin = sbRes.checkin;
         updateUser(sbRes.updatedProfile);
@@ -152,6 +216,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       }
 
       setTodayCheckin(savedCheckin);
+      setAutoFilledNotice(0);
       setCheckins(prev => {
         const filtered = prev.filter(c => c.date !== todayStr);
         return [savedCheckin, ...filtered];
@@ -206,6 +271,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         userId={user?.id}
       />
 
+      {/* Subtle Auto-fill notice when a missed day was recorded as moderate */}
+      {autoFilledNotice > 0 && !todayCheckin && (
+        <div className="bg-[#131720] rounded-2xl px-4 py-3 text-xs text-[#9CA3AF] leading-relaxed">
+          {autoFilledNotice === 1
+            ? 'پشکنینی ڕۆژی ڕابردوو بە شێوەی ئۆتۆماتیکی وەک «مامناوەند» تۆمار کرا.'
+            : `${autoFilledNotice} ڕۆژی ڕابردوو بە شێوەی ئۆتۆماتیکی وەک «مامناوەند» تۆمار کران.`}
+        </div>
+      )}
+
       {/* Daily Check-in */}
       {isLoading ? (
         <div className="bg-[#131720] rounded-2xl p-6 text-center text-sm text-[#8B93A1]">
@@ -219,7 +293,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
           <div className="space-y-1">
             <h2 className="text-base font-bold text-[#F2F4F7]">پشکنینی ئەمڕۆت تۆمار کرا</h2>
             <p className="text-[13px] text-[#8B93A1]">
-              دەستخۆش بۆ بەردەوامبوونت. سبەینێ دووبارە دەتبینینەوە.
+              دەستخۆش بۆ بەردەوامبوونت. پشکنینی داهاتوو دوای{' '}
+              <span dir="ltr" className="font-num font-semibold text-[#25B889]">
+                {nextCheckinCountdown.clockText}
+              </span>
             </p>
           </div>
           <div className="grid grid-cols-5 gap-2 pt-3 border-t border-white/[0.06]">

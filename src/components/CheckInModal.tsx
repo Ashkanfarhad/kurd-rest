@@ -3,7 +3,6 @@ import { X, CheckCircle2, Flame, Smile, Zap, Target, Moon, ShieldCheck } from 'l
 import { DailyCheckIn } from '../types/index.ts';
 import { api } from '../services/api.ts';
 import { dbService } from '../services/supabaseService.ts';
-import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { getBaghdadDateStr } from '../utils/date.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { triggerHaptic } from '../utils/telegram.ts';
@@ -15,12 +14,12 @@ interface CheckInModalProps {
 }
 
 export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onSuccess }) => {
-  const { user, refreshUser } = useAuth();
-  const [moodScore, setMoodScore] = useState(4);
-  const [energyScore, setEnergyScore] = useState(4);
-  const [focusScore, setFocusScore] = useState(4);
-  const [sleepScore, setSleepScore] = useState(4);
-  const [controlScore, setControlScore] = useState(4);
+  const { user, updateUser } = useAuth();
+  const [moodScore, setMoodScore] = useState(3);
+  const [energyScore, setEnergyScore] = useState(3);
+  const [focusScore, setFocusScore] = useState(3);
+  const [sleepScore, setSleepScore] = useState(3);
+  const [controlScore, setControlScore] = useState(3);
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -62,16 +61,16 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
         cleanDay: controlScore >= 3
       };
 
-      if (isSupabaseConfigured() && user) {
+      if (user) {
         const sbRes = await dbService.saveCheckin(user.id, payload, user);
         savedCheckin = sbRes.checkin;
+        updateUser(sbRes.updatedProfile);
       } else {
         const res = await api.submitCheckin(payload);
         savedCheckin = res.checkin;
       }
 
       triggerHaptic('success');
-      await refreshUser();
       setShowEncouragement(true);
 
       setTimeout(() => {

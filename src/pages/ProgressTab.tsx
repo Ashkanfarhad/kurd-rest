@@ -35,16 +35,28 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({ onNavigateTab }) => {
         let list: DailyCheckIn[] = [];
         if (isSupabaseConfigured() && user?.id) {
           list = await dbService.fetchCheckins(user.id);
-        } else {
+        } else if (user?.id) {
           try {
             const res = await api.getCheckins();
             list = res.checkins || [];
           } catch {
-            list = [];
+            list = await dbService.fetchCheckins(user.id);
           }
         }
 
         if (!isMounted) return;
+
+        if (user?.id) {
+          const fillRes = await dbService.autoFillMissedCheckins(
+            user.id,
+            list,
+            user,
+            user.timerStartedAt || user.joinedDate
+          );
+          if (!isMounted) return;
+          list = fillRes.updatedCheckins;
+        }
+
         setCheckins(list);
         if (list.length > 0) {
           setActivePointIndex(list.length - 1);

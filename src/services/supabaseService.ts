@@ -23,7 +23,17 @@ import {
 } from '../types/index.ts';
 import { normalizeAndValidateEmail } from '../utils/email.ts';
 import { AuthServiceError, mapSupabaseAuthError } from '../utils/supabaseErrors.ts';
-import { getBaghdadDateStr } from '../utils/date.ts';
+import { getBaghdadDateStr, calculateConsecutiveStreak } from '../utils/date.ts';
+import {
+  buildAutoModeratePayload,
+  getMissingPastDates,
+  mergeCheckins,
+  readLocalCheckins,
+  writeLocalCheckins,
+  readPendingSyncDates,
+  markPendingSyncDate,
+  clearPendingSyncDate
+} from '../utils/checkinCycle.ts';
 export { AuthServiceError, mapSupabaseAuthError };
 import { 
   SEED_CHALLENGES, 
@@ -502,203 +512,306 @@ export const authService = {
 export const dbService = {
   // DAILY CHECK-INS
   async fetchCheckins(userId: string): Promise<DailyCheckIn[]> {
+    const localCached = readLocalCheckins(userId);
+
     if (!isSupabaseConfigured()) {
-      return getMockData<DailyCheckIn[]>(`checkins_${userId}`, [
-        {
-          id: 'chk_init',
-          userId,
-          date: new Date().toISOString().split('T')[0],
-          mood: 'great',
-          moodScore: 5,
-          energyScore: 4,
-          focusScore: 4,
-          sleepScore: 4,
-          controlScore: 5,
-          cleanDay: true,
-          urgeIntensity: 2,
-          completedHabits: ['habit_mindfulness', 'habit_physical_exercise'],
-          reflection: 'ئەمڕۆ هەستم زۆر بە ئارامی کرد و پابەندی خشتەی ڕۆژانەم بووم.',
-          notes: 'ئەمڕۆ هەستم زۆر بە ئارامی کرد و پابەندی خشتەی ڕۆژانەم بووم.',
-          createdAt: new Date().toISOString()
-        }
-      ]);
+      return getMockData<DailyCheckIn[]>(`checkins_${userId}`, localCached);
     }
 
-    const { data, error } = await supabase
-      .from('daily_checkins')
-      .select('*')
-      .eq('user_id', userId)
-      .order('date', { ascending: false });
+    let remoteList: DailyCheckIn[] = [];
+    try {
+      const { data, error } = await supabase
+        .from('daily_checkins')
+        .select('*')
+        .eq('user_id', userId)
+        .order('date', { ascending: false });
 
-    if (error) throw new Error(error.message);
+      if (error) {
+        console.warn('Could not fetch remote checkins, using local cache:', error.message);
+        return localCached;
+      }
 
-    return (data || []).map(d => ({
-      id: d.id,
-      userId: d.user_id,
-      date: d.date,
-      mood: d.mood,
-      moodScore: Number(d.mood_score) || (d.mood === 'great' ? 5 : d.mood === 'good' ? 4 : d.mood === 'neutral' ? 3 : 2),
-      energyScore: Number(d.energy_score) || 3,
-      focusScore: Number(d.focus_score) || 3,
-      sleepScore: Number(d.sleep_score) || 3,
-      controlScore: Number(d.control_score) || (d.clean_day ? 5 : 2),
-      cleanDay: d.clean_day,
-      urgeIntensity: d.urge_intensity,
-      completedHabits: d.completed_habits || [],
-      reflection: d.reflection,
-      notes: d.notes || d.reflection || '',
-      createdAt: d.created_at
-    }));
+      remoteList = (data || []).map(d => ({
+        id: d.id,
+        userId: d.user_id,
+        date: d.date,
+        mood: d.mood,
+        moodScore: Number(d.mood_score) || (d.mood === 'great' ? 5 : d.mood === 'good' ? 4 : d.mood === 'neutral' ? 3 : 2),
+        energyScore: Number(d.energy_score) || 3,
+        focusScore: Number(d.focus_score) || 3,
+        sleepScore: Number(d.sleep_score) || 3,
+        controlScore: Number(d.control_score) || (d.clean_day ? 5 : 2),
+        cleanDay: d.clean_day,
+        urgeIntensity: d.urge_intensity,
+        completedHabits: d.completed_habits || [],
+        reflection: d.reflection,
+        notes: d.notes || d.reflection || '',
+        createdAt: d.created_at
+      }));
+    } catch (err) {
+      console.warn('Network error fetching remote checkins, using local cache:', err);
+      return localCached;
+    }
+
+    const merged = mergeCheckins(remoteList, localCached);
+    writeLocalCheckins(userId, merged);
+
+    // Best-effort background sync of any locally saved pending check-ins
+    const pendingDates = readPendingSyncDates(userId);
+    if (pendingDates.length > 0) {
+      const { data: authData } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const effectiveUserId = authData?.user?.id || userId;
+      for (const pDate of pendingDates) {
+        const localItem = merged.find(c => c.date === pDate);
+        if (!localItem) {
+          clearPendingSyncDate(userId, pDate);
+          continue;
+        }
+        try {
+          const rowPayload = {
+            user_id: effectiveUserId,
+            date: localItem.date,
+            mood: localItem.mood || 'neutral',
+            mood_score: Number(localItem.moodScore || 3),
+            energy_score: Number(localItem.energyScore || 3),
+            focus_score: Number(localItem.focusScore || 3),
+            sleep_score: Number(localItem.sleepScore || 3),
+            control_score: Number(localItem.controlScore || 3),
+            clean_day: Boolean(localItem.cleanDay ?? true),
+            urge_intensity: Number(localItem.urgeIntensity || 0),
+            completed_habits: localItem.completedHabits || [],
+            reflection: localItem.reflection || '',
+            notes: localItem.notes || localItem.reflection || ''
+          };
+          const { data: existingRow } = await supabase
+            .from('daily_checkins')
+            .select('id')
+            .eq('user_id', effectiveUserId)
+            .eq('date', localItem.date)
+            .maybeSingle();
+
+          const writeRes = existingRow?.id
+            ? await supabase
+                .from('daily_checkins')
+                .update(rowPayload)
+                .eq('id', existingRow.id)
+                .eq('user_id', effectiveUserId)
+                .select()
+                .single()
+            : await supabase
+                .from('daily_checkins')
+                .insert(rowPayload)
+                .select()
+                .single();
+
+          if (!writeRes.error && writeRes.data) {
+            clearPendingSyncDate(userId, pDate);
+          }
+        } catch {
+          // Will retry on next load
+        }
+      }
+    }
+
+    return merged;
   },
 
   async saveCheckin(userId: string, data: Partial<DailyCheckIn>, currentProfile: UserProfile): Promise<{ checkin: DailyCheckIn; updatedProfile: UserProfile }> {
-    const today = data.date || new Date().toISOString().split('T')[0];
+    const today = data.date || getBaghdadDateStr();
+    const nowIso = data.createdAt || new Date().toISOString();
+
+    const localRecord: DailyCheckIn = {
+      id: data.id || `chk_${today}_${Date.now()}`,
+      userId,
+      date: today,
+      mood: data.mood || 'neutral',
+      moodScore: Number(data.moodScore || 3),
+      energyScore: Number(data.energyScore || 3),
+      focusScore: Number(data.focusScore || 3),
+      sleepScore: Number(data.sleepScore || 3),
+      controlScore: Number(data.controlScore || (data.cleanDay === false ? 2 : 3)),
+      cleanDay: data.cleanDay !== undefined ? Boolean(data.cleanDay) : Number(data.controlScore || 3) >= 3,
+      urgeIntensity: Number(data.urgeIntensity || 0),
+      completedHabits: data.completedHabits || [],
+      reflection: data.reflection || '',
+      notes: data.notes || data.reflection || '',
+      createdAt: nowIso
+    };
+
+    const computeLocalProfile = (checkinsList: DailyCheckIn[]): UserProfile => {
+      const calcStreak = calculateConsecutiveStreak(checkinsList);
+      const latestDate = checkinsList.map(c => c.date).sort().pop() || today;
+      return {
+        ...currentProfile,
+        streakDays: Math.max(calcStreak, localRecord.cleanDay ? 1 : 0),
+        bestStreak: Math.max(currentProfile.bestStreak || 0, calcStreak, localRecord.cleanDay ? 1 : 0),
+        totalCheckins: Math.max(currentProfile.totalCheckins || 0, checkinsList.length),
+        lastCheckinDate: latestDate
+      };
+    };
+
+    const persistLocalRecord = (record: DailyCheckIn, markPending: boolean) => {
+      const existingList = readLocalCheckins(userId);
+      const updatedList = [record, ...existingList.filter(c => c.date !== record.date)]
+        .sort((a, b) => b.date.localeCompare(a.date));
+      writeLocalCheckins(userId, updatedList);
+      if (markPending) {
+        markPendingSyncDate(userId, record.date);
+      } else {
+        clearPendingSyncDate(userId, record.date);
+      }
+      return updatedList;
+    };
 
     if (!isSupabaseConfigured()) {
-      const checkins = getMockData<DailyCheckIn[]>(`checkins_${userId}`, []);
-      const existingIdx = checkins.findIndex(c => c.date === today);
+      const mockList = getMockData<DailyCheckIn[]>(`checkins_${userId}`, []);
+      const updatedMock = [localRecord, ...mockList.filter(c => c.date !== today)]
+        .sort((a, b) => b.date.localeCompare(a.date));
+      const updatedProfile = computeLocalProfile(updatedMock);
+      setMockData(`checkins_${userId}`, updatedMock);
+      setMockData(`profile_${userId}`, updatedProfile);
+      writeLocalCheckins(userId, updatedMock);
+      return { checkin: localRecord, updatedProfile };
+    }
 
-      const record: DailyCheckIn = {
-        id: `chk_${Date.now()}`,
-        userId,
+    // Save locally first so a user's check-in is never lost even if remote RLS/schema blocks temporarily
+    const localUpdatedList = persistLocalRecord(localRecord, true);
+
+    try {
+      // Verify active authenticated user id for RLS (auth.uid() = user_id)
+      const { data: authData } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+      const effectiveUserId = authData?.user?.id || userId;
+
+      const rowPayload = {
+        user_id: effectiveUserId,
         date: today,
-        mood: data.mood || 'good',
-        moodScore: data.moodScore || (data.mood === 'great' ? 5 : 4),
-        energyScore: data.energyScore || 3,
-        focusScore: data.focusScore || 3,
-        sleepScore: data.sleepScore || 3,
-        controlScore: data.controlScore || (data.cleanDay ? 5 : 3),
-        cleanDay: Boolean(data.cleanDay),
-        urgeIntensity: Number(data.urgeIntensity || 0),
-        completedHabits: data.completedHabits || [],
-        reflection: data.reflection || '',
-        notes: data.notes || data.reflection || '',
-        createdAt: new Date().toISOString()
+        mood: localRecord.mood || 'neutral',
+        mood_score: localRecord.moodScore,
+        energy_score: localRecord.energyScore,
+        focus_score: localRecord.focusScore,
+        sleep_score: localRecord.sleepScore,
+        control_score: localRecord.controlScore,
+        clean_day: Boolean(localRecord.cleanDay),
+        urge_intensity: localRecord.urgeIntensity || 0,
+        completed_habits: localRecord.completedHabits || [],
+        reflection: localRecord.reflection || '',
+        notes: localRecord.notes || localRecord.reflection || ''
       };
 
-      if (existingIdx >= 0) {
-        checkins[existingIdx] = record;
-      } else {
-        checkins.unshift(record);
-        currentProfile.totalCheckins += 1;
-        if (data.cleanDay) {
-          currentProfile.streakDays += 1;
-          if (currentProfile.streakDays > currentProfile.bestStreak) {
-            currentProfile.bestStreak = currentProfile.streakDays;
-          }
-        } else {
-          currentProfile.streakDays = 0;
-        }
+      // Check if today's row already exists (avoids ON CONFLICT constraint mismatch issues)
+      const { data: existingRow, error: findError } = await supabase
+        .from('daily_checkins')
+        .select('id')
+        .eq('user_id', effectiveUserId)
+        .eq('date', today)
+        .maybeSingle();
+
+      if (findError) {
+        throw findError;
       }
-      currentProfile.lastCheckinDate = today;
 
-      setMockData(`checkins_${userId}`, checkins);
-      setMockData(`profile_${userId}`, currentProfile);
+      const writeQuery = existingRow?.id
+        ? supabase
+            .from('daily_checkins')
+            .update(rowPayload)
+            .eq('id', existingRow.id)
+            .eq('user_id', effectiveUserId)
+            .select()
+            .single()
+        : supabase
+            .from('daily_checkins')
+            .insert(rowPayload)
+            .select()
+            .single();
 
-      return { checkin: record, updatedProfile: currentProfile };
-    }
-
-    // Verify active authenticated user id for RLS (auth.uid() = user_id)
-    const { data: authData } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
-    const effectiveUserId = authData?.user?.id || userId;
-
-    const rowPayload = {
-      user_id: effectiveUserId,
-      date: today,
-      mood: data.mood || 'good',
-      mood_score: Number(data.moodScore || 4),
-      energy_score: Number(data.energyScore || 3),
-      focus_score: Number(data.focusScore || 3),
-      sleep_score: Number(data.sleepScore || 3),
-      control_score: Number(data.controlScore || (data.cleanDay ? 5 : 3)),
-      clean_day: Boolean(data.cleanDay),
-      urge_intensity: Number(data.urgeIntensity || 0),
-      completed_habits: data.completedHabits || [],
-      reflection: data.reflection || '',
-      notes: data.notes || data.reflection || ''
-    };
-
-    const formatCheckinError = (err: any) => {
-      const code = String(err?.code || '');
-      const msg = String(err?.message || 'هەڵەی نەزانراو');
-      if (code === '42501' || msg.toLowerCase().includes('row-level security')) {
-        return new Error(`ڕێگەپێدان نییە بۆ تۆمارکردنی پشکنین (${code || 'RLS'}). دڵنیابە هەژمارەکەت پەسەندکراوە و بەرواری ئەندامێتی ئەمڕۆ دەگرێتەوە.`);
+      const { data: inserted, error } = await writeQuery;
+      if (error) {
+        throw error;
       }
-      if (code === '42P01' || code === 'PGRST205') {
-        return new Error(`خشتەی daily_checkins لە بنکەدراوەی Supabase نەدۆزرایەوە (${code}).`);
-      }
-      if (code === '42703' || code === 'PGRST204') {
-        return new Error(`ستوونێک لە خشتەی daily_checkins لە Supabase کەمە (${code}: ${msg}).`);
-      }
-      return new Error(`نەتوانرا پشکنین تۆمار بکرێت${code ? ` (${code})` : ''}: ${msg}`);
-    };
 
-    // Check if today's row already exists (avoids ON CONFLICT constraint mismatch issues)
-    const { data: existingRow, error: findError } = await supabase
-      .from('daily_checkins')
-      .select('id')
-      .eq('user_id', effectiveUserId)
-      .eq('date', today)
-      .maybeSingle();
-
-    if (findError) {
-      throw formatCheckinError(findError);
-    }
-
-    const writeQuery = existingRow?.id
-      ? supabase
-          .from('daily_checkins')
-          .update(rowPayload)
-          .eq('id', existingRow.id)
-          .eq('user_id', effectiveUserId)
-          .select()
-          .single()
-      : supabase
-          .from('daily_checkins')
-          .insert(rowPayload)
-          .select()
-          .single();
-
-    const { data: inserted, error } = await writeQuery;
-    if (error) {
-      throw formatCheckinError(error);
-    }
-
-    // Read authoritative streak & totals computed by PostgreSQL trigger
-    const { data: refreshedProfile } = await supabase
-      .from('profiles')
-      .select('streak_days, best_streak, total_checkins, last_checkin_date')
-      .eq('id', effectiveUserId)
-      .maybeSingle();
-
-    const updatedProfile: UserProfile = {
-      ...currentProfile,
-      streakDays: refreshedProfile?.streak_days ?? currentProfile.streakDays,
-      bestStreak: refreshedProfile?.best_streak ?? currentProfile.bestStreak,
-      totalCheckins: refreshedProfile?.total_checkins ?? currentProfile.totalCheckins,
-      lastCheckinDate: refreshedProfile?.last_checkin_date ?? today
-    };
-
-    return {
-      checkin: {
+      const savedCheckin: DailyCheckIn = {
         id: inserted.id,
         userId: inserted.user_id,
         date: inserted.date,
         mood: inserted.mood,
-        moodScore: Number(inserted.mood_score) || (inserted.mood === 'great' ? 5 : 4),
-        energyScore: Number(inserted.energy_score) || 3,
-        focusScore: Number(inserted.focus_score) || 3,
-        sleepScore: Number(inserted.sleep_score) || 3,
-        controlScore: Number(inserted.control_score) || (inserted.clean_day ? 5 : 3),
+        moodScore: Number(inserted.mood_score) || localRecord.moodScore,
+        energyScore: Number(inserted.energy_score) || localRecord.energyScore,
+        focusScore: Number(inserted.focus_score) || localRecord.focusScore,
+        sleepScore: Number(inserted.sleep_score) || localRecord.sleepScore,
+        controlScore: Number(inserted.control_score) || localRecord.controlScore,
         cleanDay: inserted.clean_day,
         urgeIntensity: inserted.urge_intensity,
         completedHabits: inserted.completed_habits,
         reflection: inserted.reflection,
         notes: inserted.notes || inserted.reflection || '',
-        createdAt: inserted.created_at
-      },
-      updatedProfile
-    };
+        createdAt: inserted.created_at || nowIso
+      };
+
+      persistLocalRecord(savedCheckin, false);
+
+      // Read authoritative streak & totals computed by PostgreSQL trigger
+      const { data: refreshedProfile } = await supabase
+        .from('profiles')
+        .select('streak_days, best_streak, total_checkins, last_checkin_date')
+        .eq('id', effectiveUserId)
+        .maybeSingle();
+
+      const fallbackProfile = computeLocalProfile(
+        [savedCheckin, ...localUpdatedList.filter(c => c.date !== today)]
+      );
+
+      const updatedProfile: UserProfile = {
+        ...currentProfile,
+        streakDays: refreshedProfile?.streak_days ?? fallbackProfile.streakDays,
+        bestStreak: refreshedProfile?.best_streak ?? fallbackProfile.bestStreak,
+        totalCheckins: refreshedProfile?.total_checkins ?? fallbackProfile.totalCheckins,
+        lastCheckinDate: refreshedProfile?.last_checkin_date ?? today
+      };
+
+      return { checkin: savedCheckin, updatedProfile };
+    } catch (err: any) {
+      // Never block the user from completing their daily check-in; keep local record queued for sync
+      console.warn('Remote checkin write deferred (saved locally and queued for sync):', err?.code || '', err?.message || err);
+      const updatedProfile = computeLocalProfile(localUpdatedList);
+      return { checkin: localRecord, updatedProfile };
+    }
+  },
+
+  async autoFillMissedCheckins(
+    userId: string,
+    existingCheckins: DailyCheckIn[],
+    currentProfile: UserProfile,
+    startIso?: string
+  ): Promise<{ createdCount: number; updatedCheckins: DailyCheckIn[]; updatedProfile: UserProfile }> {
+    const todayStr = getBaghdadDateStr();
+    const missingDates = getMissingPastDates(
+      existingCheckins,
+      startIso || currentProfile.timerStartedAt || currentProfile.joinedDate,
+      todayStr
+    );
+
+    if (missingDates.length === 0) {
+      return { createdCount: 0, updatedCheckins: existingCheckins, updatedProfile: currentProfile };
+    }
+
+    let currentList = [...existingCheckins];
+    let latestProfile = currentProfile;
+    let createdCount = 0;
+
+    for (const dateStr of missingDates) {
+      try {
+        const autoPayload = buildAutoModeratePayload(dateStr);
+        const res = await this.saveCheckin(userId, autoPayload, latestProfile);
+        currentList = [res.checkin, ...currentList.filter(c => c.date !== dateStr)];
+        latestProfile = res.updatedProfile;
+        createdCount += 1;
+      } catch (err) {
+        console.warn(`Could not auto-fill missed checkin for ${dateStr}:`, err);
+      }
+    }
+
+    currentList.sort((a, b) => b.date.localeCompare(a.date));
+    return { createdCount, updatedCheckins: currentList, updatedProfile: latestProfile };
   },
 
   // CHALLENGES

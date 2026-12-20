@@ -1069,6 +1069,124 @@ async function runTests() {
     'Loading state waits for initial session & role check before deciding /admin access'
   );
 
+  // --------------------------------------------------------------------------
+  // 24h Check-in Cycle & Auto-Moderate Backfill Tests
+  // --------------------------------------------------------------------------
+  console.log('\n--- Testing 24h Check-in Cycle & Auto-Moderate Backfill ---');
+  const {
+    DAY_MS,
+    MODERATE_AUTO_NOTE_KU,
+    buildAutoModeratePayload,
+    getMissingPastDates,
+    isCheckinUnlocked,
+    getNextCheckinCountdown,
+    isAutoModerateCheckin,
+    mergeCheckins
+  } = await import('../src/utils/checkinCycle.ts');
+
+  const autoPayload = buildAutoModeratePayload('2026-12-18');
+  assert(
+    autoPayload.moodScore === 3 &&
+      autoPayload.energyScore === 3 &&
+      autoPayload.focusScore === 3 &&
+      autoPayload.sleepScore === 3 &&
+      autoPayload.controlScore === 3 &&
+      autoPayload.cleanDay === true &&
+      autoPayload.mood === 'neutral' &&
+      autoPayload.notes === MODERATE_AUTO_NOTE_KU,
+    'Auto-moderate payload sets all 5 indicators to 3 (مامناوەند) and cleanDay to true'
+  );
+
+  assert(
+    isCheckinUnlocked(null) === true,
+    'Brand-new user with no check-ins can check in immediately'
+  );
+
+  const justDoneMs = Date.parse('2026-12-19T12:00:00+03:00');
+  assert(
+    isCheckinUnlocked(
+      { date: '2026-12-19', createdAt: '2026-12-19T11:00:00+03:00' },
+      justDoneMs,
+      '2026-12-19'
+    ) === false,
+    'Check-in stays marked complete during the same day within 24 hours'
+  );
+
+  assert(
+    isCheckinUnlocked(
+      { date: '2026-12-18', createdAt: '2026-12-18T22:00:00+03:00' },
+      justDoneMs,
+      '2026-12-19'
+    ) === true,
+    'Check-in unlocks immediately when the next Baghdad day begins'
+  );
+
+  assert(
+    isCheckinUnlocked(
+      { date: '2026-12-19', createdAt: new Date(justDoneMs - DAY_MS).toISOString() },
+      justDoneMs,
+      '2026-12-19'
+    ) === true,
+    'Check-in unlocks immediately once 24 hours have passed'
+  );
+
+  const missing1 = getMissingPastDates(
+    [{ date: '2026-12-16' }],
+    '2026-12-16T00:00:00Z',
+    '2026-12-19'
+  );
+  assert(
+    missing1.length === 2 && missing1[0] === '2026-12-17' && missing1[1] === '2026-12-18',
+    'Detects all missed past days between last check-in and today without filling today'
+  );
+
+  const missingBrandNewToday = getMissingPastDates([], '2026-12-19T08:00:00+03:00', '2026-12-19');
+  assert(
+    missingBrandNewToday.length === 0,
+    'Brand-new user starting today has zero missed days auto-filled'
+  );
+
+  const missingStartedYesterday = getMissingPastDates([], '2026-12-18T08:00:00+03:00', '2026-12-19');
+  assert(
+    missingStartedYesterday.length === 1 && missingStartedYesterday[0] === '2026-12-18',
+    'New user who started yesterday without checking in gets yesterday auto-filled as moderate'
+  );
+
+  const countdown = getNextCheckinCountdown(
+    { date: '2026-12-19', createdAt: '2026-12-19T12:00:00+03:00' },
+    Date.parse('2026-12-19T22:00:00+03:00')
+  );
+  assert(
+    !countdown.isReady && countdown.clockText === '02:00:00',
+    'Next check-in countdown computes accurate remaining HH:MM:SS until midnight rollover'
+  );
+
+  const mergedPrefersManual = mergeCheckins(
+    [{
+      id: 'auto_1', userId: 'u1', date: '2026-12-18', mood: 'neutral',
+      moodScore: 3, energyScore: 3, focusScore: 3, sleepScore: 3, controlScore: 3,
+      cleanDay: true, notes: MODERATE_AUTO_NOTE_KU, reflection: MODERATE_AUTO_NOTE_KU,
+      createdAt: '2026-12-19T00:00:00Z'
+    }],
+    [{
+      id: 'man_1', userId: 'u1', date: '2026-12-18', mood: 'great',
+      moodScore: 5, energyScore: 5, focusScore: 4, sleepScore: 4, controlScore: 5,
+      cleanDay: true, notes: 'زۆر باش بووم', createdAt: '2026-12-18T20:00:00Z'
+    }]
+  );
+  assert(
+    mergedPrefersManual.length === 1 && !isAutoModerateCheckin(mergedPrefersManual[0]) && mergedPrefersManual[0].moodScore === 5,
+    'Merging check-ins always preserves a manual check-in over an auto-moderate placeholder'
+  );
+
+  const sqlMigration4 = fsMod.readFileSync(pathMod.resolve(process.cwd(), 'supabase/migrations/20261220_checkin_auto_24h.sql'), 'utf-8');
+  assert(
+    sqlMigration4.includes('USING (auth.uid() = user_id)') &&
+      sqlMigration4.includes('WITH CHECK (auth.uid() = user_id)') &&
+      !sqlMigration4.includes('is_beta_approved()'),
+    'Migration 4 opens private daily_checkins strictly to owner (auth.uid() = user_id) without blocking gate'
+  );
+
   console.log(`\n========================================`);
   console.log(`Audit Test Results: ${passed} Passed, ${failed} Failed`);
   console.log(`========================================\n`);
