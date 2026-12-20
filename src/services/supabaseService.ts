@@ -66,28 +66,10 @@ export const authService = {
     const cleanEmail = emailCheck.normalized || email.trim().toLowerCase();
 
     if (!isSupabaseConfigured()) {
-      // Offline Closed Beta simulation
-      const mockUsers = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
-        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
-        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
-        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
-      });
-
-      const userAccount = mockUsers[cleanEmail];
-      if (!userAccount && password !== 'kurdreset2026') {
-        throw new AuthServiceError('ئەم ئیمەیڵە بانگهێشتنامەی وەشانی تاقیکاری نییە یان وشەی نهێنی هەڵەیە.', 'invalid_credentials');
-      }
-
-      const mockId = 'usr_' + (cleanEmail.split('@')[0]);
-      const session = {
-        user: {
-          id: mockId,
-          email: cleanEmail,
-          user_metadata: { first_name: userAccount?.name || 'ئەندامی ڕیسێت' }
-        }
-      };
-      setMockData('current_session', session);
-      return { user: session.user, error: null };
+      throw new AuthServiceError(
+        'پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە. تکایە ڕێکخستنەکانی ژینگە (VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY) زیاد بکە.',
+        'supabase_not_configured'
+      );
     }
 
     let data: any;
@@ -119,16 +101,10 @@ export const authService = {
     const cleanPhone = phoneNumber.trim();
 
     if (!isSupabaseConfigured()) {
-      const mockId = `usr_${Date.now()}`;
-      const session = {
-        user: {
-          id: mockId,
-          email: cleanEmail,
-          user_metadata: { full_name: cleanFullName, first_name: cleanFullName, phone_number: cleanPhone }
-        }
-      };
-      setMockData('current_session', session);
-      return { user: session.user, error: null };
+      throw new AuthServiceError(
+        'پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە. تکایە ڕێکخستنەکانی ژینگە (VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY) زیاد بکە.',
+        'supabase_not_configured'
+      );
     }
 
     // Prefer direct server-side confirmed registration if SUPABASE_SERVICE_ROLE_KEY is configured
@@ -144,24 +120,30 @@ export const authService = {
         })
       });
 
-      if (serverRegRes.ok) {
-        const signInRes = await supabase.auth.signInWithPassword({
-          email: cleanEmail,
-          password
-        });
-        if (signInRes.error) {
-          const mapped = mapSupabaseAuthError(signInRes.error);
-          throw new AuthServiceError(mapped.message, mapped.code);
+      const contentType = serverRegRes.headers.get('content-type') || '';
+      const isJson = contentType.includes('application/json');
+
+      if (serverRegRes.ok && isJson) {
+        const regBody = await serverRegRes.json().catch(() => null);
+        if (regBody?.created === true) {
+          const signInRes = await supabase.auth.signInWithPassword({
+            email: cleanEmail,
+            password
+          });
+          if (signInRes.error) {
+            const mapped = mapSupabaseAuthError(signInRes.error);
+            throw new AuthServiceError(mapped.message, mapped.code);
+          }
+          return {
+            user: signInRes.data.user,
+            session: signInRes.data.session,
+            requiresEmailConfirmation: false,
+            error: null
+          };
         }
-        return {
-          user: signInRes.data.user,
-          session: signInRes.data.session,
-          requiresEmailConfirmation: false,
-          error: null
-        };
       }
 
-      if (serverRegRes.status !== 501 && serverRegRes.status !== 404) {
+      if (isJson && serverRegRes.status !== 501 && serverRegRes.status !== 404 && serverRegRes.status !== 405) {
         let errBody: any = null;
         try {
           errBody = await serverRegRes.json();
@@ -370,7 +352,10 @@ export const authService = {
     const cleanEmail = emailCheck.normalized || email.trim().toLowerCase();
 
     if (!isSupabaseConfigured()) {
-      return { success: true, message: 'بەستەری گەڕاندنەوە لە دۆخی تاقیکاریدا نێردرا.' };
+      throw new AuthServiceError(
+        'پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە.',
+        'supabase_not_configured'
+      );
     }
     const redirectOrigin = getAppRedirectUrl();
     const { data, error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
@@ -395,8 +380,7 @@ export const authService = {
   // Get current user session
   async getSession() {
     if (!isSupabaseConfigured()) {
-      const session = getMockData<any>('current_session', null);
-      return session;
+      return null;
     }
     const { data } = await supabase.auth.getSession();
     return data.session;
@@ -408,51 +392,10 @@ export const authService = {
     authUser?: { email?: string; user_metadata?: Record<string, any> }
   ): Promise<{ profile: UserProfile; betaStatus: BetaAccessStatus }> {
     if (!isSupabaseConfigured()) {
-      const session = getMockData<any>('current_session', { user: { id: userId, email: 'admin@kurdreset.com' } });
-      const email = session?.user?.email || 'admin@kurdreset.com';
-
-      const mockUsers = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
-        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
-        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
-        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
-      });
-
-      const userConfig = mockUsers[email.toLowerCase()] || { role: 'user', betaStatus: 'approved', name: 'ئەندامی ڕیسێت' };
-
-      const defaultProfile: UserProfile = {
-        id: userId,
-        username: email.split('@')[0],
-        firstName: userConfig.name,
-        lastName: '',
-        ageCategory: '18_24',
-        isAdultVerified: userConfig.role === 'admin' || userConfig.betaStatus === 'approved',
-        role: userConfig.role,
-        goals: ['ڕێکخستنی کاتی مۆبایل و شاشە', 'خۆڕاگرتن بەرامبەر پۆرنۆگرافی و چاکسازی'],
-        streakDays: userConfig.role === 'admin' ? 45 : 14,
-        bestStreak: userConfig.role === 'admin' ? 60 : 14,
-        totalCheckins: userConfig.role === 'admin' ? 52 : 14,
-        joinedDate: '٢٠٢٦-١٠-١٧',
-        membership: {
-          tier: 'premium',
-          validUntil: '٢٠٢٧-٠١-٠١'
-        },
-        currentChallengeId: 'challenge_30_day',
-        completedChallengeDays: {
-          'challenge_7_day': [1, 2, 3, 4, 5, 6, 7],
-          'challenge_30_day': [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
-        },
-        bookmarks: ['art_dopamine_101'],
-        onboardingCompleted: true,
-        preferences: {
-          dailyReminder: true,
-          reminderTime: '21:30',
-          anonymousInCommunity: true,
-          allowAudioReflections: true
-        }
-      };
-
-      const saved = getMockData<UserProfile>(`profile_${userId}`, defaultProfile);
-      return { profile: saved, betaStatus: userConfig.betaStatus };
+      throw new AuthServiceError(
+        'پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە.',
+        'supabase_not_configured'
+      );
     }
 
     // Live Supabase queries with RLS
@@ -815,7 +758,31 @@ export const dbService = {
     const { data, error } = await query;
     if (error) throw new Error(error.message);
 
-    return (data || []).map(d => ({
+    const posts = data || [];
+    const postIds = posts.map((p: any) => p.id);
+    const commentsByPost = new Map<string, any[]>();
+
+    if (postIds.length > 0) {
+      const { data: commentsData } = await supabase
+        .from('community_comments')
+        .select('*')
+        .in('post_id', postIds)
+        .order('created_at', { ascending: true });
+
+      for (const c of commentsData || []) {
+        const list = commentsByPost.get(c.post_id) || [];
+        list.push({
+          id: c.id,
+          authorId: c.author_id,
+          authorAlias: c.author_alias,
+          contentKu: c.content_ku,
+          createdAt: c.created_at ? String(c.created_at).split('T')[0] : ''
+        });
+        commentsByPost.set(c.post_id, list);
+      }
+    }
+
+    return posts.map((d: any) => ({
       id: d.id,
       authorId: d.author_id,
       authorAlias: d.author_alias,
@@ -826,12 +793,65 @@ export const dbService = {
       streakDayAtPost: d.streak_day_at_post,
       likesCount: d.likes_count,
       isAdultSection: d.is_adult_section,
-      replies: [],
-      createdAt: d.created_at ? d.created_at.split('T')[0] : '٢٠٢٦-١٠-٣١'
+      replies: commentsByPost.get(d.id) || [],
+      createdAt: d.created_at ? String(d.created_at).split('T')[0] : ''
     }));
   },
 
-  async createPost(userId: string, authorAlias: string, contentKu: string, category: any, isAdultSection: boolean): Promise<CommunityPost> {
+  async createCommunityComment(postId: string, userId: string, authorAlias: string, contentKu: string) {
+    const { data, error } = await supabase
+      .from('community_comments')
+      .insert({
+        post_id: postId,
+        author_id: userId,
+        author_alias: authorAlias,
+        content_ku: contentKu.trim()
+      })
+      .select()
+      .single();
+
+    if (error) throw new Error(error.message);
+
+    return {
+      id: data.id,
+      authorId: data.author_id,
+      authorAlias: data.author_alias,
+      contentKu: data.content_ku,
+      createdAt: data.created_at ? String(data.created_at).split('T')[0] : ''
+    };
+  },
+
+  async reportCommunityPost(postId: string, userId: string, reasonKu: string) {
+    const { error } = await supabase.from('reports').insert({
+      post_id: postId,
+      reported_by: userId,
+      reason_ku: reasonKu
+    });
+    if (error) throw new Error(error.message);
+    return { success: true, message: 'ڕاپۆرتەکەت گەیشتە دەستەی چاودێری.' };
+  },
+
+  async fetchMembershipPlans() {
+    const { data, error } = await supabase
+      .from('membership_plans')
+      .select('*')
+      .eq('is_active', true);
+
+    if (error) throw new Error(error.message);
+
+    return (data || []).map((pl: any) => ({
+      id: pl.id,
+      planType: pl.plan_type || 'one_time',
+      nameKu: pl.name_ku,
+      descriptionKu: pl.description_ku,
+      priceIqd: pl.price_iqd,
+      durationDays: pl.duration_days ?? null,
+      isActive: Boolean(pl.is_active),
+      featuresKu: Array.isArray(pl.features_ku) ? pl.features_ku : []
+    }));
+  },
+
+  async createPost(userId: string, authorAlias: string, contentKu: string, category: any, isAdultSection: boolean, streakDayAtPost = 0): Promise<CommunityPost> {
     const categoryLabels: Record<string, string> = {
       celebration: 'سەرکەوتنی گەورە',
       reflection: 'تێڕامان و ئەزموون',
@@ -849,7 +869,7 @@ export const dbService = {
         category,
         categoryKu: categoryLabels[category] || 'تێڕامان',
         contentKu: contentKu.trim(),
-        streakDayAtPost: 5,
+        streakDayAtPost,
         likesCount: 0,
         replies: [],
         createdAt: new Date().toISOString().split('T')[0],
@@ -866,6 +886,7 @@ export const dbService = {
       content_ku: contentKu.trim(),
       category,
       category_ku: categoryLabels[category] || 'تێڕامان',
+      streak_day_at_post: Math.max(0, Math.round(streakDayAtPost)),
       is_adult_section: isAdultSection
     }).select().single();
 
@@ -917,22 +938,10 @@ export const dbService = {
     if (error) throw new Error(error.message);
   },
 
-  // CLOSED BETA & ADMIN MANAGEMENT
+  // ACCESS & ADMIN MANAGEMENT
   async fetchBetaTesters(): Promise<DbBetaAccess[]> {
     if (!isSupabaseConfigured()) {
-      const users = getMockData<Record<string, { role: UserRoleType; betaStatus: BetaAccessStatus; name: string }>>('users', {
-        'admin@kurdreset.com': { role: 'admin', betaStatus: 'approved', name: 'سەرپەرشتیاری تاقیکاری' },
-        'tester@kurdreset.com': { role: 'user', betaStatus: 'approved', name: 'کاربەری بەشداربوو' },
-        'pending@kurdreset.com': { role: 'user', betaStatus: 'pending', name: 'کاربەری چاوەڕوان' }
-      });
-
-      return Object.entries(users).map(([email, u], idx) => ({
-        id: `beta_${idx}`,
-        user_id: `usr_${email.split('@')[0]}`,
-        email,
-        status: u.betaStatus,
-        created_at: '٢٠٢٦-١٠-٣١'
-      }));
+      return [];
     }
 
     const { data, error } = await supabase.from('beta_access').select('*').order('created_at', { ascending: false });
@@ -942,14 +951,7 @@ export const dbService = {
 
   async updateBetaStatus(userId: string, status: BetaAccessStatus, adminUserId: string): Promise<void> {
     if (!isSupabaseConfigured()) {
-      const users = getMockData<Record<string, any>>('users', {});
-      for (const email of Object.keys(users)) {
-        if (`usr_${email.split('@')[0]}` === userId || email.includes(userId)) {
-          users[email].betaStatus = status;
-        }
-      }
-      setMockData('users', users);
-      return;
+      throw new AuthServiceError('پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە.', 'supabase_not_configured');
     }
 
     const { error } = await supabase
@@ -1357,14 +1359,7 @@ export const betaAccessService = {
 
   async inviteBetaTester(email: string, fullName: string, invitedBy: string) {
     if (!isSupabaseConfigured()) {
-      const users = getMockData<Record<string, any>>('users', {});
-      users[email.toLowerCase()] = {
-        role: 'user',
-        betaStatus: 'pending',
-        name: fullName || email.split('@')[0]
-      };
-      setMockData('users', users);
-      return;
+      throw new AuthServiceError('پلاتفۆرمەکە هێشتا بە بنکەدراوەی Supabaseـەوە نەبەستراوەتەوە.', 'supabase_not_configured');
     }
 
     const { error } = await supabase.from('beta_access').insert({

@@ -48,7 +48,7 @@ export function mapSupabaseAuthError(err: any): { message: string; code: string 
   ) {
     return {
       code: 'email_confirmation_required',
-      message: 'تکایە سەرەتا ئیمەیڵەکەت پشتڕاست بکەرەوە، یان Confirm Email لە Supabase Authentication ناچالاک بکە بۆ وەشانی تاقیکاری.'
+      message: 'تکایە سەرەتا لینکی پشتڕاستکردنەوەی ئیمەیڵەکەت بکەرەوە کە بۆت نێردراوە، پاشان بچۆ ژوورەوە.'
     };
   }
 
@@ -71,7 +71,7 @@ export function mapSupabaseAuthError(err: any): { message: string; code: string 
   ) {
     return {
       code: 'signup_disabled',
-      message: 'دروستکردنی هەژماری نوێ یان چوونەژوورەوە بە ئیمەیڵ لە ڕێکخستنەکانی Supabase Auth ناچالاک کراوە.'
+      message: 'تۆمارکردنی هەژماری نوێ لە ئێستادا ڕاگیراوە. تکایە دواتر هەوڵبدەرەوە.'
     };
   }
 
@@ -94,12 +94,9 @@ export function mapSupabaseAuthError(err: any): { message: string; code: string 
     rawMessage.includes('invalid email') ||
     (rawMessage.includes('email address') && rawMessage.includes('invalid'))
   ) {
-    const detail = err?.message || err?.error_description || '';
     return {
       code: 'invalid_email',
-      message: detail
-        ? `سێرڤەری Supabase ئەم ئیمەیڵەی ڕەتکردەوە (${detail}). لە Supabaseـدا هەندێک ئیمەیڵی تاقیکاری/نەناسراو ڕێگەپێنادرێن کاتێک «Confirm email» چالاکە؛ تکایە «Confirm email» لە Supabase بکوژێنەرەوە یان ئیمەیڵێکی ڕاستەقینە بەکاربهێنە.`
-        : 'ناونیشانی ئیمەیڵەکە لەلایەن سیستەمەوە پەسەند نەکرا. تکایە ئیمەیڵێکی دروست و ڕاستەقینە بنووسە.'
+      message: 'ناونیشانی ئیمەیڵەکە نادروستە یان پەسەند نەکرا. تکایە ئیمەیڵێکی دروست و ڕاستەقینە بنووسە.'
     };
   }
 
@@ -137,7 +134,7 @@ export function mapSupabaseAuthError(err: any): { message: string; code: string 
   ) {
     return {
       code: 'rate_limited',
-      message: 'سنووری ناردنی ئیمەیڵی Supabase تێپەڕیوە (٢ ئیمەیڵ لە کاتژمێرێکدا کاتێک Confirm Email چالاکە). بۆ دروستکردنی هەژماری بێ سنوور، Confirm Email لە Supabase بکوژێنەرەوە یان کەمێک چاوەڕێ بکە.'
+      message: 'زۆر هەوڵدراوە لە ماوەیەکی کورتدا. تکایە کەمێک چاوەڕێ بکە و دووبارە هەوڵبدەرەوە.'
     };
   }
 
@@ -149,7 +146,7 @@ export function mapSupabaseAuthError(err: any): { message: string; code: string 
   ) {
     return {
       code: 'network_error',
-      message: 'پەیوەندی بە سێرڤەری Supabase ـەوە نەکرا. تکایە هێڵی ئینتەرنێت و ڕێکخستنەکانی Supabase بپشکنە.'
+      message: 'پەیوەندی بە سێرڤەرەوە نەکرا. تکایە هێڵی ئینتەرنێتەکەت بپشکنە و دووبارە هەوڵبدەرەوە.'
     };
   }
 

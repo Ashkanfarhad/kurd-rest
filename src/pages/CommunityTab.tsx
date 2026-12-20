@@ -12,6 +12,8 @@ import {
 } from 'lucide-react';
 import { CommunityPost } from '../types/index.ts';
 import { api } from '../services/api.ts';
+import { dbService } from '../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { triggerHaptic } from '../utils/telegram.ts';
 import { AdultVerificationModal } from '../components/AdultVerificationModal.tsx';
 
@@ -29,10 +31,22 @@ export const CommunityTab: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [reportSuccessMessage, setReportSuccessMessage] = useState<string | null>(null);
 
+  const getAuthorAlias = () => {
+    if (user?.preferences?.anonymousInCommunity) {
+      return `هاوڕێی ڕیسێت #${(user?.id || '').slice(-4)}`;
+    }
+    return user?.firstName || 'ئەندامی ڕیسێت';
+  };
+
   const fetchPosts = async () => {
     try {
-      const res = await api.getCommunity();
-      setPosts(res.posts);
+      if (isSupabaseConfigured()) {
+        const list = await dbService.fetchCommunityPosts(Boolean(user?.isAdultVerified));
+        setPosts(list);
+      } else {
+        const res = await api.getCommunity();
+        setPosts(res.posts);
+      }
     } catch (err) {
       console.error('Failed to load community posts:', err);
     }
@@ -40,10 +54,22 @@ export const CommunityTab: React.FC = () => {
 
   useEffect(() => {
     fetchPosts();
-  }, []);
+  }, [user?.id, user?.isAdultVerified]);
 
   const handleLike = async (postId: string) => {
     triggerHaptic('light');
+    if (isSupabaseConfigured()) {
+      setPosts(prev => prev.map(p => {
+        if (p.id !== postId) return p;
+        const nextLiked = !p.hasLiked;
+        return {
+          ...p,
+          hasLiked: nextLiked,
+          likesCount: Math.max(0, p.likesCount + (nextLiked ? 1 : -1))
+        };
+      }));
+      return;
+    }
     try {
       const res = await api.likePost(postId);
       setPosts(prev => prev.map(p => p.id === postId ? res.post : p));
@@ -56,8 +82,18 @@ export const CommunityTab: React.FC = () => {
     if (!replyText.trim()) return;
     triggerHaptic('medium');
     try {
-      const res = await api.replyPost(postId, replyText.trim());
-      setPosts(prev => prev.map(p => p.id === postId ? res.post : p));
+      if (isSupabaseConfigured() && user?.id) {
+        const reply = await dbService.createCommunityComment(
+          postId,
+          user.id,
+          getAuthorAlias(),
+          replyText.trim()
+        );
+        setPosts(prev => prev.map(p => p.id === postId ? { ...p, replies: [...(p.replies || []), reply] } : p));
+      } else {
+        const res = await api.replyPost(postId, replyText.trim());
+        setPosts(prev => prev.map(p => p.id === postId ? res.post : p));
+      }
       setReplyText('');
       setActiveReplyPostId(null);
       triggerHaptic('success');
@@ -69,8 +105,13 @@ export const CommunityTab: React.FC = () => {
   const handleReport = async (postId: string) => {
     triggerHaptic('warning');
     try {
-      const res = await api.reportPost(postId, 'پێشێلکردنی ڕێساکانی کۆمەڵگا');
-      setReportSuccessMessage(res.message);
+      if (isSupabaseConfigured() && user?.id) {
+        const res = await dbService.reportCommunityPost(postId, user.id, 'پێشێلکردنی ڕێساکانی کۆمەڵگا');
+        setReportSuccessMessage(res.message);
+      } else {
+        const res = await api.reportPost(postId, 'پێشێلکردنی ڕێساکانی کۆمەڵگا');
+        setReportSuccessMessage(res.message);
+      }
       setTimeout(() => setReportSuccessMessage(null), 3500);
       triggerHaptic('success');
     } catch (err: any) {
@@ -91,8 +132,20 @@ export const CommunityTab: React.FC = () => {
     triggerHaptic('medium');
 
     try {
-      const res = await api.createPost(newContent.trim(), newCategory, isAdultSection);
-      setPosts(prev => [res.post, ...prev]);
+      if (isSupabaseConfigured() && user?.id) {
+        const post = await dbService.createPost(
+          user.id,
+          getAuthorAlias(),
+          newContent.trim(),
+          newCategory,
+          isAdultSection,
+          user.streakDays || 0
+        );
+        setPosts(prev => [post, ...prev]);
+      } else {
+        const res = await api.createPost(newContent.trim(), newCategory, isAdultSection);
+        setPosts(prev => [res.post, ...prev]);
+      }
       setNewContent('');
       setShowCreateModal(false);
       triggerHaptic('success');

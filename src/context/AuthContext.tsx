@@ -4,7 +4,7 @@ import { BetaAccessStatus } from '../types/database.ts';
 import { authService, dbService } from '../services/supabaseService.ts';
 import { isSupabaseConfigured, supabase } from '../lib/supabase.ts';
 import { isTelegramEnvironment, initTelegramApp, triggerHaptic } from '../utils/telegram.ts';
-import { getStoredToken, setStoredToken, removeStoredToken, api } from '../services/api.ts';
+import { removeStoredToken, api } from '../services/api.ts';
 import { getBaghdadDateStr } from '../utils/date.ts';
 
 interface AuthContextType {
@@ -15,7 +15,6 @@ interface AuthContextType {
   isLoading: boolean;
   isTelegramEnv: boolean;
   isConfigured: boolean;
-  isDemoMode: boolean;
   applicationStatus: 'pending' | 'approved' | 'rejected' | 'suspended';
   paymentStatus: 'unpaid' | 'pending' | 'paid' | 'refund_required' | 'refunded';
   isApplicationApproved: boolean;
@@ -29,8 +28,6 @@ interface AuthContextType {
   resetPassword: (email: string) => Promise<{ success: boolean; message?: string }>;
   acceptInvitation: (password: string) => Promise<void>;
   changeMandatoryPassword: (newPassword: string) => Promise<void>;
-  loginDemo: (type: 'admin' | 'user' | 'new') => Promise<void>;
-  switchSimulationUser: (type: 'admin' | 'tester' | 'pending') => Promise<void>;
   updateUser: (profile: Partial<UserProfile>) => Promise<void>;
   verifyAdultStatus: () => Promise<boolean>;
   refreshUser: () => Promise<void>;
@@ -53,45 +50,17 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const isConfigured = isSupabaseConfigured();
   const isAdminAuthInFlightRef = useRef(false);
 
-  const syncBackendToken = async (role: 'admin' | 'user' | 'new') => {
-    // Only used when running offline mock/demo mode (never when live Supabase is configured)
-    if (isConfigured) return;
-    try {
-      const res = await api.authDemo(role);
-      if (res?.token) {
-        setStoredToken(res.token);
-      }
-    } catch {
-      setStoredToken(`demo_${role}`);
-    }
-  };
-
   const loadCurrentUserData = async () => {
     try {
+      if (!isConfigured) {
+        setUser(null);
+        setBetaStatus('pending');
+        setRoleLookupError(null);
+        return;
+      }
+
       const session = await authService.getSession();
       if (!session?.user) {
-        if (!isConfigured) {
-          const savedSession = localStorage.getItem('kurd_reset_supabase_mock_current_session');
-          if (savedSession) {
-            const parsed = JSON.parse(savedSession);
-            const data = await authService.getUserData(parsed.user.id, parsed.user);
-            setUser(data.profile);
-            setBetaStatus(data.betaStatus);
-            setRoleLookupError(null);
-            if (!getStoredToken()) {
-              await syncBackendToken(data.profile.role === 'admin' ? 'admin' : 'user');
-            }
-            return;
-          } else {
-            await authService.signIn('admin@kurdreset.com', 'kurdreset2026');
-            const data = await authService.getUserData('usr_admin');
-            setUser(data.profile);
-            setBetaStatus(data.betaStatus);
-            setRoleLookupError(null);
-            await syncBackendToken('admin');
-            return;
-          }
-        }
         setUser(null);
         setBetaStatus('pending');
         setRoleLookupError(null);
@@ -102,9 +71,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(profile);
       setBetaStatus(status);
       setRoleLookupError(null);
-      if (!isConfigured && !getStoredToken()) {
-        await syncBackendToken(profile.role === 'admin' ? 'admin' : 'user');
-      }
     } catch (err: any) {
       console.error('Error loading current user data:', err);
       if (err?.code === 'role_lookup_failed') {
@@ -149,7 +115,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return;
       }
 
-      if (event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
+      if (event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED' || event === 'USER_UPDATED') {
         loadCurrentUserData();
       }
     });
@@ -171,9 +137,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(profile);
         setBetaStatus(status);
         setRoleLookupError(null);
-        if (!isConfigured) {
-          await syncBackendToken(profile.role === 'admin' ? 'admin' : 'user');
-        }
         triggerHaptic('success');
       }
     } catch (err: any) {
@@ -209,16 +172,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setUser(profile);
         setBetaStatus('approved');
         setRoleLookupError(null);
-        if (!isConfigured) {
-          try {
-            const backendRes = await api.adminLogin({ email: cleanEmail, password });
-            if (backendRes.token) {
-              setStoredToken(backendRes.token);
-            }
-          } catch {
-            await syncBackendToken('admin');
-          }
-        }
         triggerHaptic('success');
       }
     } catch (err: any) {
@@ -247,26 +200,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     try {
       triggerHaptic('medium');
 
-      if (isConfigured) {
-        // Live Supabase Auth registration (atomic trigger creates profile, user_roles & beta_access)
-        const sbRes = await authService.signUp(email, password, fullName, phoneNumber);
-        if ((sbRes as any)?.requiresEmailConfirmation) {
-          triggerHaptic('success');
-          return { requiresEmailConfirmation: true };
-        }
-        if (sbRes.user && (sbRes as any).session) {
-          const { profile, betaStatus: status } = await authService.getUserData(sbRes.user.id, sbRes.user);
-          setUser(profile);
-          setBetaStatus(status);
-        }
-      } else {
-        // Local Express development mode only when Supabase is NOT configured
-        const res = await api.register({ fullName, phoneNumber, email, password });
-        if (res.token) {
-          setStoredToken(res.token);
-        }
-        setUser(res.user);
-        setBetaStatus('pending');
+      if (!isConfigured) {
+        throw new Error('پەیوەندی بە بنکەدراوەی پلاتفۆرمەوە ڕێکنەخراوە. تکایە دواتر هەوڵبدەرەوە.');
+      }
+
+      // Live Supabase Auth registration (atomic trigger creates profile, user_roles & beta_access)
+      const sbRes = await authService.signUp(email, password, fullName, phoneNumber);
+      if ((sbRes as any)?.requiresEmailConfirmation) {
+        triggerHaptic('success');
+        return { requiresEmailConfirmation: true };
+      }
+      if (sbRes.user && (sbRes as any).session) {
+        const { profile, betaStatus: status } = await authService.getUserData(sbRes.user.id, sbRes.user);
+        setUser(profile);
+        setBetaStatus(status);
       }
 
       triggerHaptic('success');
@@ -338,36 +285,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       triggerHaptic('error');
       setError(err.message || 'هەڵەیەک ڕوویدا لە نوێکردنەوەی وشەی نهێنی');
       throw err;
-    }
-  };
-
-  const switchSimulationUser = async (type: 'admin' | 'tester' | 'pending') => {
-    setIsLoading(true);
-    setError(null);
-    try {
-      triggerHaptic('selection');
-      const emailMap = {
-        admin: 'admin@kurdreset.com',
-        tester: 'tester@kurdreset.com',
-        pending: 'pending@kurdreset.com'
-      };
-      await authService.signIn(emailMap[type], 'kurdreset2026');
-      const mockId = `usr_${type}`;
-      const { profile, betaStatus: status } = await authService.getUserData(mockId);
-      setUser(profile);
-      setBetaStatus(status);
-      const roleMap: Record<string, 'admin' | 'user' | 'new'> = {
-        admin: 'admin',
-        tester: 'user',
-        pending: 'new'
-      };
-      await syncBackendToken(roleMap[type]);
-      triggerHaptic('success');
-    } catch (err: any) {
-      triggerHaptic('error');
-      setError(err.message);
-    } finally {
-      setIsLoading(false);
     }
   };
 
@@ -443,14 +360,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
   const isBetaApproved = isApplicationApproved;
 
-  const isDemoMode = !isConfigured;
-
-  const loginDemo = async (type: 'admin' | 'user' | 'new') => {
-    if (type === 'admin') await switchSimulationUser('admin');
-    else if (type === 'new') await switchSimulationUser('pending');
-    else await switchSimulationUser('tester');
-  };
-
   const logout = async () => {
     await signOut();
   };
@@ -470,7 +379,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         isTelegramEnv,
         isConfigured,
-        isDemoMode,
         error,
         errorCode,
         roleLookupError,
@@ -482,8 +390,6 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         resetPassword,
         acceptInvitation,
         changeMandatoryPassword,
-        loginDemo,
-        switchSimulationUser,
         updateUser,
         verifyAdultStatus,
         refreshUser,

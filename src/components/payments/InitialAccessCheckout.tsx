@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   ShieldCheck, 
   Building2, 
@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { api } from '../../services/api.ts';
+import { dbService } from '../../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../../lib/supabase.ts';
 import { triggerHaptic } from '../../utils/telegram.ts';
 import { PaymentProvider, PaymentRecord } from '../../types/index.ts';
 
@@ -30,8 +32,24 @@ export const InitialAccessCheckout: React.FC<InitialAccessCheckoutProps> = ({ on
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isCheckingAccess, setIsCheckingAccess] = useState(false);
+  const [initialAccessFeeIqd, setInitialAccessFeeIqd] = useState<number>(10000);
 
-  const initialAccessFeeIqd = 10000;
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    let active = true;
+    dbService.fetchMembershipPlans()
+      .then((plans) => {
+        if (!active) return;
+        const onboardingPlan = plans.find((p) => p.id === 'plan_onboarding_access');
+        if (onboardingPlan && onboardingPlan.priceIqd > 0) {
+          setInitialAccessFeeIqd(onboardingPlan.priceIqd);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCheckApprovalStatus = async () => {
     setIsCheckingAccess(true);
@@ -61,7 +79,7 @@ export const InitialAccessCheckout: React.FC<InitialAccessCheckoutProps> = ({ on
 
       if (res.isAwaitingMerchantCredentials) {
         setAwaitingCredentialsNotice(
-          res.messageKu || 'دەروازەی پارەدان لە چاوەڕوانی کلیلە فەرمییەکانی بازرگاندایە (Awaiting Merchant Credentials).'
+          res.messageKu || 'پارەدانی ئۆنلاین ئێستا لە قۆناغی ئامادەکردندایە. تکایە چاوەڕێی پەسەندکردنی بەڕێوەبەر بە یان پەیوەندیمان پێوە بکە.'
         );
         triggerHaptic('warning');
         return;
@@ -74,9 +92,14 @@ export const InitialAccessCheckout: React.FC<InitialAccessCheckoutProps> = ({ on
         setErrorMessage(res.messageKu || 'هەڵەیەک ڕوویدا لە دروستکردنی داواکاری پارەدان.');
       }
     } catch (err: any) {
-      console.error('Error initiating onboarding payment:', err);
-      triggerHaptic('error');
-      setErrorMessage(err.message || 'نەتوانرا پەیوەندی بە دەروازەی پارەدان ببەسترێت.');
+      if (String(err?.message || '').includes('API_UNAVAILABLE')) {
+        setAwaitingCredentialsNotice('پارەدانی ئۆنلاین ئێستا بەردەست نییە. تکایە چاوەڕێی پەسەندکردنی بەڕێوەبەر بە یان بە شێوازێکی تر پەیوەندیمان پێوە بکە.');
+        triggerHaptic('warning');
+      } else {
+        console.error('Error initiating onboarding payment:', err);
+        triggerHaptic('error');
+        setErrorMessage(err.message || 'نەتوانرا پەیوەندی بە دەروازەی پارەدان ببەسترێت.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -258,10 +281,10 @@ export const InitialAccessCheckout: React.FC<InitialAccessCheckoutProps> = ({ on
               <div className="p-3 bg-amber-500/10 border border-amber-500/25 rounded-xl space-y-1 text-right">
                 <div className="flex items-center gap-1.5 text-amber-300 font-semibold text-xs">
                   <Lock className="w-3.5 h-3.5 shrink-0" />
-                  <span>لە چاوەڕوانی کلیلەکانی بازرگان</span>
+                  <span>پارەدانی ئۆنلاین ئامادە دەکرێت</span>
                 </div>
                 <p className="text-[11px] text-[#D1D5DB] leading-relaxed">
-                  دەروازەی فەرمی ئامادەیە. بۆ پاراستنی متمانەی بەکارهێنەر، تاوەکو کلیلە فەرمییەکانی ژینگە لە لایەن خاوەن پرۆژەوە دانەمەزرێن، پارەدانی وەهمی ئەنجام نادرێت.
+                  {awaitingCredentialsNotice}
                 </p>
               </div>
             )}
@@ -291,7 +314,7 @@ export const InitialAccessCheckout: React.FC<InitialAccessCheckoutProps> = ({ on
               ) : (
                 <>
                   <ShieldCheck className="w-4 h-4" />
-                  <span className="font-num">پارەدان بە {selectedProvider === 'fib' ? 'FIB' : 'FastPay'} (١٠،٠٠٠ IQD)</span>
+                  <span className="font-num">پارەدان بە {selectedProvider === 'fib' ? 'FIB' : 'FastPay'} ({initialAccessFeeIqd.toLocaleString()} IQD)</span>
                 </>
               )}
             </button>

@@ -10,7 +10,7 @@ interface AuthViewProps {
 }
 
 export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
-  const { signIn, signUp, resetPassword, switchSimulationUser, isConfigured, error, errorCode, clearError, isLoading } = useAuth();
+  const { signIn, signUp, resetPassword, isConfigured, error, errorCode, clearError, isLoading } = useAuth();
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [isForgotView, setIsForgotView] = useState(false);
 
@@ -109,8 +109,8 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
         if (result?.requiresEmailConfirmation) {
           setMode('signin');
           setFormMessage({
-            type: 'error',
-            text: 'هەژمارەکە دروستکرا، بەڵام لەبەر ئەوەی «Confirm email» هێشتا لە ڕێکخستنەکانی Supabase چالاکە، سەبەیس داوای پشتڕاستکردنەوەی ئیمەیڵ دەکات. تکایە لە Supabase Dashboard -> Authentication -> Providers -> Email بژاردەی «Confirm email» بکوژێنەرەوە تا بەکارهێنەر بێ هیچ کۆدێک ڕاستەوخۆ بچێتە پرسیارەکان و چاوەڕوانی ئەدمین.'
+            type: 'success',
+            text: 'هەژمارەکەت بە سەرکەوتوویی دروستکرا. تکایە ئیمەیڵەکەت بپشکنە و بەستەری پشتڕاستکردنەوە بکەرەوە، پاشان بچۆ ژوورەوە.'
           });
         }
         // Otherwise user is logged in and transitioned to Onboarding Questionnaire
@@ -203,12 +203,12 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
           {(formMessage || error) && (
             <div
               className={`p-3 rounded-xl text-xs flex items-start gap-2 border ${
-                (formMessage?.type === 'error' || error)
+                (formMessage?.type === 'error' || (!formMessage && error))
                   ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
                   : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
               }`}
             >
-              {(formMessage?.type === 'error' || error) ? (
+              {(formMessage?.type === 'error' || (!formMessage && error)) ? (
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
               ) : (
                 <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
@@ -406,35 +406,16 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
           </button>
         </div>
 
-        {/* Quick Simulation Mode Helper for Local Review */}
+        {/* Configuration Notice (only shown if environment variables are missing) */}
         {!isConfigured && (
-          <div className="bg-[#151921] border border-white/[0.07] rounded-xl p-3 text-right space-y-2">
-            <div className="flex items-center justify-between text-[11px] text-[#8B93A1] font-medium">
-              <span>تاقیکردنەوەی خێرا</span>
-              <span className="text-amber-400 font-mono text-[10px]">Local</span>
+          <div className="bg-[#151921] border border-amber-500/25 rounded-xl p-3 text-right space-y-1">
+            <div className="flex items-center gap-1.5 text-[11px] text-amber-300 font-semibold">
+              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+              <span>ڕێکخستنی پەیوەندی بە بنکەدراوە ناتەواوە</span>
             </div>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  switchSimulationUser('tester');
-                }}
-                className="py-1.5 px-2 bg-[#0E1115] hover:bg-[#1C212C] border border-white/[0.08] rounded-lg text-[11px] text-[#F2F4F7] font-medium transition-colors cursor-pointer"
-              >
-                کاربەری بەشداربوو
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  switchSimulationUser('pending');
-                }}
-                className="py-1.5 px-2 bg-[#0E1115] hover:bg-[#1C212C] border border-white/[0.08] rounded-lg text-[11px] text-[#8B93A1] hover:text-[#F2F4F7] font-medium transition-colors cursor-pointer"
-              >
-                کاربەری چاوەڕوان
-              </button>
-            </div>
+            <p className="text-[11px] text-[#8B93A1] leading-relaxed">
+              تکایە بەڕێوەبەری پلاتفۆرم دڵنیابێت لە دانانی <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_URL</span> و <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_PUBLISHABLE_KEY</span> لە ڕێکخستنەکانی هۆستینگ.
+            </p>
           </div>
         )}
 

@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../services/api.ts';
+import { dbService } from '../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { triggerHaptic } from '../utils/telegram.ts';
 import { MembershipPlan, PaymentProvider, PaymentRecord } from '../types/index.ts';
 
@@ -54,17 +56,26 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({ isOp
     setIsLoadingPlans(true);
     setErrorMessage(null);
     try {
-      const [plansRes, statusRes] = await Promise.all([
-        api.getPaymentPlans(),
-        api.getPaymentProviderStatus().catch(() => ({ fib: { configured: false, mode: 'unconfigured' }, fastpay: { configured: false, mode: 'unconfigured' } }))
-      ]);
+      let fetchedPlans: MembershipPlan[] = [];
+      if (isSupabaseConfigured()) {
+        fetchedPlans = await dbService.fetchMembershipPlans();
+        setProviderStatuses({
+          fib: { configured: false, mode: 'unconfigured' },
+          fastpay: { configured: false, mode: 'unconfigured' }
+        });
+      } else {
+        const [plansRes, statusRes] = await Promise.all([
+          api.getPaymentPlans(),
+          api.getPaymentProviderStatus().catch(() => ({ fib: { configured: false, mode: 'unconfigured' }, fastpay: { configured: false, mode: 'unconfigured' } }))
+        ]);
+        fetchedPlans = plansRes.plans || [];
+        setProviderStatuses(statusRes);
+      }
 
-      const fetchedPlans = plansRes.plans || [];
       setPlans(fetchedPlans);
       if (fetchedPlans.length > 0 && !fetchedPlans.some(p => p.id === selectedPlanId)) {
         setSelectedPlanId(fetchedPlans[0].id);
       }
-      setProviderStatuses(statusRes);
     } catch (err: any) {
       console.error('Failed to load plans:', err);
       setErrorMessage('نەتوانرا پلانەکانی ئەندامێتی باربکرێن. تکایە دووبارە هەوڵبدەرەوە.');
@@ -88,7 +99,7 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({ isOp
       const res = await api.initiatePayment(selectedPlan.id, selectedProvider);
 
       if (res.isAwaitingMerchantCredentials) {
-        setAwaitingCredentialsNotice(res.messageKu || 'دەروازەی پارەدان لە چاوەڕوانی کلیلە فەرمییەکانی بازرگاندایە (Awaiting Merchant Credentials).');
+        setAwaitingCredentialsNotice(res.messageKu || 'دەروازەی پارەدان ئێستا لە قۆناغی ئامادەکردندایە. تکایە بۆ چالاککردن پەیوەندی بە بەڕێوەبەرەوە بکە.');
         triggerHaptic('warning');
         return;
       }
@@ -100,9 +111,14 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({ isOp
         setErrorMessage(res.messageKu || 'هەڵەیەک ڕوویدا لە دروستکردنی پارەدان.');
       }
     } catch (err: any) {
-      console.error('Error initiating payment:', err);
-      triggerHaptic('error');
-      setErrorMessage(err.message || 'نەتوانرا پەیوەندی بە دەروازەی پارەدان ببەسترێت.');
+      if (String(err?.message || '').includes('API_UNAVAILABLE')) {
+        setAwaitingCredentialsNotice('پارەدانی ئۆنلاین ئێستا بەردەست نییە. تکایە بۆ چالاککردن بە شێوازێکی تر پەیوەندی بە بەڕێوەبەرەوە بکە.');
+        triggerHaptic('warning');
+      } else {
+        console.error('Error initiating payment:', err);
+        triggerHaptic('error');
+        setErrorMessage(err.message || 'نەتوانرا پەیوەندی بە دەروازەی پارەدان ببەسترێت.');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -374,10 +390,10 @@ export const PaymentCheckoutModal: React.FC<PaymentCheckoutModalProps> = ({ isOp
                     <div className="p-3 bg-amber-500/10 border border-amber-500/25 rounded-2xl space-y-1.5 animate-in fade-in">
                       <div className="flex items-center gap-2 text-amber-300 font-bold text-xs">
                         <Lock className="w-4 h-4 shrink-0" />
-                        <span>لە چاوەڕوانی زانیاری بازرگان</span>
+                        <span>پارەدانی ئۆنلاین ئامادە دەکرێت</span>
                       </div>
                       <p className="text-[11px] text-[#D1D5DB] leading-relaxed">
-                        دەروازەی فەرمی بەستراوەتەوە. بەهۆی ئەوەی کلیلە ڕاستەقینەکانی بازرگان لە ژینگەی کارپێکردندا دانەنراون، بەپێی ڕێساکانی پاراستنی مافی بەکارهێنەر، پارەدانی وەهمی چالاک ناکرێت هەتاوەکو کلیلە فەرمییەکانی بانک دانەمەزرێن.
+                        {awaitingCredentialsNotice}
                       </p>
                     </div>
                   )}

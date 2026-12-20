@@ -169,7 +169,12 @@ const AdminPasswordResetModal: React.FC<AdminPasswordResetModalProps> = ({
       }
     } catch (err: any) {
       triggerHaptic('error');
-      setErrorMsg(err.message || 'هەڵەیەک ڕوویدا لە ڕیسێتکردنی وشەی نهێنی');
+      const rawMsg = String(err?.message || '');
+      if (rawMsg.includes('API') || rawMsg.includes('404') || rawMsg.includes('JSON') || rawMsg.includes('بەردەست نییە')) {
+        setErrorMsg('ڕیسێتکردنی وشەی نهێنی لە پانێڵەوە پێویستی بە سێرڤەری باکێند هەیە. دەتوانیت داوا لە بەکارهێنەر بکەیت بەستەری «وشەی نهێنیت لەبیرچووە؟» بەکاربهێنێت یان لە Supabase Auth نوێی بکەیتەوە.');
+      } else {
+        setErrorMsg(rawMsg || 'هەڵەیەک ڕوویدا لە ڕیسێتکردنی وشەی نهێنی');
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -346,7 +351,7 @@ const AdminPasswordResetModal: React.FC<AdminPasswordResetModalProps> = ({
 export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
   const { user, logout } = useAuth();
   const isSupabaseLive = isSupabaseConfigured();
-  const [activeSection, setActiveSection] = useState<'overview' | 'applicants' | 'beta' | 'users' | 'reports' | 'logs' | 'payments'>('applicants');
+  const [activeSection, setActiveSection] = useState<'overview' | 'applicants' | 'users' | 'reports' | 'logs' | 'payments'>('applicants');
   const [applicantsList, setApplicantsList] = useState<MembershipApplicant[]>([]);
   const [usersList, setUsersList] = useState<AdminUserItem[]>([]);
   const [resettingUser, setResettingUser] = useState<AdminUserItem | null>(null);
@@ -558,7 +563,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
       await betaAccessService.updateBetaStatus(userId, newStatus, user?.id);
       setActionMessage({
         type: 'success',
-        text: `دۆخی تاقیکار بە سەرکەوتوویی گۆڕدرا بۆ: ${newStatus === 'approved' ? 'پەسەندکراو' : 'ڕاگیراو'}`
+        text: `دۆخی ئەندام بە سەرکەوتوویی گۆڕدرا بۆ: ${newStatus === 'approved' ? 'پەسەندکراو' : 'ڕاگیراو'}`
       });
       setTimeout(() => setActionMessage(null), 3000);
       loadAdminData();
@@ -812,7 +817,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
       setInviteName('');
       setActionMessage({
         type: 'success',
-        text: 'بانگهێشتنامەی وەشانی تاقیکاری بە سەرکەوتوویی تۆمارکرا.'
+        text: 'بانگهێشتنامە بە سەرکەوتوویی تۆمارکرا.'
       });
       setTimeout(() => setActionMessage(null), 3500);
       loadAdminData();
@@ -923,7 +928,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
             <ShieldCheck className="w-5 h-5 text-[#25B889]" />
             <span>پانێڵی سەرپەرشتیار</span>
           </h1>
-          <p className="text-[11px] text-[#8B93A1]">بەڕێوەبردنی وەشانی تاقیکاری و ئەندامان</p>
+          <p className="text-[11px] text-[#8B93A1]">بەڕێوەبردنی ئەندامان، داواکارییەکان و پارەدان</p>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -985,7 +990,7 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
       )}
 
       {/* Sub-nav Tabs */}
-      <nav aria-label="بەشەکانی سەرپەرشتیار" className="grid grid-cols-4 sm:grid-cols-7 gap-1 bg-[#151921] p-1.5 rounded-2xl border border-white/[0.07] text-xs">
+      <nav aria-label="بەشەکانی سەرپەرشتیار" className="grid grid-cols-3 sm:grid-cols-6 gap-1 bg-[#151921] p-1.5 rounded-2xl border border-white/[0.07] text-xs">
         <button
           type="button"
           onClick={() => setActiveSection('applicants')}
@@ -1029,20 +1034,6 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
         </button>
         <button
           type="button"
-          onClick={() => setActiveSection('beta')}
-          className={`py-2 rounded-xl font-bold transition-colors cursor-pointer relative text-center text-[11px] ${
-            activeSection === 'beta' ? 'bg-[#25B889] text-[#06130E]' : 'text-[#8B93A1] hover:text-white'
-          }`}
-        >
-          <span>تاقیکاران</span>
-          {pendingBetaCount > 0 && (
-            <span className="absolute -top-1 -right-1 px-1.5 py-0.2 bg-amber-400 text-[#0A0D10] rounded-md text-[9px] font-num font-bold">
-              {pendingBetaCount}
-            </span>
-          )}
-        </button>
-        <button
-          type="button"
           onClick={() => setActiveSection('reports')}
           className={`py-2 rounded-xl font-bold transition-colors cursor-pointer relative text-center text-[11px] ${
             activeSection === 'reports' ? 'bg-[#25B889] text-[#06130E]' : 'text-[#8B93A1] hover:text-white'
@@ -1064,8 +1055,8 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
         </button>
       </nav>
 
-      {/* Global Search for Applicants / Users / Beta Sections */}
-      {(activeSection === 'applicants' || activeSection === 'users' || activeSection === 'beta') && (
+      {/* Global Search for Applicants / Users Sections */}
+      {(activeSection === 'applicants' || activeSection === 'users') && (
         <div className="relative">
           <Search className="w-4 h-4 absolute right-3.5 top-3 text-[#6B7280]" />
           <input
@@ -1527,12 +1518,12 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
             </div>
 
             <div className="bg-[#151921] border border-white/[0.07] rounded-xl p-3 text-right">
-              <span className="text-[#8B93A1] text-[11px] block">تاقیکارانی پەسەندکراو</span>
+              <span className="text-[#8B93A1] text-[11px] block">ئەندامانی پەسەندکراو</span>
               <span className="text-2xl font-num font-bold text-[#25B889] mt-0.5 block leading-tight">
-                {approvedBetaCount}
+                {approvedApplicantsCount}
               </span>
               <span className="text-[10px] text-[#8B93A1] mt-0.5 block font-num">
-                {pendingBetaCount} لە چاوەڕوانیدایە
+                {pendingApplicantsCount} لە چاوەڕوانیدایە
               </span>
             </div>
 
@@ -1565,111 +1556,13 @@ export const AdminTab: React.FC<AdminTabProps> = ({ onBack, onLogout }) => {
               </div>
               <div className="py-2.5 text-center space-y-0.5">
                 <span className="text-[#8B93A1] block text-[10px]">داواکاری</span>
-                <span className="font-num text-sm font-bold text-amber-400 block">{pendingBetaCount}</span>
+                <span className="font-num text-sm font-bold text-amber-400 block">{pendingApplicantsCount}</span>
               </div>
               <div className="py-2.5 text-center space-y-0.5">
                 <span className="text-[#8B93A1] block text-[10px]">ڕاپۆرت</span>
                 <span className="font-num text-sm font-bold text-rose-400 block">{openReportsCount}</span>
               </div>
             </div>
-          </div>
-        </div>
-      )}
-
-      {/* Section 2: Beta Testers Management */}
-      {!isLoading && activeSection === 'beta' && (
-        <div className="space-y-3 animate-in fade-in">
-          {/* Invite New Tester Form */}
-          <div className="bg-[#151921] border border-white/[0.07] rounded-xl p-3.5 space-y-2.5">
-            <div className="flex items-center gap-1.5">
-              <Send className="w-3.5 h-3.5 text-[#25B889]" />
-              <h3 className="font-display text-xs font-bold text-white">ناردنی بانگهێشتنامەی نوێی تاقیکاری</h3>
-            </div>
-            <form onSubmit={handleInviteBetaUser} className="space-y-2">
-              <div className="space-y-2">
-                <input
-                  id="beta-invite-name"
-                  type="text"
-                  placeholder="ناوی تەواوی بەشداربوو"
-                  value={inviteName}
-                  onChange={(e) => setInviteName(e.target.value)}
-                  className="w-full bg-[#0E1115] border border-white/[0.08] rounded-lg px-3 py-2 text-xs text-white placeholder-[#6B7280] focus:outline-none focus:border-[#25B889]"
-                />
-                <input
-                  id="beta-invite-email"
-                  type="email"
-                  required
-                  dir="ltr"
-                  placeholder="name@example.com"
-                  value={inviteEmail}
-                  onChange={(e) => setInviteEmail(e.target.value)}
-                  className="w-full bg-[#0E1115] border border-white/[0.08] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder-[#6B7280] focus:outline-none focus:border-[#25B889]"
-                />
-              </div>
-              <button
-                type="submit"
-                disabled={isInviting || !inviteEmail.trim()}
-                className="w-full py-2 px-3 bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold rounded-lg text-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
-              >
-                <Send className="w-3 h-3" />
-                <span>ناردنی بانگهێشتنامە</span>
-              </button>
-            </form>
-          </div>
-
-          {/* Mobile Card List of Testers */}
-          <div className="space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#8B93A1] px-1">
-              <span className="font-bold text-[#F2F4F7]">لیستی تاقیکاران</span>
-              <span className="font-num text-[11px]">{filteredTesters.length} کەس</span>
-            </div>
-
-            {filteredTesters.length === 0 ? (
-              <div className="text-center py-8 text-xs text-[#8B93A1] space-y-1.5 bg-[#151921] border border-white/[0.07] rounded-xl p-4">
-                <Inbox className="w-6 h-6 text-[#6B7280] mx-auto" />
-                <p>هیچ تاقیکارێک نەدۆزرایەوە.</p>
-              </div>
-            ) : (
-              filteredTesters.map((tester) => (
-                <div key={tester.userId} className="p-3 bg-[#151921] border border-white/[0.07] rounded-xl space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-xs text-[#F2F4F7]">{tester.fullName}</span>
-                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                      tester.status === 'approved' 
-                        ? 'bg-emerald-500/10 text-emerald-300 border border-emerald-500/25'
-                        : tester.status === 'suspended'
-                        ? 'bg-rose-500/10 text-rose-300 border border-rose-500/25'
-                        : 'bg-amber-500/10 text-amber-300 border border-amber-500/25'
-                    }`}>
-                      {tester.status === 'approved' ? 'پەسەندکراو' : tester.status === 'suspended' ? 'ڕاگیراو' : 'چاوەڕوان'}
-                    </span>
-                  </div>
-                  <p className="text-[11px] font-mono text-[#8B93A1]" dir="ltr">{tester.email}</p>
-                  <div className="flex items-center gap-2 pt-1.5 border-t border-white/[0.06]">
-                    {tester.status !== 'approved' && (
-                      <button
-                        type="button"
-                        onClick={() => handleUpdateBetaStatus(tester.userId, 'approved')}
-                        className="flex-1 py-1 px-2.5 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                      >
-                        <UserCheck className="w-3 h-3" />
-                        <span>پەسەندکردن</span>
-                      </button>
-                    )}
-                    {tester.status !== 'suspended' && (
-                      <button
-                        type="button"
-                        onClick={() => handleUpdateBetaStatus(tester.userId, 'suspended')}
-                        className="flex-1 py-1 px-2.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 rounded-lg text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer"
-                      >
-                        <UserX className="w-3 h-3" />
-                        <span>ڕاگرتن</span>
-                      </button>
-                    )}
-                  </div>
-                </div>
-              ))
-            )}
           </div>
         </div>
       )}

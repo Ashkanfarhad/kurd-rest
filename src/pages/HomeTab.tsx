@@ -16,7 +16,9 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { DailyCheckIn } from '../types/index.ts';
-import { api, setStoredToken } from '../services/api.ts';
+import { api } from '../services/api.ts';
+import { dbService } from '../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { triggerHaptic } from '../utils/telegram.ts';
 import { TabType } from '../components/BottomNav.tsx';
 import { getBaghdadDateStr, calculateConsecutiveStreak } from '../utils/date.ts';
@@ -32,7 +34,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({
   onOpenEmergency,
   onNavigateTab
 }) => {
-  const { user, updateUser, isDemoMode } = useAuth();
+  const { user, updateUser } = useAuth();
   const [checkins, setCheckins] = useState<DailyCheckIn[]>([]);
   const [todayCheckin, setTodayCheckin] = useState<DailyCheckIn | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -58,18 +60,12 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       setIsLoading(true);
       try {
         let list: DailyCheckIn[] = [];
-        try {
-          const res = await api.getCheckins();
-          list = res.checkins || [];
-        } catch {
+        if (isSupabaseConfigured() && user?.id) {
+          list = await dbService.fetchCheckins(user.id);
+        } else {
           try {
-            const role = user?.role === 'admin' ? 'admin' : 'user';
-            const demo = await api.authDemo(role);
-            if (demo?.token) {
-              setStoredToken(demo.token);
-              const retryRes = await api.getCheckins();
-              list = retryRes.checkins || [];
-            }
+            const res = await api.getCheckins();
+            list = res.checkins || [];
           } catch {
             list = [];
           }
@@ -150,8 +146,16 @@ export const HomeTab: React.FC<HomeTabProps> = ({
 
     try {
       const isClean = controlScore >= 3;
-      const res = await api.submitCheckin({
+      const moodMap: Record<number, DailyCheckIn['mood']> = {
+        5: 'great',
+        4: 'good',
+        3: 'neutral',
+        2: 'struggling',
+        1: 'stressed'
+      };
+      const payload = {
         date: todayStr,
+        mood: moodMap[moodScore] || 'good',
         moodScore,
         energyScore,
         focusScore,
@@ -159,15 +163,25 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         controlScore,
         notes: note.trim(),
         cleanDay: isClean
-      });
+      };
 
-      if (res.user) {
-        updateUser(res.user);
+      let savedCheckin: DailyCheckIn;
+      if (isSupabaseConfigured() && user) {
+        const sbRes = await dbService.saveCheckin(user.id, payload, user);
+        savedCheckin = sbRes.checkin;
+        updateUser(sbRes.updatedProfile);
+      } else {
+        const res = await api.submitCheckin(payload);
+        if (res.user) {
+          updateUser(res.user);
+        }
+        savedCheckin = res.checkin;
       }
-      setTodayCheckin(res.checkin);
+
+      setTodayCheckin(savedCheckin);
       setCheckins(prev => {
         const filtered = prev.filter(c => c.date !== todayStr);
-        return [res.checkin, ...filtered];
+        return [savedCheckin, ...filtered];
       });
       triggerHaptic('success');
     } catch (err) {
@@ -251,7 +265,6 @@ export const HomeTab: React.FC<HomeTabProps> = ({
       <StreakProgress
         currentStreak={currentStreak}
         bestStreak={user?.bestStreak ?? currentStreak}
-        isDemoMode={isDemoMode}
       />
 
       {/* 3. Daily Check-in */}

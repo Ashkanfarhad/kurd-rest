@@ -5,7 +5,6 @@ interface StreakProgressProps {
   currentStreak: number;
   bestStreak?: number;
   goalDays?: number;
-  isDemoMode?: boolean;
 }
 
 export function computeStreakProgress(streak: number, goalDays: number = 30) {

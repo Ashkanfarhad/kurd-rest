@@ -1,10 +1,10 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { Clock, ShieldAlert, RefreshCw, LogOut, CheckCircle, Shield } from 'lucide-react';
+import { Clock, ShieldAlert, RefreshCw, LogOut, CheckCircle } from 'lucide-react';
 import { triggerHaptic } from '../../utils/telegram.ts';
 
 export const BetaPendingView: React.FC = () => {
-  const { user, betaStatus, signOut, refreshUser, switchSimulationUser, isConfigured } = useAuth();
+  const { user, betaStatus, signOut, refreshUser } = useAuth();
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [feedback, setFeedback] = useState<string | null>(null);
 
@@ -16,7 +16,7 @@ export const BetaPendingView: React.FC = () => {
       triggerHaptic('success');
       setFeedback('دۆخی هەژمارەکەت پشکێنرا.');
       setTimeout(() => setFeedback(null), 3000);
-    } catch (err: any) {
+    } catch {
       setFeedback('هەڵەیەک لە نوێکردنەوە ڕوویدا.');
     } finally {
       setIsRefreshing(false);
@@ -54,11 +54,11 @@ export const BetaPendingView: React.FC = () => {
             </p>
             {isSuspended ? (
               <p className="text-rose-300">
-                بەشداریکردنت لە وەشانی تاقیکاری تایبەت بۆ ماوەیەکی کاتی ڕاگیراوە. تکایە بۆ زانیاری زیاتر پەیوەندی بە بەڕێوەبەرەوە بکە.
+                دەستگەیشتنی ئەم هەژمارە بۆ ماوەیەکی کاتی ڕاگیراوە. تکایە بۆ زانیاری زیاتر پەیوەندی بە بەڕێوەبەرەوە بکە.
               </p>
             ) : (
               <p>
-                هەژمارەکەت بە سەرکەوتوویی تۆمارکراوە. لەبەر ئەوەی پلاتفۆرمی <span className="text-[#25B889] font-bold">کورد ڕیسێت</span> لە قۆناغی تاقیکاریی داخراودایە، دەستگەیشتن پێویستی بە پەسەندکردن هەیە لە لایەن سەرپەرشتیارەوە.
+                هەژمارەکەت بە سەرکەوتوویی تۆمارکراوە. دوای پەسەندکردن لەلایەن سەرپەرشتیاری پلاتفۆرمی <span className="text-[#25B889] font-bold">کورد ڕیسێت</span>، دەتوانیت ڕاستەوخۆ بچیتە ناو بەشەکان.
               </p>
             )}
             <p className="text-[10.5px] text-[#6B7280]">
@@ -109,37 +109,6 @@ export const BetaPendingView: React.FC = () => {
             </button>
           </div>
         </div>
-
-        {/* Development preview shortcuts */}
-        {!isConfigured && (
-          <div className="bg-[#151921] border border-white/[0.07] rounded-2xl p-3 space-y-1.5">
-            <span className="text-[10px] font-bold text-[#8B93A1] block">تاقیکردنەوەی خێرا:</span>
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  switchSimulationUser('admin');
-                }}
-                className="flex-1 py-1.5 px-2 rounded-xl bg-[#0E1115] hover:bg-[#1C212C] text-[10px] text-[#E5E7EB] border border-white/[0.07] font-medium flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <Shield className="w-3.5 h-3.5 text-[#25B889]" />
-                <span>سەرپەرشتیار</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  switchSimulationUser('tester');
-                }}
-                className="flex-1 py-1.5 px-2 rounded-xl bg-[#0E1115] hover:bg-[#1C212C] text-[10px] text-[#E5E7EB] border border-white/[0.07] font-medium flex items-center justify-center gap-1 cursor-pointer"
-              >
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-400" />
-                <span>پەسەندکراو</span>
-              </button>
-            </div>
-          </div>
-        )}
 
       </div>
     </div>

@@ -57,6 +57,11 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers
   });
 
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    throw new Error('API_UNAVAILABLE: ئەم خزمەتگوزارییە پێویستی بە سێرڤەری باکێند هەیە.');
+  }
+
   let data: any = {};
   try {
     data = await res.json();
@@ -77,12 +82,6 @@ export const api = {
     request<{ token: string; user: UserProfile; error?: string }>('/api/auth/telegram', {
       method: 'POST',
       body: JSON.stringify({ initData })
-    }),
-
-  authDemo: (demoType: 'admin' | 'user' | 'new') => 
-    request<{ token: string; user: UserProfile; isDemo: boolean }>('/api/auth/demo', {
-      method: 'POST',
-      body: JSON.stringify({ demoType })
     }),
 
   register: (data: { fullName: string; phoneNumber: string; email: string; password: string }) =>

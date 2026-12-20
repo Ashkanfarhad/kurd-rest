@@ -1,7 +1,10 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, Flame, Smile, Zap, Target, Moon, ShieldCheck } from 'lucide-react';
 import { DailyCheckIn } from '../types/index.ts';
-import { api, setStoredToken } from '../services/api.ts';
+import { api } from '../services/api.ts';
+import { dbService } from '../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../lib/supabase.ts';
+import { getBaghdadDateStr } from '../utils/date.ts';
 import { useAuth } from '../context/AuthContext.tsx';
 import { triggerHaptic } from '../utils/telegram.ts';
 
@@ -37,9 +40,17 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
     setIsSubmitting(true);
 
     try {
-      let res: { checkin: DailyCheckIn; user: any };
+      let savedCheckin: DailyCheckIn;
+      const moodMap: Record<number, DailyCheckIn['mood']> = {
+        5: 'great',
+        4: 'good',
+        3: 'neutral',
+        2: 'struggling',
+        1: 'stressed'
+      };
       const payload = {
-        date: new Date().toISOString().split('T')[0],
+        date: getBaghdadDateStr(),
+        mood: moodMap[moodScore] || 'good',
         moodScore,
         energyScore,
         focusScore,
@@ -49,15 +60,12 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
         cleanDay: controlScore >= 3
       };
 
-      try {
-        res = await api.submitCheckin(payload);
-      } catch {
-        const role = user?.role === 'admin' ? 'admin' : 'user';
-        const demo = await api.authDemo(role);
-        if (demo?.token) {
-          setStoredToken(demo.token);
-        }
-        res = await api.submitCheckin(payload);
+      if (isSupabaseConfigured() && user) {
+        const sbRes = await dbService.saveCheckin(user.id, payload, user);
+        savedCheckin = sbRes.checkin;
+      } else {
+        const res = await api.submitCheckin(payload);
+        savedCheckin = res.checkin;
       }
 
       triggerHaptic('success');
@@ -66,7 +74,7 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
 
       setTimeout(() => {
         setShowEncouragement(false);
-        onSuccess?.(res.checkin);
+        onSuccess?.(savedCheckin);
         onClose();
       }, 1200);
     } catch (err) {

@@ -38,7 +38,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
   const [anonymousCommunity, setAnonymousCommunity] = useState(user?.preferences?.anonymousInCommunity ?? true);
   const [isExporting, setIsExporting] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [actionFeedback, setActionFeedback] = useState<string | null>(null);
+  const [actionFeedback, setActionFeedback] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
 
   useEffect(() => {
     refreshUser().catch(() => {});
@@ -88,7 +88,33 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
     setIsExporting(true);
     triggerHaptic('medium');
     try {
-      const data = await api.exportData();
+      let data: any;
+      if (isSupabaseConfigured() && user?.id) {
+        const [checkins, onboarding] = await Promise.all([
+          dbService.fetchCheckins(user.id).catch(() => []),
+          dbService.fetchOnboardingResponse(user.id).catch(() => null),
+        ]);
+        data = {
+          exportedAt: new Date().toISOString(),
+          profile: {
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: user.email,
+            phoneNumber: user.phoneNumber,
+            streakDays: user.streakDays,
+            bestStreak: user.bestStreak,
+            totalCheckins: user.totalCheckins,
+            isAdultVerified: user.isAdultVerified,
+            membership: user.membership,
+            preferences: user.preferences,
+          },
+          onboarding,
+          checkins,
+        };
+      } else {
+        data = await api.exportData();
+      }
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -96,11 +122,18 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       a.download = `kurd_reset_data_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setActionFeedback('داتاکانت بە سەرکەوتوویی دابەزێنران');
+      setActionFeedback({ type: 'success', text: 'داتاکانت بە سەرکەوتوویی دابەزێنران' });
       setTimeout(() => setActionFeedback(null), 3500);
       triggerHaptic('success');
     } catch (err: any) {
       triggerHaptic('error');
+      setActionFeedback({
+        type: 'error',
+        text: String(err?.message || '').includes('API_UNAVAILABLE')
+          ? 'داگرتنی داتا لەم دۆخەدا بەردەست نییە. تکایە دواتر هەوڵبدەرەوە.'
+          : 'نەتوانرا داتاکانت دابەزێنرێن. تکایە دووبارە هەوڵبدەرەوە.'
+      });
+      setTimeout(() => setActionFeedback(null), 4500);
       console.error(err.message);
     } finally {
       setIsExporting(false);
@@ -119,6 +152,14 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       await logout();
     } catch (err: any) {
       triggerHaptic('error');
+      const isStaticHost = String(err?.message || '').includes('API_UNAVAILABLE');
+      setActionFeedback({
+        type: 'error',
+        text: isStaticHost
+          ? 'بۆ سڕینەوەی هەمیشەیی هەژمارەکەت تکایە پەیوەندی بە بەڕێوەبەرەوە بکە لە ڕێگەی کەناڵی پشتیوانی.'
+          : (err?.message || 'نەتوانرا هەژمارەکەت بسڕدرێتەوە. تکایە دووبارە هەوڵبدەرەوە.')
+      });
+      setTimeout(() => setActionFeedback(null), 5000);
       console.error(err.message);
     } finally {
       setIsDeleting(false);
@@ -141,8 +182,14 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       </div>
 
       {actionFeedback && (
-        <div className="p-3 bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 rounded-xl text-xs text-center">
-          {actionFeedback}
+        <div
+          className={`p-3 rounded-xl text-xs text-center border ${
+            actionFeedback.type === 'error'
+              ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
+              : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+          }`}
+        >
+          {actionFeedback.text}
         </div>
       )}
 

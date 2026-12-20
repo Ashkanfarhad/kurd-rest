@@ -13,7 +13,9 @@ import {
   MessageSquare
 } from 'lucide-react';
 import { DailyCheckIn, ProgressMetricType } from '../types/index.ts';
-import { api, setStoredToken } from '../services/api.ts';
+import { api } from '../services/api.ts';
+import { dbService } from '../services/supabaseService.ts';
+import { isSupabaseConfigured } from '../lib/supabase.ts';
 import { triggerHaptic } from '../utils/telegram.ts';
 import { TabType } from '../components/BottomNav.tsx';
 import { getBaghdadDateStr } from '../utils/date.ts';
@@ -24,7 +26,7 @@ interface ProgressTabProps {
 }
 
 export const ProgressTab: React.FC<ProgressTabProps> = ({ onNavigateTab }) => {
-  const { user, isDemoMode } = useAuth();
+  const { user } = useAuth();
   const [selectedMetric, setSelectedMetric] = useState<ProgressMetricType>('mood');
   const [timeframe, setTimeframe] = useState<'7d' | '30d' | '90d'>('7d');
   const [checkins, setCheckins] = useState<DailyCheckIn[]>([]);
@@ -39,18 +41,12 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({ onNavigateTab }) => {
       setIsLoading(true);
       try {
         let list: DailyCheckIn[] = [];
-        try {
-          const res = await api.getCheckins();
-          list = res.checkins || [];
-        } catch {
+        if (isSupabaseConfigured() && user?.id) {
+          list = await dbService.fetchCheckins(user.id);
+        } else {
           try {
-            const role = user?.role === 'admin' ? 'admin' : 'user';
-            const demo = await api.authDemo(role);
-            if (demo?.token) {
-              setStoredToken(demo.token);
-              const retryRes = await api.getCheckins();
-              list = retryRes.checkins || [];
-            }
+            const res = await api.getCheckins();
+            list = res.checkins || [];
           } catch {
             list = [];
           }
@@ -225,12 +221,6 @@ export const ProgressTab: React.FC<ProgressTabProps> = ({ onNavigateTab }) => {
       {/* A. Page Title */}
       <div className="pt-1 px-0.5 flex items-center justify-between">
         <h1 className="font-display text-lg font-semibold text-[#F2F4F7] tracking-tight">پێشکەوتنم</h1>
-
-        {isDemoMode && (
-          <span className="text-[11px] font-medium text-amber-300">
-            داتای تاقیکاری
-          </span>
-        )}
       </div>
 
       {/* B. Metric Selector */}
