@@ -157,10 +157,10 @@ export const HomeTab: React.FC<HomeTabProps> = ({
         return [savedCheckin, ...filtered];
       });
       triggerHaptic('success');
-    } catch (err) {
+    } catch (err: any) {
       console.error('Failed to save daily checkin:', err);
       triggerHaptic('warning');
-      setSaveError('نەتوانرا تۆمار بکرێت. تکایە دووبارە هەوڵبدەرەوە.');
+      setSaveError(err?.message || 'نەتوانرا تۆمار بکرێت. تکایە دووبارە هەوڵبدەرەوە.');
     } finally {
       setIsSaving(false);
     }

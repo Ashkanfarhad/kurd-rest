@@ -23,6 +23,7 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
   const [controlScore, setControlScore] = useState(4);
   const [note, setNote] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
   const [showEncouragement, setShowEncouragement] = useState(false);
 
   if (!isOpen) return null;
@@ -37,6 +38,7 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSaveError(null);
     setIsSubmitting(true);
 
     try {
@@ -77,9 +79,10 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
         onSuccess?.(savedCheckin);
         onClose();
       }, 1200);
-    } catch (err) {
+    } catch (err: any) {
       triggerHaptic('error');
       console.error('Checkin failed:', err);
+      setSaveError(err?.message || 'نەتوانرا پشکنین تۆمار بکرێت. تکایە دووبارە هەوڵبدەرەوە.');
     } finally {
       setIsSubmitting(false);
     }
@@ -166,12 +169,18 @@ export const CheckInModal: React.FC<CheckInModalProps> = ({ isOpen, onClose, onS
               className="w-full bg-[#0E1115] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-[#F2F4F7] placeholder-[#6B7280] outline-none focus:border-[#25B889]"
             />
 
+            {saveError && (
+              <div className="p-3 rounded-xl bg-rose-500/10 text-rose-300 text-xs leading-relaxed">
+                {saveError}
+              </div>
+            )}
+
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full py-2.5 bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold rounded-xl text-xs transition-all cursor-pointer"
+              className="w-full h-12 bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold rounded-xl text-sm transition-colors cursor-pointer disabled:opacity-60"
             >
-              {isSubmitting ? 'تۆمارکردن...' : 'پاشەکەوتکردنی پشکنین'}
+              {isSubmitting ? 'تۆمار دەکرێت...' : 'تۆمارکردنی پشکنین'}
             </button>
           </form>
         )}

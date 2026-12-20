@@ -598,34 +598,77 @@ export const dbService = {
       return { checkin: record, updatedProfile: currentProfile };
     }
 
-    // Live Supabase insert/upsert (DB trigger sync_profile_checkin_stats calculates streak & totals)
-    const { data: inserted, error } = await supabase
-      .from('daily_checkins')
-      .upsert({
-        user_id: userId,
-        date: today,
-        mood: data.mood || 'good',
-        mood_score: Number(data.moodScore || 4),
-        energy_score: Number(data.energyScore || 3),
-        focus_score: Number(data.focusScore || 3),
-        sleep_score: Number(data.sleepScore || 3),
-        control_score: Number(data.controlScore || (data.cleanDay ? 5 : 3)),
-        clean_day: Boolean(data.cleanDay),
-        urge_intensity: Number(data.urgeIntensity || 0),
-        completed_habits: data.completedHabits || [],
-        reflection: data.reflection || '',
-        notes: data.notes || data.reflection || ''
-      }, { onConflict: 'user_id,date' })
-      .select()
-      .single();
+    // Verify active authenticated user id for RLS (auth.uid() = user_id)
+    const { data: authData } = await supabase.auth.getUser().catch(() => ({ data: { user: null } }));
+    const effectiveUserId = authData?.user?.id || userId;
 
-    if (error) throw new Error(error.message);
+    const rowPayload = {
+      user_id: effectiveUserId,
+      date: today,
+      mood: data.mood || 'good',
+      mood_score: Number(data.moodScore || 4),
+      energy_score: Number(data.energyScore || 3),
+      focus_score: Number(data.focusScore || 3),
+      sleep_score: Number(data.sleepScore || 3),
+      control_score: Number(data.controlScore || (data.cleanDay ? 5 : 3)),
+      clean_day: Boolean(data.cleanDay),
+      urge_intensity: Number(data.urgeIntensity || 0),
+      completed_habits: data.completedHabits || [],
+      reflection: data.reflection || '',
+      notes: data.notes || data.reflection || ''
+    };
+
+    const formatCheckinError = (err: any) => {
+      const code = String(err?.code || '');
+      const msg = String(err?.message || 'هەڵەی نەزانراو');
+      if (code === '42501' || msg.toLowerCase().includes('row-level security')) {
+        return new Error(`ڕێگەپێدان نییە بۆ تۆمارکردنی پشکنین (${code || 'RLS'}). دڵنیابە هەژمارەکەت پەسەندکراوە و بەرواری ئەندامێتی ئەمڕۆ دەگرێتەوە.`);
+      }
+      if (code === '42P01' || code === 'PGRST205') {
+        return new Error(`خشتەی daily_checkins لە بنکەدراوەی Supabase نەدۆزرایەوە (${code}).`);
+      }
+      if (code === '42703' || code === 'PGRST204') {
+        return new Error(`ستوونێک لە خشتەی daily_checkins لە Supabase کەمە (${code}: ${msg}).`);
+      }
+      return new Error(`نەتوانرا پشکنین تۆمار بکرێت${code ? ` (${code})` : ''}: ${msg}`);
+    };
+
+    // Check if today's row already exists (avoids ON CONFLICT constraint mismatch issues)
+    const { data: existingRow, error: findError } = await supabase
+      .from('daily_checkins')
+      .select('id')
+      .eq('user_id', effectiveUserId)
+      .eq('date', today)
+      .maybeSingle();
+
+    if (findError) {
+      throw formatCheckinError(findError);
+    }
+
+    const writeQuery = existingRow?.id
+      ? supabase
+          .from('daily_checkins')
+          .update(rowPayload)
+          .eq('id', existingRow.id)
+          .eq('user_id', effectiveUserId)
+          .select()
+          .single()
+      : supabase
+          .from('daily_checkins')
+          .insert(rowPayload)
+          .select()
+          .single();
+
+    const { data: inserted, error } = await writeQuery;
+    if (error) {
+      throw formatCheckinError(error);
+    }
 
     // Read authoritative streak & totals computed by PostgreSQL trigger
     const { data: refreshedProfile } = await supabase
       .from('profiles')
       .select('streak_days, best_streak, total_checkins, last_checkin_date')
-      .eq('id', userId)
+      .eq('id', effectiveUserId)
       .maybeSingle();
 
     const updatedProfile: UserProfile = {
