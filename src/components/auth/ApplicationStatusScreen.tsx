@@ -38,12 +38,12 @@ export const ApplicationStatusScreen: React.FC = () => {
   const isExpired = Boolean(isMembershipExpired && !isRejected && !isSuspended);
 
   return (
-    <div className="min-h-screen bg-[#080A0D] text-[#F2F4F7] flex flex-col justify-center items-center px-4 py-8 font-sans selection:bg-[#25B889] selection:text-[#06130E]" dir="rtl">
-      <div className="w-full max-w-[420px] space-y-4 text-right">
-        
+    <div className="min-h-[100dvh] bg-[#0B0E13] text-[#F2F4F7] flex flex-col justify-center items-center px-5 py-8 selection:bg-[#25B889] selection:text-[#06130E]" dir="rtl">
+      <div className="w-full max-w-[400px] space-y-5 text-right">
+
         {/* Status Icon */}
-        <div className="text-center space-y-2.5">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#151921] border border-white/[0.08]">
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#131720]">
             {isRejected ? (
               <XCircle className="w-6 h-6 text-rose-400" />
             ) : isSuspended ? (
@@ -55,21 +55,21 @@ export const ApplicationStatusScreen: React.FC = () => {
             )}
           </div>
 
-          <h1 className="font-display text-lg font-semibold text-[#F2F4F7]">
-            {isRejected 
-              ? 'داواکاری ئەندامبوون پەسەند نەکرا' 
-              : isSuspended 
-              ? 'دەستگەیشتنی ئەم هەژمارە ڕاگیراوە' 
+          <h1 className="text-lg font-bold text-[#F2F4F7]">
+            {isRejected
+              ? 'داواکاری ئەندامبوون پەسەند نەکرا'
+              : isSuspended
+              ? 'دەستگەیشتنی ئەم هەژمارە ڕاگیراوە'
               : isExpired
               ? 'ماوەی ئەندامێتیت بەسەرچووە'
-              : 'چاوەڕێبکە تا ئەدمین پەسەندت دەکات'}
+              : 'چاوەڕێی پەسەندکردنی ئەدمین بە'}
           </h1>
         </div>
 
         {/* Content Card */}
-        <div className="bg-[#0E1115] border border-white/[0.08] rounded-2xl p-5 space-y-4">
-          <div className="space-y-2 text-xs text-[#9CA3AF] leading-relaxed">
-            <p className="font-display text-sm font-semibold text-[#F2F4F7]">
+        <div className="bg-[#131720] rounded-3xl p-5 space-y-4">
+          <div className="space-y-2 text-sm text-[#9CA3AF] leading-relaxed">
+            <p className="text-base font-bold text-[#F2F4F7]">
               سڵاو {user?.firstName || 'ئەندامی بەڕێز'}،
             </p>
 

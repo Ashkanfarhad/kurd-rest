@@ -636,6 +636,43 @@
         "anonymousInCommunity": true,
         "allowAudioReflections": true
       }
+    },
+    "test_dur_usr_1797727268436": {
+      "id": "test_dur_usr_1797727268436",
+      "telegramId": 55443322,
+      "username": "buyer_kurd",
+      "firstName": "ڕێبین",
+      "lastName": "عەلی",
+      "ageCategory": "18_24",
+      "isAdultVerified": true,
+      "role": "user",
+      "applicationStatus": "rejected",
+      "paymentStatus": "refunded",
+      "goals": [
+        "وەرزش"
+      ],
+      "streakDays": 5,
+      "bestStreak": 5,
+      "totalCheckins": 5,
+      "joinedDate": "2026-11-01",
+      "membership": {
+        "tier": "free",
+        "autoRenew": false,
+        "startDate": "2026-12-20",
+        "validUntil": "2027-01-18",
+        "durationDays": 30,
+        "subscriptionStatus": "cancelled",
+        "subscriptionId": "sub_test_dur_usr_1797727268436"
+      },
+      "completedChallengeDays": {},
+      "bookmarks": [],
+      "onboardingCompleted": true,
+      "preferences": {
+        "dailyReminder": true,
+        "reminderTime": "21:00",
+        "anonymousInCommunity": true,
+        "allowAudioReflections": true
+      }
     }
   },
   "checkins": [
@@ -1447,12 +1484,82 @@
     "totalMembers": 14250,
     "activeMembers": 6840,
     "premiumMembers": 2,
-    "totalRevenueIqd": 28400000,
+    "totalRevenueIqd": 28410000,
     "checkinsThisWeek": 28401,
     "openReportsCount": 2,
     "completedChallengesCount": 3120
   },
   "auditLogs": [
+    {
+      "id": "log_ref_1797727268451",
+      "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_app_1797727268449",
+      "actionKu": "ڕەتکردنەوەی داواکاری (Incomplete identity check)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_dur_1797727268447",
+      "actionKu": "چالاککردنەوەی ئەندامێتی ڕاگیراو (2026-12-20 تا 2027-01-18 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_app_1797727268443",
+      "actionKu": "ڕاگرتنی ئەندامێتی",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_dur_1797727268438",
+      "actionKu": "درێژکردنەوەی ماوەی ئەندامێتی (پێشوو: 2026-12-20 تا 2027-02-02 → نوێ: 2026-12-20 تا 2027-02-12 • کۆی 55 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_dur_1797727268436",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-12-20 تا 2027-02-02 • 45 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_dur_usr_1797727268436)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_dur_1797727268434",
+      "actionKu": "پەسەندکردنی ئەندامێتی (بە شێوازێکی تر پارەی دا • 2026-12-20 تا 2027-01-18 • 30 ڕۆژ) [ZainCash 10,000 IQD]",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_manual_paid_1797727268433)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_dur_1797727268431",
+      "actionKu": "پەسەندکردنی ئەندامێتی و دیاریکردنی ماوە (2026-12-20 تا 2027-01-18 • 30 ڕۆژ)",
+      "adminUsername": "admin_tester",
+      "targetKu": "ڕێبین (test_direct_usr_1797727268429)",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_1797727268416",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 15,000 IQD بۆ 10,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
+    {
+      "id": "log_1797727268408",
+      "actionKu": "گۆڕینی نرخی پلانی ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە) لە 10,000 IQD بۆ 15,000 IQD",
+      "adminUsername": "admin_test",
+      "targetKu": "plan_onboarding_access",
+      "timestamp": "٢٠/١٢/٢٠٢٦ ١٢:٤١:٠٨ ب.ن"
+    },
     {
       "id": "log_ref_1797724768267",
       "actionKu": "تۆمارکردنی تەواوبوونی گەڕاندنەوەی پارە (Refunded) • ژ.سەرچاوە: FIB-REF-2026-999",
@@ -2674,6 +2781,60 @@
     }
   ],
   "paymentRecords": [
+    {
+      "id": "pay_test_1797727268436",
+      "userId": "test_dur_usr_1797727268436",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "refunded",
+      "externalReferenceId": "fib_test_ref",
+      "createdAt": "2026-10-01T10:00:00Z",
+      "paidAt": "2026-10-01T10:05:00Z",
+      "errorMessage": "Incomplete identity check",
+      "metadata": {
+        "refundedAt": "2026-12-20T00:41:08.451Z",
+        "refundedBy": "admin_tester",
+        "refundReference": "FIB-REF-2026-999",
+        "refundReason": "Refunded manually via FIB transfer"
+      }
+    },
+    {
+      "id": "kr_fastpay_1797727268422_232",
+      "userId": "user_test_buyer_1",
+      "provider": "fastpay",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fastpay_1797727268422_232",
+      "createdAt": "2026-12-20T00:41:08.422Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
+    {
+      "id": "kr_fib_1797727268418_956",
+      "userId": "user_test_buyer_1",
+      "provider": "fib",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "amountIqd": 10000,
+      "currency": "IQD",
+      "status": "pending",
+      "readableCode": "kr_fib_1797727268418_956",
+      "createdAt": "2026-12-20T00:41:08.419Z",
+      "errorMessage": "Awaiting merchant credentials",
+      "metadata": {
+        "planNameKu": "ڕسووماتی ئەندامێتی دەستپێک (پارەدانی یەکجارە)",
+        "isAwaitingMerchantCredentials": true
+      }
+    },
     {
       "id": "pay_test_1797724768258",
       "userId": "test_dur_usr_1797724768258",
@@ -3963,6 +4124,22 @@
       "approvedBy": "admin_tester",
       "approvedAt": "2026-12-19T23:59:28.264Z",
       "lastPaymentRecordId": "pay_test_1797724768258",
+      "autoRenew": false
+    },
+    {
+      "id": "sub_test_dur_usr_1797727268436",
+      "userId": "test_dur_usr_1797727268436",
+      "tier": "free",
+      "planId": "plan_onboarding_access",
+      "planType": "one_time",
+      "provider": "fib",
+      "status": "cancelled",
+      "durationDays": 30,
+      "startDate": "2026-12-20",
+      "validUntil": "2027-01-18",
+      "approvedBy": "admin_tester",
+      "approvedAt": "2026-12-20T00:41:08.447Z",
+      "lastPaymentRecordId": "pay_test_1797727268436",
       "autoRenew": false
     }
   ],

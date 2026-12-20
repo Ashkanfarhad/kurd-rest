@@ -1,17 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext.tsx';
-import { 
-  ShieldCheck, 
-  Star, 
-  Bell, 
-  Download, 
-  Trash2, 
-  HeartHandshake, 
+import {
+  ShieldCheck,
+  Star,
+  Bell,
+  Download,
+  Trash2,
   UserCog,
-  CheckCircle2,
   Clock,
   ClipboardList,
-  X
+  X,
+  LogOut,
+  Send,
+  ChevronLeft
 } from 'lucide-react';
 import { api } from '../services/api.ts';
 import { dbService } from '../services/supabaseService.ts';
@@ -122,7 +123,7 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       a.download = `kurd_reset_data_${new Date().toISOString().split('T')[0]}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      setActionFeedback({ type: 'success', text: 'داتاکانت بە سەرکەوتوویی دابەزێنران' });
+      setActionFeedback({ type: 'success', text: 'داتاکانت بە سەرکەوتوویی دابەزێنران.' });
       setTimeout(() => setActionFeedback(null), 3500);
       triggerHaptic('success');
     } catch (err: any) {
@@ -130,18 +131,17 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       setActionFeedback({
         type: 'error',
         text: String(err?.message || '').includes('API_UNAVAILABLE')
-          ? 'داگرتنی داتا لەم دۆخەدا بەردەست نییە. تکایە دواتر هەوڵبدەرەوە.'
-          : 'نەتوانرا داتاکانت دابەزێنرێن. تکایە دووبارە هەوڵبدەرەوە.'
+          ? 'داگرتنی داتا لەم دۆخەدا بەردەست نییە.'
+          : 'نەتوانرا داتاکانت دابەزێنرێن.'
       });
       setTimeout(() => setActionFeedback(null), 4500);
-      console.error(err.message);
     } finally {
       setIsExporting(false);
     }
   };
 
   const handleDeleteAccount = async () => {
-    const confirmed = window.confirm('ئایا دڵنیایت لە سڕینەوەی هەمیشەیی هەژمارەکەت؟ ئەم کارە ناگەڕێتەوە.');
+    const confirmed = window.confirm('ئایا دڵنیایت لە سڕینەوەی هەمیشەیی هەژمارەکەت؟');
     if (!confirmed) return;
 
     setIsDeleting(true);
@@ -156,11 +156,10 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
       setActionFeedback({
         type: 'error',
         text: isStaticHost
-          ? 'بۆ سڕینەوەی هەمیشەیی هەژمارەکەت تکایە پەیوەندی بە بەڕێوەبەرەوە بکە لە ڕێگەی کەناڵی پشتیوانی.'
-          : (err?.message || 'نەتوانرا هەژمارەکەت بسڕدرێتەوە. تکایە دووبارە هەوڵبدەرەوە.')
+          ? 'بۆ سڕینەوەی هەمیشەیی هەژمار تکایە پەیوەندی بە بەڕێوەبەرەوە بکە.'
+          : (err?.message || 'نەتوانرا هەژمارەکەت بسڕدرێتەوە.')
       });
       setTimeout(() => setActionFeedback(null), 5000);
-      console.error(err.message);
     } finally {
       setIsDeleting(false);
     }
@@ -172,139 +171,82 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
   const remainingDays = getRemainingMembershipDays(membershipValidUntil);
 
   return (
-    <div className="space-y-4 text-right">
-      {/* Header */}
-      <div className="pt-1 px-0.5">
-        <h1 className="font-display text-lg font-semibold text-[#F2F4F7] tracking-tight">هەژمار و ڕێکخستن</h1>
-        <p className="text-xs text-[#8B93A1]">
-          بەڕێوەبردنی زانیاری کەسی، ئەندامێتی، و پاراستنی داتا
-        </p>
+    <div className="space-y-5 text-right pb-4">
+      <div className="pt-2 px-1 flex items-center justify-between gap-2">
+        <h1 className="text-[22px] font-bold text-[#F2F4F7]">هەژمار</h1>
+        {user?.role === 'admin' && (
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic('selection');
+              onOpenAdmin();
+            }}
+            className="px-3.5 h-9 bg-[#25B889]/12 hover:bg-[#25B889]/20 text-[#25B889] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer"
+          >
+            <UserCog className="w-4 h-4" />
+            <span>بەڕێوەبەر</span>
+          </button>
+        )}
       </div>
 
       {actionFeedback && (
         <div
-          className={`p-3 rounded-xl text-xs text-center border ${
+          className={`p-3 rounded-xl text-xs text-center ${
             actionFeedback.type === 'error'
-              ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
-              : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+              ? 'bg-rose-500/10 text-rose-300'
+              : 'bg-emerald-500/10 text-emerald-300'
           }`}
         >
           {actionFeedback.text}
         </div>
       )}
 
-      {/* 1. Profile Summary Card */}
-      <div className="bg-[#151921] border border-white/[0.07] rounded-2xl p-4 space-y-3.5">
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-[#0E1115] border border-white/[0.08] flex items-center justify-center font-display font-bold text-base text-[#25B889]">
-              {user?.firstName?.[0] || 'ڕ'}
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <h2 className="font-display text-sm font-semibold text-[#F2F4F7]">
-                  {user?.firstName} {user?.lastName || ''}
-                </h2>
-                {isPremium && (
-                  <span className="text-[11px] font-medium text-amber-300">
-                    · پریمیۆم
-                  </span>
-                )}
-              </div>
-              <p className="text-[11px] text-[#8B93A1] font-mono mt-0.5">
-                {user?.username ? `@${user.username}` : user?.email || `ئەندامی #${user?.id.slice(-6)}`}
-              </p>
-            </div>
+      {/* Clean Profile Card */}
+      <div className="bg-[#131720] rounded-2xl p-5 space-y-5">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 rounded-2xl bg-[#0B0E13] flex items-center justify-center font-bold text-lg text-[#25B889] shrink-0">
+            {user?.firstName?.[0] || 'ڕ'}
           </div>
-
-          {user?.role === 'admin' && (
-            <button
-              type="button"
-              onClick={() => {
-                triggerHaptic('selection');
-                onOpenAdmin();
-              }}
-              className="px-3 py-1.5 bg-[#25B889]/10 hover:bg-[#25B889]/20 text-[#25B889] border border-[#25B889]/25 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <UserCog className="w-3.5 h-3.5" />
-              <span>Admin</span>
-            </button>
-          )}
+          <div className="min-w-0">
+            <h2 className="text-base font-bold text-[#F2F4F7] truncate">
+              {user?.firstName} {user?.lastName || ''}
+            </h2>
+            <p className="text-xs text-[#8B93A1] truncate mt-0.5" dir="ltr">
+              {user?.email || (user?.username ? `@${user.username}` : '')}
+            </p>
+          </div>
         </div>
 
-        {/* Hairline-Divided Stat Strip (Zero Nested Boxes) */}
-        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-white/[0.07] pt-3 border-t border-white/[0.06] text-center">
-          <div className="px-2">
+        <div className="grid grid-cols-3 divide-x divide-x-reverse divide-white/[0.06] pt-4 border-t border-white/[0.06] text-center">
+          <div>
             <span className="font-num text-xl font-bold text-[#25B889] block leading-tight">{user?.streakDays ?? 0}</span>
-            <span className="text-[10.5px] text-[#8B93A1] mt-0.5 block">ڕۆژی ئێستا</span>
+            <span className="text-xs text-[#8B93A1] block mt-0.5">ڕۆژی ئێستا</span>
           </div>
-          <div className="px-2">
-            <span className="font-num text-xl font-bold text-amber-300 block leading-tight">{user?.bestStreak ?? 0}</span>
-            <span className="text-[10.5px] text-[#8B93A1] mt-0.5 block">بەرزترین</span>
+          <div>
+            <span className="font-num text-xl font-bold text-[#F2F4F7] block leading-tight">{user?.bestStreak ?? 0}</span>
+            <span className="text-xs text-[#8B93A1] block mt-0.5">بەرزترین</span>
           </div>
-          <div className="px-2">
+          <div>
             <span className="font-num text-xl font-bold text-[#F2F4F7] block leading-tight">{user?.totalCheckins ?? 0}</span>
-            <span className="text-[10.5px] text-[#8B93A1] mt-0.5 block">پشکنینەکان</span>
+            <span className="text-xs text-[#8B93A1] block mt-0.5">پشکنین</span>
           </div>
         </div>
       </div>
 
-      {/* 2. Group: ئەندامێتی و ناسنامە */}
-      <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#8B93A1] px-1 block">ئەندامێتی و ناسنامە</span>
-        <div className="bg-[#151921] border border-white/[0.07] rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
-          {/* Membership Row */}
-          <div className="p-3.5 space-y-2.5">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <Star className={`w-4 h-4 ${isPremium ? 'text-amber-400 fill-amber-400' : 'text-[#6B7280]'}`} />
-                <div>
-                  <span className="text-[13px] font-semibold text-[#F2F4F7] block">
-                    {isPremium ? 'ئەندامێتی پریمیۆم' : 'ئەندامێتی بنەڕەتی'}
-                  </span>
-                  <span className="text-[11px] text-[#8B93A1]">
-                    {isPremium ? 'تەواوی بەشەکان کراوەن' : 'دەستگەیشتن بە وانەکانی سەرەتا'}
-                  </span>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  setShowCheckoutModal(true);
-                }}
-                className="py-1.5 px-3 bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold text-[11px] rounded-lg transition-colors active:scale-[0.98] cursor-pointer shrink-0"
-              >
-                {isPremium ? 'نوێکردنەوە' : 'پریمیۆم'}
-              </button>
-            </div>
-
-            {membershipValidUntil && (
-              <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
-                <div className="flex items-center gap-1.5 text-[11px] text-[#8B93A1]">
-                  <Clock className="w-3.5 h-3.5 text-[#25B889] shrink-0" />
-                  <span>
-                    تەواو دەبێت لە:{' '}
-                    <strong className="font-num font-semibold text-[#F2F4F7]" dir="ltr">
-                      {membershipValidUntil}
-                    </strong>
-                  </span>
-                  {membershipStartDate && (
-                    <span className="text-[#6B7280] hidden xs:inline">
-                      (دەستپێک: <span className="font-num" dir="ltr">{membershipStartDate}</span>)
-                    </span>
-                  )}
-                </div>
-
-                {remainingDays !== null && (
+      {/* Membership & Expiry (Strictly shown here on ProfileTab) */}
+      <div className="bg-[#131720] rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
+        <div className="p-4 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-3">
+              <Star className={`w-5 h-5 ${isPremium ? 'text-amber-400 fill-amber-400' : 'text-[#6B7280]'}`} />
+              <div>
+                <span className="text-sm font-semibold text-[#F2F4F7] block">
+                  {isPremium ? 'ئەندامێتی پریمیۆم' : 'ئەندامێتی بنەڕەتی'}
+                </span>
+                {membershipValidUntil && remainingDays !== null && (
                   <span
-                    className={`font-num text-[11px] font-semibold ${
-                      remainingDays === 0
-                        ? 'text-rose-300'
-                        : remainingDays <= 3
-                        ? 'text-amber-300'
-                        : 'text-[#25B889]'
+                    className={`text-xs font-medium block mt-0.5 ${
+                      remainingDays === 0 ? 'text-rose-300' : remainingDays <= 3 ? 'text-amber-300' : 'text-[#25B889]'
                     }`}
                   >
                     {remainingDays === 0
@@ -315,187 +257,173 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
                   </span>
                 )}
               </div>
-            )}
-          </div>
-
-          {/* Adult Verification Row */}
-          <div className="p-3.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-[#25B889]" />
-              <div>
-                <span className="text-[13px] font-semibold text-[#F2F4F7] block">تەمەنی سەروو ١٨ ساڵ</span>
-                <span className="text-[11px] text-[#8B93A1]">
-                  {user?.isAdultVerified ? 'پشتڕاستکراوەتەوە (١٨+)' : 'پێویستە بۆ بەشەکانی چاکسازی'}
-                </span>
-              </div>
             </div>
 
-            {user?.isAdultVerified ? (
-              <span className="text-[11px] font-semibold text-[#25B889]">
-                پشتڕاستکراو
-              </span>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  triggerHaptic('selection');
-                  setShowAdultModal(true);
-                }}
-                className="py-1.5 px-3 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 border border-amber-500/25 font-semibold text-[11px] rounded-lg cursor-pointer transition-colors shrink-0"
-              >
-                پشتڕاستکردنەوە
-              </button>
-            )}
-          </div>
-
-          {/* User's Own Onboarding Self-Assessment Row */}
-          <div className="p-3.5 flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <ClipboardList className="w-4 h-4 text-[#25B889]" />
-              <div>
-                <span className="text-[13px] font-semibold text-[#F2F4F7] block">هەڵسەنگاندنی کەسی</span>
-                <span className="text-[11px] text-[#8B93A1]">
-                  وەڵامەکانی فۆڕمی ٦ پرسیاری دەستپێک
-                </span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleOpenOnboardingReview}
-              className="py-1.5 px-3 bg-[#0E1115] hover:bg-[#1C212C] text-[#25B889] border border-white/[0.08] font-semibold text-[11px] rounded-lg cursor-pointer transition-colors shrink-0"
-            >
-              بینین
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* 3. Group: هەڵبژاردنەکان */}
-      <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#8B93A1] px-1 block">هەڵبژاردنەکان</span>
-        <div className="bg-[#151921] border border-white/[0.07] rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
-          {/* Daily Reminder Toggle */}
-          <div className="p-3.5 flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <Bell className="w-4 h-4 text-[#25B889]" />
-              <span className="text-xs font-medium text-[#E5E7EB]">ئاگاداری ڕۆژانە بۆ پشکنین</span>
-            </div>
-            <div className="flex items-center gap-2">
-              {dailyReminder && (
-                <input
-                  type="time"
-                  value={reminderTime}
-                  onChange={(e) => {
-                    const val = e.target.value;
-                    setReminderTime(val);
-                    handleUpdatePreferences({ reminderTime: val });
-                  }}
-                  className="bg-[#0E1115] border border-white/[0.08] text-[#F2F4F7] px-2 py-1 rounded-lg text-[11px] font-num outline-none"
-                />
-              )}
-              <input
-                type="checkbox"
-                checked={dailyReminder}
-                onChange={(e) => {
-                  const val = e.target.checked;
-                  setDailyReminder(val);
-                  handleUpdatePreferences({ dailyReminder: val });
-                }}
-                className="accent-[#25B889] w-4 h-4 cursor-pointer"
-              />
-            </div>
-          </div>
-
-          {/* Anonymity in Community */}
-          <div className="p-3.5 flex items-center justify-between">
-            <span className="text-xs font-medium text-[#E5E7EB]">پۆستکردن بە ناوی خوازراو</span>
-            <input
-              type="checkbox"
-              checked={anonymousCommunity}
-              onChange={(e) => {
-                const val = e.target.checked;
-                setAnonymousCommunity(val);
-                handleUpdatePreferences({ anonymousInCommunity: val });
-              }}
-              className="accent-[#25B889] w-4 h-4 cursor-pointer"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* 4. Group: داتا و بەڕێوەبردن */}
-      <div className="space-y-1.5">
-        <span className="text-[11px] font-semibold text-[#8B93A1] px-1 block">داتا و بەڕێوەبردن</span>
-        <div className="bg-[#151921] border border-white/[0.07] rounded-2xl divide-y divide-white/[0.06] overflow-hidden text-xs">
-          {/* Telegram Channel */}
-          <div className="p-3.5 flex items-center justify-between">
-            <div>
-              <span className="text-[#E5E7EB] font-medium block">کەناڵی تێلێگرام</span>
-              <span className="text-[11px] text-[#8B93A1]">بەرنامە و ڕێنماییەکان</span>
-            </div>
-            <a
-              href={import.meta.env.VITE_TELEGRAM_CHANNEL_URL || 'https://t.me/kurdreset'}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => triggerHaptic('selection')}
-              className="py-1.5 px-3 bg-[#0E1115] hover:bg-[#1C212C] border border-white/[0.08] text-[#25B889] text-[11px] font-semibold rounded-lg transition-colors"
-            >
-              کەناڵ
-            </a>
-          </div>
-
-          {/* Export Data */}
-          <div className="p-3.5 flex items-center justify-between">
-            <span className="text-[#8B93A1] text-xs">داگرتنی داتای پشکنینەکان</span>
-            <button
-              type="button"
-              onClick={handleExportData}
-              disabled={isExporting}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-[#0E1115] border border-white/[0.08] hover:border-[#25B889]/50 text-[#E5E7EB] rounded-lg cursor-pointer transition-colors text-[11px] font-medium"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>داگرتن</span>
-            </button>
-          </div>
-
-          {/* Sign Out */}
-          <div className="p-3.5 flex items-center justify-between">
-            <span className="text-[#8B93A1] text-xs">چوونەدەرەوە لە هەژمار</span>
             <button
               type="button"
               onClick={() => {
-                triggerHaptic('medium');
-                logout();
+                triggerHaptic('selection');
+                setShowCheckoutModal(true);
               }}
-              className="px-3 py-1.5 bg-[#0E1115] border border-white/[0.08] hover:border-amber-400/50 text-amber-300 rounded-lg cursor-pointer transition-colors text-[11px] font-medium"
+              className="h-9 px-3.5 bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold text-xs rounded-xl transition-colors cursor-pointer shrink-0"
             >
-              دەرچوون
+              {isPremium ? 'نوێکردنەوە' : 'پریمیۆم'}
             </button>
           </div>
 
-          {/* Delete Account */}
-          <div className="p-3.5 flex items-center justify-between">
-            <span className="text-rose-300 text-xs">سڕینەوەی هەمیشەیی هەژمار</span>
-            <button
-              type="button"
-              onClick={handleDeleteAccount}
-              disabled={isDeleting}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 border border-rose-500/25 text-rose-300 rounded-lg hover:bg-rose-500/20 cursor-pointer transition-colors text-[11px] font-medium"
-            >
-              <Trash2 className="w-3.5 h-3.5" />
-              <span>سڕینەوە</span>
-            </button>
+          {membershipValidUntil && (
+            <div className="pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-2 text-xs text-[#8B93A1] flex-wrap">
+              <span className="flex items-center gap-1.5">
+                <Clock className="w-3.5 h-3.5 text-[#25B889] shrink-0" />
+                تەواو دەبێت: <strong className="font-num text-[#F2F4F7]" dir="ltr">{membershipValidUntil}</strong>
+              </span>
+              {membershipStartDate && (
+                <span>
+                  دەستپێک: <span className="font-num" dir="ltr">{membershipStartDate}</span>
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleOpenOnboardingReview}
+          className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium text-[#E5E7EB]">
+            <ClipboardList className="w-[18px] h-[18px] text-[#25B889]" />
+            هەڵسەنگاندنی کەسی
+          </span>
+          <ChevronLeft className="w-4 h-4 text-[#6B7280]" />
+        </button>
+
+        {!user?.isAdultVerified && (
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic('selection');
+              setShowAdultModal(true);
+            }}
+            className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors cursor-pointer"
+          >
+            <span className="flex items-center gap-3 text-sm font-medium text-[#E5E7EB]">
+              <ShieldCheck className="w-[18px] h-[18px] text-amber-400" />
+              پشتڕاستکردنەوەی تەمەن (١٨+)
+            </span>
+            <ChevronLeft className="w-4 h-4 text-[#6B7280]" />
+          </button>
+        )}
+      </div>
+
+      {/* Preferences */}
+      <div className="bg-[#131720] rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
+        <div className="px-4 h-14 flex items-center justify-between">
+          <span className="flex items-center gap-3 text-sm font-medium text-[#E5E7EB]">
+            <Bell className="w-[18px] h-[18px] text-[#25B889]" />
+            ئاگاداری ڕۆژانە
+          </span>
+          <div className="flex items-center gap-2.5">
+            {dailyReminder && (
+              <input
+                type="time"
+                value={reminderTime}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setReminderTime(val);
+                  handleUpdatePreferences({ reminderTime: val });
+                }}
+                className="bg-[#0B0E13] text-[#F2F4F7] px-2 h-8 rounded-lg text-xs font-num outline-none"
+              />
+            )}
+            <input
+              type="checkbox"
+              checked={dailyReminder}
+              onChange={(e) => {
+                const val = e.target.checked;
+                setDailyReminder(val);
+                handleUpdatePreferences({ dailyReminder: val });
+              }}
+              className="accent-[#25B889] w-5 h-5 cursor-pointer"
+            />
           </div>
+        </div>
+
+        <div className="px-4 h-14 flex items-center justify-between">
+          <span className="text-sm font-medium text-[#E5E7EB]">پۆست بە ناوی خوازراو</span>
+          <input
+            type="checkbox"
+            checked={anonymousCommunity}
+            onChange={(e) => {
+              const val = e.target.checked;
+              setAnonymousCommunity(val);
+              handleUpdatePreferences({ anonymousInCommunity: val });
+            }}
+            className="accent-[#25B889] w-5 h-5 cursor-pointer"
+          />
         </div>
       </div>
 
-      {/* Clinical Disclaimer */}
-      <p className="px-1 text-right text-[11px] text-[#6B7280] leading-relaxed">
-        تێبینی: کورد ڕیسێت پلاتفۆرمێکی دیجیتاڵی خۆڕێکخستنەوەیە و جێگرەوەی ڕاوێژی پزیشکی نییە.
+      {/* Account Actions */}
+      <div className="bg-[#131720] rounded-2xl divide-y divide-white/[0.06] overflow-hidden">
+        <a
+          href={import.meta.env.VITE_TELEGRAM_CHANNEL_URL || 'https://t.me/kurdreset'}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => triggerHaptic('selection')}
+          className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium text-[#E5E7EB]">
+            <Send className="w-[18px] h-[18px] text-[#25B889]" />
+            کەناڵی تێلێگرام
+          </span>
+          <ChevronLeft className="w-4 h-4 text-[#6B7280]" />
+        </a>
+
+        <button
+          type="button"
+          onClick={handleExportData}
+          disabled={isExporting}
+          className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors cursor-pointer"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium text-[#E5E7EB]">
+            <Download className="w-[18px] h-[18px] text-[#8B93A1]" />
+            داگرتنی داتاکانم
+          </span>
+          <ChevronLeft className="w-4 h-4 text-[#6B7280]" />
+        </button>
+
+        <button
+          type="button"
+          onClick={() => {
+            triggerHaptic('medium');
+            logout();
+          }}
+          className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors cursor-pointer text-amber-300"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium">
+            <LogOut className="w-[18px] h-[18px]" />
+            چوونەدەرەوە
+          </span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleDeleteAccount}
+          disabled={isDeleting}
+          className="w-full px-4 h-14 flex items-center justify-between hover:bg-[#1A202B] transition-colors cursor-pointer text-rose-300"
+        >
+          <span className="flex items-center gap-3 text-sm font-medium">
+            <Trash2 className="w-[18px] h-[18px]" />
+            سڕینەوەی هەژمار
+          </span>
+        </button>
+      </div>
+
+      <p className="px-1 text-center text-xs text-[#6B7280] leading-relaxed">
+        کورد ڕیسێت پلاتفۆرمێکی خۆڕێکخستنەوەیە و جێگرەوەی ڕاوێژی پزیشکی نییە.
       </p>
 
-      {/* Modals */}
       <PaymentCheckoutModal
         isOpen={showCheckoutModal}
         onClose={() => setShowCheckoutModal(false)}
@@ -506,83 +434,54 @@ export const ProfileTab: React.FC<ProfileTabProps> = ({ onOpenAdmin }) => {
         onClose={() => setShowAdultModal(false)}
       />
 
-      {/* Private Onboarding Review Modal */}
       {showOnboardingModal && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 selection:bg-[#25B889] selection:text-[#06130E] font-sans" dir="rtl">
-          <div className="bg-[#151921] border border-white/[0.08] rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl relative max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.07]">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#0E1115] border border-white/[0.08] flex items-center justify-center text-[#25B889]">
-                  <ClipboardList className="w-4 h-4" />
-                </div>
-                <div>
-                  <h3 className="font-display text-sm font-semibold text-[#F2F4F7]">هەڵسەنگاندنی کەسی</h3>
-                  <p className="text-[11px] text-[#8B93A1]">وەڵامەکانت لە فۆڕمی شەش پرسیاری دەستپێک</p>
-                </div>
-              </div>
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" dir="rtl">
+          <div className="bg-[#131720] rounded-3xl w-full max-w-md p-5 space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <h3 className="text-base font-bold text-[#F2F4F7]">هەڵسەنگاندنی کەسی</h3>
               <button
                 type="button"
                 onClick={() => setShowOnboardingModal(false)}
-                className="w-8 h-8 rounded-lg bg-[#0E1115] hover:bg-[#1C212C] flex items-center justify-center text-[#8B93A1] hover:text-[#F2F4F7] cursor-pointer"
+                className="w-9 h-9 rounded-xl hover:bg-[#1A202B] flex items-center justify-center text-[#8B93A1] hover:text-[#F2F4F7] cursor-pointer"
               >
-                <X className="w-4 h-4" />
+                <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="overflow-y-auto space-y-3 flex-1 text-right text-xs pr-1">
+            <div className="overflow-y-auto space-y-3 flex-1 text-right text-sm">
               {isLoadingOnboarding ? (
-                <div className="py-12 text-center text-[#8B93A1] space-y-2">
-                  <div className="w-6 h-6 border-2 border-[#25B889] border-t-transparent rounded-full animate-spin mx-auto" />
-                  <span className="text-[11px]">بارکردنی وەڵامە پارێزراوەکان...</span>
-                </div>
+                <div className="py-10 text-center text-[#8B93A1]">بارکردن...</div>
               ) : !onboardingData ? (
-                <div className="py-8 text-center text-[#8B93A1]">
-                  هیچ وەڵامێک تۆمار نەکراوە بۆ ئەم هەژمارە.
-                </div>
+                <div className="py-10 text-center text-[#8B93A1]">هیچ وەڵامێک تۆمار نەکراوە.</div>
               ) : (
-                <>
-                  <div className="bg-[#0E1115] border border-white/[0.07] rounded-xl divide-y divide-white/[0.06]">
-                    <div className="p-3 space-y-1">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">١. مەبەستی سەرەکی لە بەکارهێنانی کورد ڕیسێت چییە؟</span>
-                      <span className="font-semibold text-[#F2F4F7] text-xs block">{onboardingData.primaryGoalKu}</span>
-                    </div>
-
-                    <div className="p-3 space-y-1">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">٢. چەند کاتژمێر لە ڕۆژێکدا شاشە بەکاردەهێنیت؟</span>
-                      <span className="font-semibold text-[#F2F4F7] text-xs block font-num">{onboardingData.screenTimeHoursKu}</span>
-                    </div>
-
-                    <div className="p-3 space-y-1">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">٣. کام جۆری ناوەڕۆک زۆرترین کاتت دەگرێت؟</span>
-                      <span className="font-semibold text-[#F2F4F7] text-xs block">{onboardingData.contentCategoryKu}</span>
-                    </div>
-
-                    <div className="p-3 space-y-1">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">٤. بەکارهێنانی شاشە چەندە کاریگەری لەسەر خەو و سەرنجت دروستکردووە؟</span>
-                      <span className="font-semibold text-[#F2F4F7] text-xs block">{onboardingData.sleepImpactLevelKu}</span>
-                    </div>
-
-                    <div className="p-3 space-y-1.5">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">٥. حەز دەکەیت چ جۆرە هاوکارییەکت هەبێت؟</span>
-                      <div className="flex flex-wrap gap-1.5">
-                        {onboardingData.desiredSupportKu?.map((item, idx) => (
-                          <span key={idx} className="px-2 py-0.5 rounded-md bg-[#151921] text-[#25B889] border border-[#25B889]/25 text-[10.5px] font-medium">
-                            {item}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="p-3 space-y-1">
-                      <span className="text-[10.5px] text-[#6B7280] block font-num">٦. چەندە ئامادەیت بۆ دەستپێکردنی ڕێڕەوی ڕیسێت؟</span>
-                      <span className="font-bold text-[#25B889] text-xs block">{onboardingData.commitmentLevelKu}</span>
-                    </div>
+                <div className="divide-y divide-white/[0.06]">
+                  <div className="py-3 space-y-1">
+                    <span className="text-xs text-[#8B93A1] block">١. مەبەستی سەرەکی</span>
+                    <span className="font-semibold text-[#F2F4F7] block">{onboardingData.primaryGoalKu}</span>
                   </div>
-
-                  <p className="text-[10.5px] text-[#6B7280] text-center pt-1.5">
-                    ئەم داتایە تەنها بۆ خودی خۆتە و بەڕێوەبەر ناتوانێت وردەکارییەکەی ببینێت.
-                  </p>
-                </>
+                  <div className="py-3 space-y-1">
+                    <span className="text-xs text-[#8B93A1] block">٢. کاتی سەخت</span>
+                    <span className="font-semibold text-[#F2F4F7] block">{onboardingData.screenTimeHoursKu}</span>
+                  </div>
+                  <div className="py-3 space-y-1">
+                    <span className="text-xs text-[#8B93A1] block">٣. کاریگەری</span>
+                    <span className="font-semibold text-[#F2F4F7] block">{onboardingData.contentCategoryKu}</span>
+                  </div>
+                  <div className="py-3 space-y-1">
+                    <span className="text-xs text-[#8B93A1] block">٤. لایەنی باشترکردن</span>
+                    <span className="font-semibold text-[#F2F4F7] block">{onboardingData.sleepImpactLevelKu}</span>
+                  </div>
+                  <div className="py-3 space-y-1.5">
+                    <span className="text-xs text-[#8B93A1] block">٥. ئامانجەکان</span>
+                    <p className="font-semibold text-[#25B889] leading-relaxed">
+                      {onboardingData.desiredSupportKu?.join(' · ')}
+                    </p>
+                  </div>
+                  <div className="py-3 space-y-1">
+                    <span className="text-xs text-[#8B93A1] block">٦. پشتیوانی دڵخواز</span>
+                    <span className="font-semibold text-[#F2F4F7] block">{onboardingData.commitmentLevelKu}</span>
+                  </div>
+                </div>
               )}
             </div>
           </div>

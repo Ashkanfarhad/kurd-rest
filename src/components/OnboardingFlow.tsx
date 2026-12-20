@@ -163,26 +163,25 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
   const progressPercent = Math.round((currentStep / 6) * 100);
 
   return (
-    <div className="min-h-[100dvh] bg-[#080A0D] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E]" dir="rtl">
-      <div className="w-full max-w-[430px] min-h-[100dvh] bg-[#0E1115] border-x border-white/[0.06] flex flex-col justify-between p-5 relative">
-        
+    <div className="min-h-[100dvh] bg-[#0B0E13] text-[#F2F4F7] flex justify-center selection:bg-[#25B889] selection:text-[#06130E]" dir="rtl">
+      <div className="w-full max-w-[460px] min-h-[100dvh] bg-[#0B0E13] flex flex-col justify-between p-5 relative">
+
         {/* Top Header & Progress Indicator */}
         <div className="space-y-3 pt-2">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-[#151921] border border-white/[0.08] flex items-center justify-center font-display text-[#25B889] font-bold text-xs">
+            <div className="flex items-center gap-2.5">
+              <div className="w-8 h-8 rounded-xl bg-[#131720] flex items-center justify-center text-[#25B889] font-bold text-sm">
                 ڕ
               </div>
-              <span className="font-display font-semibold text-xs text-[#F2F4F7]">کورد ڕیسێت · ڕاپرسی پێشینە</span>
+              <span className="font-bold text-sm text-[#F2F4F7]">کورد ڕیسێت</span>
             </div>
             <span className="font-num text-xs text-[#25B889] font-semibold">
-              پرسیاری {currentStep} لە ٦
+              {currentStep} لە ٦
             </span>
           </div>
 
-          {/* Progress Bar */}
-          <div className="w-full bg-[#151921] h-1.5 rounded-full overflow-hidden">
-            <div 
+          <div className="w-full bg-[#131720] h-1.5 rounded-full overflow-hidden">
+            <div
               className="bg-[#25B889] h-full transition-all duration-300 ease-out"
               style={{ width: `${progressPercent}%` }}
             />
@@ -443,14 +442,14 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({ onComplete }) =>
             type="button"
             onClick={handleNext}
             disabled={isSubmitting}
-            className="flex-1 py-3 px-4 rounded-xl bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] text-[13px] font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50"
+            className="flex-1 h-12 px-4 rounded-xl bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50"
           >
             {isSubmitting ? (
               <div className="w-4 h-4 border-2 border-[#06130E] border-t-transparent rounded-full animate-spin" />
             ) : currentStep === 6 ? (
               <>
                 <Check className="w-4 h-4" />
-                <span>تەواوکردن و هەنگاوی پارەدان</span>
+                <span>تەواوکردن</span>
               </>
             ) : (
               <>

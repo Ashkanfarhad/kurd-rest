@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext.tsx';
-import { Shield, KeyRound, Mail, Lock, Phone, User, AlertCircle, CheckCircle2, Eye, EyeOff, ArrowRight, UserPlus } from 'lucide-react';
+import { Shield, AlertCircle, CheckCircle2, Eye, EyeOff, ArrowRight } from 'lucide-react';
 import { triggerHaptic } from '../../utils/telegram.ts';
 import { normalizeIraqiPhoneNumber } from '../../utils/phone.ts';
 import { normalizeAndValidateEmail } from '../../utils/email.ts';
@@ -14,7 +14,6 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [isForgotView, setIsForgotView] = useState(false);
 
-  // Form fields
   const [fullName, setFullName] = useState('');
   const [phoneNumber, setPhoneNumber] = useState('');
   const [email, setEmail] = useState('');
@@ -29,20 +28,19 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
     clearError();
     setFormMessage(null);
 
-    // 1. Forgot Password Flow
     if (isForgotView) {
       const emailCheck = normalizeAndValidateEmail(email);
       if (!emailCheck.valid) {
-        setFormMessage({ type: 'error', text: emailCheck.error || 'تکایە ئیمەیڵێکی دروست بنووسە بۆ ناردنی بەستەری نوێکردنەوە.' });
+        setFormMessage({ type: 'error', text: emailCheck.error || 'تکایە ئیمەیڵێکی دروست بنووسە.' });
         return;
       }
       setEmail(emailCheck.normalized);
       setIsSubmitting(true);
       try {
         const res = await resetPassword(emailCheck.normalized);
-        setFormMessage({ 
-          type: 'success', 
-          text: res.message || 'بەستەری نوێکردنەوەی وشەی نهێنی بۆ ئیمەیڵەکەت نێردرا.' 
+        setFormMessage({
+          type: 'success',
+          text: res.message || 'بەستەری گۆڕینی وشەی نهێنی بۆ ئیمەیڵەکەت نێردرا.'
         });
       } catch (err: any) {
         setFormMessage({ type: 'error', text: err.message || 'هەڵەیەک ڕوویدا لە ناردنی بەستەر.', code: err.code });
@@ -52,7 +50,6 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
       return;
     }
 
-    // 2. Sign In Flow
     if (mode === 'signin') {
       const emailCheck = normalizeAndValidateEmail(email);
       if (!emailCheck.valid) {
@@ -75,7 +72,6 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
       return;
     }
 
-    // 3. Register Flow (4 Fields: Full Name, Iraqi Phone Number, Email, Password)
     if (mode === 'register') {
       if (!fullName.trim()) {
         setFormMessage({ type: 'error', text: 'تکایە ناوی تەواوت بنووسە.' });
@@ -84,9 +80,9 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
 
       const phoneValidation = normalizeIraqiPhoneNumber(phoneNumber);
       if (!phoneValidation.valid || !phoneValidation.normalized) {
-        setFormMessage({ 
-          type: 'error', 
-          text: phoneValidation.error || 'تکایە ژمارەیەکی مۆبایلی دروستی عێراقی بنووسە (نموونە: 0770xxxxxxx یان 0750xxxxxxx).' 
+        setFormMessage({
+          type: 'error',
+          text: phoneValidation.error || 'تکایە ژمارەی مۆبایلی عێراق بنووسە (وەک: 0770xxxxxxx).'
         });
         return;
       }
@@ -99,7 +95,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
       setEmail(emailCheck.normalized);
 
       if (!password || password.length < 8) {
-        setFormMessage({ type: 'error', text: 'وشەی نهێنی دەبێت لانیکەم ٨ پیت یان هێما بێت.' });
+        setFormMessage({ type: 'error', text: 'وشەی نهێنی دەبێت لانیکەم ٨ پیت بێت.' });
         return;
       }
 
@@ -110,10 +106,9 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
           setMode('signin');
           setFormMessage({
             type: 'success',
-            text: 'هەژمارەکەت بە سەرکەوتوویی دروستکرا. تکایە ئیمەیڵەکەت بپشکنە و بەستەری پشتڕاستکردنەوە بکەرەوە، پاشان بچۆ ژوورەوە.'
+            text: 'هەژمارەکەت دروستکرا. تکایە ئیمەیڵەکەت پشتڕاست بکەرەوە، پاشان بچۆ ژوورەوە.'
           });
         }
-        // Otherwise user is logged in and transitioned to Onboarding Questionnaire
       } catch (err: any) {
         setFormMessage({ type: 'error', text: err.message || 'هەڵەیەک ڕوویدا لە دروستکردنی هەژمار.', code: err.code });
       } finally {
@@ -123,26 +118,25 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0E1115] text-[#F2F4F7] flex flex-col justify-center items-center p-4 selection:bg-[#25B889] selection:text-[#06130E] font-sans" dir="rtl">
-      <div className="w-full max-w-sm space-y-6">
-        
-        {/* Brand Presence */}
-        <div className="text-center space-y-2.5">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#151921] border border-white/[0.08]">
-            <span className="font-display text-2xl font-bold text-[#25B889]">ڕ</span>
+    <div className="min-h-[100dvh] bg-[#0B0E13] text-[#F2F4F7] flex flex-col justify-center items-center px-5 py-10 selection:bg-[#25B889] selection:text-[#06130E]" dir="rtl">
+      <div className="w-full max-w-[390px] space-y-8">
+
+        {/* Simple Brand Header */}
+        <div className="text-center space-y-3">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-[#131720]">
+            <span className="text-3xl font-bold text-[#25B889] leading-none">ڕ</span>
           </div>
-          <div className="space-y-0.5">
-            <h1 className="font-display text-xl font-bold tracking-tight text-[#F2F4F7]">کورد ڕیسێت</h1>
-            <p className="text-xs text-[#8B93A1]">پلاتفۆرمی خۆڕێکخستنەوە و دیسپلین</p>
+          <div className="space-y-1">
+            <h1 className="text-2xl font-bold text-[#F2F4F7]">کورد ڕیسێت</h1>
+            <p className="text-sm text-[#8B93A1]">ڕێگای سادە بۆ خۆڕێکخستنەوە</p>
           </div>
         </div>
 
-        {/* Main Auth Form Card */}
-        <div className="bg-[#151921] border border-white/[0.07] rounded-2xl p-5 text-right space-y-4">
-          
-          {/* Main 2 Options Selector */}
-          {!isForgotView && (
-            <div className="flex border-b border-white/[0.07] pb-2 text-xs font-medium gap-3">
+        {/* Clean Form Surface */}
+        <div className="bg-[#131720] rounded-3xl p-6 text-right space-y-5">
+
+          {!isForgotView ? (
+            <div className="grid grid-cols-2 border-b border-white/[0.06] text-sm">
               <button
                 type="button"
                 onClick={() => {
@@ -151,13 +145,13 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                   clearError();
                   setFormMessage(null);
                 }}
-                className={`pb-2 px-2 transition-colors relative cursor-pointer text-xs ${
-                  mode === 'signin' ? 'text-[#25B889] font-semibold' : 'text-[#8B93A1] hover:text-[#F2F4F7]'
+                className={`pb-3 transition-colors relative cursor-pointer ${
+                  mode === 'signin' ? 'text-[#25B889] font-bold' : 'text-[#8B93A1] hover:text-[#F2F4F7]'
                 }`}
               >
                 چوونەژوورەوە
                 {mode === 'signin' && (
-                  <span className="absolute bottom-[-9px] right-0 left-0 h-0.5 bg-[#25B889]" />
+                  <span className="absolute bottom-0 right-4 left-4 h-[2px] rounded-full bg-[#25B889]" />
                 )}
               </button>
               <button
@@ -168,21 +162,19 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                   clearError();
                   setFormMessage(null);
                 }}
-                className={`pb-2 px-2 transition-colors relative cursor-pointer text-xs ${
-                  mode === 'register' ? 'text-[#25B889] font-semibold' : 'text-[#8B93A1] hover:text-[#F2F4F7]'
+                className={`pb-3 transition-colors relative cursor-pointer ${
+                  mode === 'register' ? 'text-[#25B889] font-bold' : 'text-[#8B93A1] hover:text-[#F2F4F7]'
                 }`}
               >
-                دروستکردنی هەژمار
+                هەژماری نوێ
                 {mode === 'register' && (
-                  <span className="absolute bottom-[-9px] right-0 left-0 h-0.5 bg-[#25B889]" />
+                  <span className="absolute bottom-0 right-4 left-4 h-[2px] rounded-full bg-[#25B889]" />
                 )}
               </button>
             </div>
-          )}
-
-          {isForgotView && (
-            <div className="flex items-center justify-between pb-2 border-b border-white/[0.07]">
-              <span className="text-xs font-semibold text-[#F2F4F7]">گەڕاندنەوەی وشەی نهێنی</span>
+          ) : (
+            <div className="flex items-center justify-between pb-3 border-b border-white/[0.06]">
+              <span className="text-sm font-bold text-[#F2F4F7]">گۆڕینی وشەی نهێنی</span>
               <button
                 type="button"
                 onClick={() => {
@@ -199,19 +191,18 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
             </div>
           )}
 
-          {/* Feedback Message */}
           {(formMessage || error) && (
             <div
-              className={`p-3 rounded-xl text-xs flex items-start gap-2 border ${
+              className={`p-3.5 rounded-xl text-[13px] flex items-start gap-2.5 ${
                 (formMessage?.type === 'error' || (!formMessage && error))
-                  ? 'bg-rose-500/10 border-rose-500/25 text-rose-300'
-                  : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-300'
+                  ? 'bg-rose-500/10 text-rose-300'
+                  : 'bg-emerald-500/10 text-emerald-300'
               }`}
             >
               {(formMessage?.type === 'error' || (!formMessage && error)) ? (
-                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-0.5" />
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-400 mt-1" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400 mt-1" />
               )}
               <div className="space-y-1.5 flex-1">
                 <span className="block leading-relaxed">{formMessage?.text || error}</span>
@@ -224,92 +215,76 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                       clearError();
                       setFormMessage(null);
                     }}
-                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#25B889] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#25B889] hover:underline cursor-pointer"
                   >
-                    <span>چوونەژوورەوە بەم ئیمەیڵە</span>
+                    چوونەژوورەوە بەم ئیمەیڵە
                   </button>
                 )}
               </div>
             </div>
           )}
 
-          <form onSubmit={handleSubmit} noValidate className="space-y-3.5">
-            {/* 1. Full Name */}
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
             {!isForgotView && mode === 'register' && (
               <div className="space-y-1.5">
-                <label htmlFor="reg-fullname" className="block text-xs font-medium text-[#E5E7EB]">
+                <label htmlFor="reg-fullname" className="block text-xs font-medium text-[#9CA3AF]">
                   ناوی تەواو
                 </label>
-                <div className="relative">
-                  <User className="w-4 h-4 absolute right-3.5 top-3 text-[#6B7280]" />
-                  <input
-                    id="reg-fullname"
-                    type="text"
-                    required
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    placeholder="نموونە: ئارام عوسمان"
-                    className="w-full bg-[#0E1115] border border-white/[0.08] rounded-xl pr-10 pl-3.5 py-2.5 text-xs text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:border-[#25B889] transition-colors"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* 2. Phone Number */}
-            {!isForgotView && mode === 'register' && (
-              <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
-                  <label htmlFor="reg-phone" className="block text-xs font-medium text-[#E5E7EB]">
-                    ژمارەی مۆبایل (عێراق)
-                  </label>
-                  <span className="text-[10.5px] text-[#6B7280]">پەیوەندی لەگەڵ کارگێڕی</span>
-                </div>
-                <div className="relative">
-                  <Phone className="w-4 h-4 absolute right-3.5 top-3 text-[#6B7280]" />
-                  <input
-                    id="reg-phone"
-                    type="tel"
-                    required
-                    dir="ltr"
-                    value={phoneNumber}
-                    onChange={(e) => setPhoneNumber(e.target.value)}
-                    placeholder="0770xxxxxxx یان 0750xxxxxxx"
-                    className="w-full bg-[#0E1115] border border-white/[0.08] rounded-xl pr-10 pl-3.5 py-2.5 text-xs text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:border-[#25B889] transition-colors font-num"
-                  />
-                </div>
-              </div>
-            )}
-
-            {/* 3. Email Address */}
-            <div className="space-y-1.5">
-              <label htmlFor="auth-email" className="block text-xs font-medium text-[#E5E7EB]">
-                ئیمەیڵ
-              </label>
-              <div className="relative">
-                <Mail className="w-4 h-4 absolute right-3.5 top-3 text-[#6B7280]" />
                 <input
-                  id="auth-email"
+                  id="reg-fullname"
                   type="text"
-                  inputMode="email"
-                  autoCapitalize="none"
-                  autoCorrect="off"
-                  spellCheck={false}
                   required
-                  dir="ltr"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="name@example.com"
-                  className="w-full bg-[#0E1115] border border-white/[0.08] rounded-xl pr-10 pl-3.5 py-2.5 text-xs text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:border-[#25B889] transition-colors"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                  placeholder="ناوی سیانی یان دوانیت"
+                  className="w-full bg-[#0B0E13] rounded-xl px-4 h-12 text-sm text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:ring-1 focus:ring-[#25B889]"
                 />
               </div>
+            )}
+
+            {!isForgotView && mode === 'register' && (
+              <div className="space-y-1.5">
+                <label htmlFor="reg-phone" className="block text-xs font-medium text-[#9CA3AF]">
+                  ژمارەی مۆبایل
+                </label>
+                <input
+                  id="reg-phone"
+                  type="tel"
+                  required
+                  dir="ltr"
+                  value={phoneNumber}
+                  onChange={(e) => setPhoneNumber(e.target.value)}
+                  placeholder="0770 000 0000"
+                  className="w-full bg-[#0B0E13] rounded-xl px-4 h-12 text-sm text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:ring-1 focus:ring-[#25B889] text-right font-num"
+                />
+              </div>
+            )}
+
+            <div className="space-y-1.5">
+              <label htmlFor="auth-email" className="block text-xs font-medium text-[#9CA3AF]">
+                ئیمەیڵ
+              </label>
+              <input
+                id="auth-email"
+                type="text"
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
+                required
+                dir="ltr"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="name@gmail.com"
+                className="w-full bg-[#0B0E13] rounded-xl px-4 h-12 text-sm text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:ring-1 focus:ring-[#25B889] text-right"
+              />
             </div>
 
-            {/* 4. Single Password Input */}
             {!isForgotView && (
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
-                  <label htmlFor="auth-password" className="block text-xs font-medium text-[#E5E7EB]">
+                  <label htmlFor="auth-password" className="block text-xs font-medium text-[#9CA3AF]">
                     وشەی نهێنی
                   </label>
                   {mode === 'signin' && (
@@ -321,14 +296,13 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                         clearError();
                         setFormMessage(null);
                       }}
-                      className="text-[11px] text-[#25B889] hover:underline cursor-pointer"
+                      className="text-xs text-[#25B889] hover:underline cursor-pointer"
                     >
-                      وشەی نهێنیت لەبیرچووە؟
+                      لەبیرت چووە؟
                     </button>
                   )}
                 </div>
                 <div className="relative">
-                  <Lock className="w-4 h-4 absolute right-3.5 top-3 text-[#6B7280]" />
                   <input
                     id="auth-password"
                     type={showPassword ? 'text' : 'password'}
@@ -338,7 +312,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-[#0E1115] border border-white/[0.08] rounded-xl pr-10 pl-10 py-2.5 text-xs text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:border-[#25B889] transition-colors"
+                    className="w-full bg-[#0B0E13] rounded-xl pr-4 pl-12 h-12 text-sm text-[#F2F4F7] placeholder-[#6B7280] focus:outline-none focus:ring-1 focus:ring-[#25B889] text-right"
                   />
                   <button
                     type="button"
@@ -346,16 +320,14 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                       triggerHaptic('selection');
                       setShowPassword(!showPassword);
                     }}
-                    aria-label={showPassword ? 'شاردنەوەی وشەی نهێنی' : 'پیشاندانی وشەی نهێنی'}
-                    className="absolute left-3 top-2.5 text-[#6B7280] hover:text-[#25B889] transition-colors cursor-pointer p-0.5"
+                    aria-label={showPassword ? 'شاردنەوە' : 'پیشاندان'}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6B7280] hover:text-[#25B889] w-8 h-8 flex items-center justify-center cursor-pointer"
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
                 {mode === 'register' && (
-                  <p className="text-[10.5px] text-[#6B7280] pt-0.5 font-num">
-                    لانیکەم ٨ پیت یان هێما بێت (تەنها یەکجار دەنووسرێت).
-                  </p>
+                  <p className="text-xs text-[#7B8494]">لانیکەم ٨ پیت یان ژمارە</p>
                 )}
               </div>
             )}
@@ -363,32 +335,22 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
             <button
               type="submit"
               disabled={isSubmitting || isLoading}
-              className="w-full bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold py-3 rounded-xl text-[13px] transition-colors flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] disabled:opacity-50"
+              className="w-full bg-[#25B889] hover:bg-[#1FA479] text-[#06130E] font-bold h-12 rounded-xl text-sm transition-colors flex items-center justify-center cursor-pointer active:scale-[0.99] disabled:opacity-50"
             >
               {isSubmitting ? (
-                <div className="w-4 h-4 border-2 border-[#06130E] border-t-transparent rounded-full animate-spin" />
+                <div className="w-5 h-5 border-2 border-[#06130E] border-t-transparent rounded-full animate-spin" />
               ) : isForgotView ? (
-                <>
-                  <Mail className="w-4 h-4" />
-                  <span>ناردنی بەستەری گەڕاندنەوە</span>
-                </>
+                'ناردنی بەستەر'
               ) : mode === 'signin' ? (
-                <>
-                  <KeyRound className="w-4 h-4" />
-                  <span>چوونەژوورەوە</span>
-                </>
+                'چوونەژوورەوە'
               ) : (
-                <>
-                  <UserPlus className="w-4 h-4" />
-                  <span>دروستکردنی هەژمار و دەستپێکردن</span>
-                </>
+                'دروستکردنی هەژمار'
               )}
             </button>
           </form>
         </div>
 
-        {/* Discrete Admin Link */}
-        <div className="text-center pt-1">
+        <div className="text-center">
           <button
             type="button"
             onClick={() => {
@@ -399,22 +361,21 @@ export const AuthView: React.FC<AuthViewProps> = ({ onNavigateAdmin }) => {
                 window.location.href = '/admin/login';
               }
             }}
-            className="inline-flex items-center gap-1.5 text-[11px] text-[#6B7280] hover:text-[#25B889] transition-colors cursor-pointer py-1 px-2.5 rounded-lg"
+            className="inline-flex items-center gap-1.5 text-xs text-[#6B7280] hover:text-[#25B889] transition-colors cursor-pointer py-2 px-3"
           >
             <Shield className="w-3.5 h-3.5" />
-            <span>چوونەژوورەوەی سەرپەرشتیار</span>
+            <span>بەڕێوەبەر</span>
           </button>
         </div>
 
-        {/* Configuration Notice (only shown if environment variables are missing) */}
         {!isConfigured && (
-          <div className="bg-[#151921] border border-amber-500/25 rounded-xl p-3 text-right space-y-1">
-            <div className="flex items-center gap-1.5 text-[11px] text-amber-300 font-semibold">
-              <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-              <span>ڕێکخستنی پەیوەندی بە بنکەدراوە ناتەواوە</span>
+          <div className="bg-[#131720] rounded-2xl p-4 text-right space-y-1">
+            <div className="flex items-center gap-1.5 text-xs text-amber-300 font-semibold">
+              <AlertCircle className="w-4 h-4 shrink-0" />
+              <span>ڕێکخستنی پەیوەندی ناتەواوە</span>
             </div>
-            <p className="text-[11px] text-[#8B93A1] leading-relaxed">
-              تکایە بەڕێوەبەری پلاتفۆرم دڵنیابێت لە دانانی <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_URL</span> و <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_PUBLISHABLE_KEY</span> لە ڕێکخستنەکانی هۆستینگ.
+            <p className="text-xs text-[#8B93A1] leading-relaxed">
+              تکایە <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_URL</span> و <span className="font-mono text-[#E5E7EB]">VITE_SUPABASE_PUBLISHABLE_KEY</span> لە ڕێکخستنەکانی هۆستینگ زیاد بکە.
             </p>
           </div>
         )}

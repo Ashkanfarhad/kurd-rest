@@ -1,5 +1,4 @@
 import React, { useMemo } from 'react';
-import { Flame } from 'lucide-react';
 
 interface StreakProgressProps {
   currentStreak: number;
@@ -78,43 +77,32 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
     [currentStreak, goalDays]
   );
 
-  // SVG Geometry for pure 188px circular progress ring
-  // Center: (94, 94), Radius: 83, Diameter = 166px + stroke 8px = 174px (within 180-195px outer container)
-  const radius = 83;
-  const circumference = 2 * Math.PI * radius; // ≈ 521.504
+  const radius = 84;
+  const circumference = 2 * Math.PI * radius;
   const strokeDashoffset = circumference - (progressPercent / 100) * circumference;
 
   return (
-    <div className="w-full flex items-center justify-center py-2 select-none text-center">
-      <div className="relative w-[184px] h-[184px] flex items-center justify-center">
+    <div className="w-full flex flex-col items-center justify-center py-4 select-none text-center">
+      <div className="relative w-[196px] h-[196px] flex items-center justify-center">
         <svg
-          className="w-full h-full transform -rotate-90 select-none overflow-visible"
+          className="w-full h-full transform -rotate-90 overflow-visible"
           viewBox="0 0 188 188"
         >
-          <defs>
-            <linearGradient id="sageJadeRingGradient" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#25B889" />
-              <stop offset="100%" stopColor="#1B946D" />
-            </linearGradient>
-          </defs>
-
-          {/* Matte Charcoal Disc and Track */}
           <circle
             cx="94"
             cy="94"
             r={radius}
-            stroke="#1F2530"
-            strokeWidth="7"
-            fill="#151921"
+            stroke="rgba(255, 255, 255, 0.06)"
+            strokeWidth="8"
+            fill="none"
           />
 
-          {/* Clean Sage-Jade Progress Arc */}
           <circle
             cx="94"
             cy="94"
             r={radius}
-            stroke="url(#sageJadeRingGradient)"
-            strokeWidth="7"
+            stroke="#25B889"
+            strokeWidth="8"
             strokeLinecap="round"
             fill="none"
             strokeDasharray={circumference}
@@ -123,14 +111,11 @@ export const StreakProgress: React.FC<StreakProgressProps> = ({
           />
         </svg>
 
-        <div className="absolute inset-0 flex flex-col items-center justify-center text-center select-none pointer-events-none px-2">
-          <Flame className="w-4 h-4 text-[#25B889] stroke-[2] mb-1" />
-
-          <span className="font-num text-[50px] font-bold text-[#F2F4F7] tracking-tight leading-none">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+          <span className="font-num text-[58px] font-bold text-[#F2F4F7] tracking-tight leading-none">
             {currentStreak}
           </span>
-
-          <span className="text-[11px] font-medium text-[#8B93A1] mt-2">
+          <span className="text-[13px] font-medium text-[#8B93A1] mt-2">
             ڕۆژی بەردەوامی
           </span>
         </div>

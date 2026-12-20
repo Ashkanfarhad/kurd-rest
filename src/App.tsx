@@ -113,14 +113,11 @@ function MainApp() {
 
   if (isLoading || adminDecision === 'redirect_admin_dashboard') {
     return (
-      <div className="min-h-screen bg-[#0E1115] flex flex-col items-center justify-center space-y-3.5 p-4 text-center">
-        <div className="w-12 h-12 rounded-xl bg-[#151921] border border-white/[0.08] flex items-center justify-center">
-          <span className="font-display text-xl font-bold text-[#25B889]">ڕ</span>
+      <div className="min-h-screen bg-[#0B0E13] flex flex-col items-center justify-center space-y-3 p-4 text-center">
+        <div className="w-12 h-12 rounded-2xl bg-[#131720] flex items-center justify-center">
+          <span className="text-xl font-bold text-[#25B889]">ڕ</span>
         </div>
-        <div className="space-y-0.5">
-          <h2 className="font-display text-sm font-semibold text-[#F2F4F7]">کورد ڕیسێت</h2>
-          <p className="text-[11px] text-[#8B93A1]">پلاتفۆرمی خۆڕێکخستنەوە</p>
-        </div>
+        <h2 className="text-base font-bold text-[#F2F4F7]">کورد ڕیسێت</h2>
       </div>
     );
   }
@@ -215,14 +212,14 @@ function MainApp() {
   // 2. Protected Administrator Dashboard Route (/admin)
   if (adminDecision === 'render_admin_dashboard' && user?.role === 'admin') {
     return (
-      <div className="min-h-[100dvh] w-full bg-[#080A0D] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
-        <div className="w-full max-w-[430px] min-h-[100dvh] bg-[#0E1115] border-x border-white/[0.06] flex flex-col relative">
+      <div className="min-h-[100dvh] w-full bg-[#0B0E13] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
+        <div className="w-full max-w-[460px] min-h-[100dvh] bg-[#0B0E13] flex flex-col relative">
           <Header
             onOpenEmergency={() => setIsEmergencyOpen(true)}
             onOpenCheckin={() => setIsCheckinOpen(true)}
             activeTab="admin"
           />
-          <main className="flex-1 w-full px-3.5 pt-2 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
+          <main className="flex-1 w-full px-4 pt-3 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
             <AdminTab
               onBack={() => {
                 setActiveTab('profile');
@@ -261,14 +258,14 @@ function MainApp() {
   // 5. Admin users on normal user routes bypass onboarding & payment gates
   if (isAdmin) {
     return (
-      <div className="min-h-[100dvh] w-full bg-[#080A0D] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
-        <div className="w-full max-w-[430px] min-h-[100dvh] bg-[#0E1115] border-x border-white/[0.06] flex flex-col relative">
+      <div className="min-h-[100dvh] w-full bg-[#0B0E13] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
+        <div className="w-full max-w-[460px] min-h-[100dvh] bg-[#0B0E13] flex flex-col relative">
           <Header
             onOpenEmergency={() => setIsEmergencyOpen(true)}
             onOpenCheckin={() => setIsCheckinOpen(true)}
             activeTab={activeTab}
           />
-          <main className="flex-1 w-full px-3.5 pt-2 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
+          <main className="flex-1 w-full px-4 pt-3 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
             {activeTab === 'home' && (
               <HomeTab
                 onOpenCheckin={() => setIsCheckinOpen(true)}
@@ -335,18 +332,15 @@ function MainApp() {
   }
 
   return (
-    <div className="min-h-[100dvh] w-full bg-[#080A0D] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
-      {/* Centered Mobile App Shell */}
-      <div className="w-full max-w-[430px] min-h-[100dvh] bg-[#0E1115] border-x border-white/[0.06] flex flex-col relative">
-        {/* Mobile Header */}
+    <div className="min-h-[100dvh] w-full bg-[#0B0E13] text-[#F2F4F7] flex justify-center font-sans selection:bg-[#25B889] selection:text-[#06130E] overflow-x-hidden">
+      <div className="w-full max-w-[460px] min-h-[100dvh] bg-[#0B0E13] flex flex-col relative">
         <Header
           onOpenEmergency={() => setIsEmergencyOpen(true)}
           onOpenCheckin={() => setIsCheckinOpen(true)}
           activeTab={activeTab}
         />
 
-        {/* Scrollable Mobile Content */}
-        <main className="flex-1 w-full px-3.5 pt-2 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
+        <main className="flex-1 w-full px-4 pt-3 pb-[max(6.5rem,calc(env(safe-area-inset-bottom)+5.5rem))]">
           {activeTab === 'home' && (
             <HomeTab
               onOpenCheckin={() => setIsCheckinOpen(true)}
